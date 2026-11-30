@@ -2,131 +2,213 @@
 performs a PERMANOVA BY migratory status, ecoregion and season as a preliminary analysis akin to distance between centroids
 
 load libraries------------
+
+```{r}
 library(vegan)
 library(ggplot2)
-
+```
 
 #loading traitspaces
-avospace<- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI.csv")
 
-#can easily functionalise I am sure
+```{r}
+# trait space with wing length and no HWI
+avospace <- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI.csv")
+
+# trait space with HWI and no winglength
+avospace2 <- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI_HWI.csv")
+
 
 #######################################################################
-#visualising overlap of groups in traitspace with ggplot------------------
+# visualising overlap of groups in traitspace with ggplot------------------
 #######################################################################
 
-#ellipses of migrant vs resident group in traitspace by ecoregion
-ellipse_plot1 <- ggplot(avospace, aes(PC1, PC2, colour = status)) +
+# ellipse calculated from transfroming a unit circle
+
+# ellipses of migrant vs resident group in traitspace by ecoregion
+ellipse_plot_1 <- ggplot(avospace, aes(PC1, PC2, colour = status)) +
   stat_ellipse(aes(fill = status), geom = "polygon", alpha = 0.2) +
   geom_point() +
-  facet_wrap(~ ecoregion) +
+  facet_wrap(~ecoregion) +
   theme_light()
 
-ggsave("ecoregion_seasonal_status_pca_ellipses_plot1.png", plot = ellipse_plot1, dpi=300)
+ellipse_plot_2 <- ggplot(avospace, aes(PC3, PC4, colour = status)) +
+  stat_ellipse(aes(fill = status), geom = "polygon", alpha = 0.2) +
+  geom_point() +
+  facet_wrap(~ecoregion) +
+  theme_light()
 
-#ellipses of migrant vs resident group in traitspace by ecoregion and season
-ellipse_plot2 <- ggplot(avospace, aes(PC1, PC2, colour = status)) +
+# nestedness of migrant group in resident group in cletic broadleaf forests, but quite a few outliers across all ecoregions, especially in migrant groups
+# otherwise migrants tend to occuoy higher values of PC2 (and to a lesser extent PC1)
+# migrants and residents tend to occupy quite similar volumes of morphospace in each ecoregion, apart from in EUropean atlantic forests and caledon conifer forests
+# in European atlantic forests, residents form a smaller, mostly nested subset within migrants at lower levels of PC1/2 (short beak and tarsus lengths, longer wings and wider/deeper beaks)- but hard to say as variance explained is somewhat artifical (once variance explained by PC1 is removed)
+
+# for PC3 V4, quite similar overlap of groups across ecoregions with high nestedness, although again residents more distinct from migrants in European atlantic forests (residents are mostly a smaller subset of the migrants)
+# again high nestedness, with migrants tending to occupy slighty higher (and lower) values along PC4 (correlates with wider variation in body size? (artificially)), whislt residents more spread along PC3 (beak shape and wing length)
+# for PC1-4 migrants tend to occupy very simialr positions across ecoregions whereas residents change, migrants more likely to be habitat generalists, whilst residents are more specialist?
+
+# save plots
+
+ggsave("ecoregion_yearly_status_pca_ellipses_plot1.png", plot = ellipse_plot_1, dpi = 300)
+
+ggsave("ecoregion_yearly_status_pca_ellipses_plot2.png", plot = ellipse_plot_2, dpi = 300)
+
+
+# ellipses of migrant vs resident group in traitspace by ecoregion and season
+ellipse_plot_seas_1 <- ggplot(avospace, aes(PC1, PC2, colour = status)) +
   stat_ellipse(aes(fill = status), geom = "polygon", alpha = 0.2) +
   geom_point() +
   facet_wrap(~ season + ecoregion) +
   theme_light()
 
-ggsave("ecoregion_seasonal_status_pca_ellipses_plot2.png", plot = ellipse_plot2, dpi=300)
+# very little variation across seasons.
+# in celtic broadleaf forests, migrants are essentially a complete subset of the residents (with less spread in summer), once outliers are removed.
+# caledon conifer forests and european atlantic mixed forest migrants are much less nested, residents actually mostly being nested inside migrants instead
+
+ellipse_plot_seas_2 <- ggplot(avospace, aes(PC3, PC4, colour = status)) +
+  stat_ellipse(aes(fill = status), geom = "polygon", alpha = 0.2) +
+  geom_point() +
+  facet_wrap(~ season + ecoregion) +
+  theme_light()
+
+# within ecoregions, summer migrants tend to be most unique compared to migrants in other seasons, however they are mainly nested within the summer residents
+# other than that, there is quite little seasonal variation between migrants and residents across seasons in the same ecoregion (although more than in PC1 V2)
+# between ecoregions, migrants occupy quite similar posiitons across seasons and so do residents although, european atlantic residents and are less spread along PC3 in English lowland forests, whilst residents in European atlantic forests ocucpy lower levels of PC4 than in other seasons (smaller?). european atalntic migrants also appear more spread across PC3 than in other ecoregions.
+
+# high nestedness, and most variation occurs between ecoregions not seasons and migrants tend be subsets of residents (except in Caledon forests and european atlantic forests where residents occupy a smaller posiiton of morphosapce at low level of PC1/2)
+
+ggsave("ecoregion_seasonal_status_pca_ellipses_plot1.png", plot = ellipse_plot_seas_1, dpi = 300)
+
+ggsave("ecoregion_seasonal_status_pca_ellipses_plot2.png", plot = ellipse_plot_seas_2, dpi = 300)
 
 
-#looks like edge-edge nestedness will be good
+# in general migrants seem to occupy more unique areas of trait space along the shape axes than size axes especially along PC2. so suggests migrants not exclusively seperating from residents in terms of body mass
+# PC2 mainly correlates with beak length- e.g. functions such as probing (see chinese waterbird paper, nectarivory (pollination), pariticuarly for european atlantic mixed forests whihc preliminaryily maybe be more reliant on migrants for a wider breadth of functions?- but take correlation with a pinch of salt
+
+
+# Plotting with HWI instead and no wing length-------------------------
+
+
+# ellipse calculated from transfroming a unit circle
+
+# ellipses of migrant vs resident group in traitspace by ecoregion
+ellipse_plot_3 <- ggplot(avospace2, aes(PC1, PC2, colour = status)) +
+  stat_ellipse(aes(fill = status), geom = "polygon", alpha = 0.2) +
+  geom_point() +
+  facet_wrap(~ecoregion) +
+  theme_light()
+
+# very similar to no HWI
+
+ellipse_plot_4 <- ggplot(avospace2, aes(PC3, PC4, colour = status)) +
+  stat_ellipse(aes(fill = status), geom = "polygon", alpha = 0.2) +
+  geom_point() +
+  facet_wrap(~ecoregion) +
+  theme_light()
+
+# similar to no HWI, just axes swapped?
+
+ggsave("ecoregion_yearly_status_pca_ellipses_plot1_HWI.png", plot = ellipse_plot_3, dpi = 300)
+
+ggsave("ecoregion_yearly_status_pca_ellipses_plot2_HWI.png", plot = ellipse_plot_4, dpi = 300)
+```
+
+
+
+
+
+
 
 
 ####################################################################
-#visualise distance to centroids of group with vegan---------------------
+#visualise distribution of species around their groups centroid with vegan---------------------
 ######################################################################
 
-
-#@@@JK will need to save plots if want to keep
-
+```{r}
 avospace <- avospace %>% mutate(status = factor(status))
-pal <- setNames(hcl.colors(nlevels(avospace$status), "Dark 3"), levels(avospace$status))
+pal <- setNames(hcl.colors(nlevels(avospace$status), "Dark 3"), levels(avospace$status)) # set resident vs migrant as a level in the factor status
 
-panels <- expand.grid(ecoregion = sort(unique(avospace$ecoregion)),
-                      season = sort(unique(avospace$season)),
-                      stringsAsFactors = FALSE)
+panels <- expand.grid(
+  ecoregion = sort(unique(avospace$ecoregion)),
+  season = sort(unique(avospace$season)),
+  stringsAsFactors = FALSE
+)
 
-par(mfrow = c(n_distinct(avospace$season), n_distinct(avospace$ecoregion)),
-    mar = c(3, 3, 2, 1))
+pdf("ordi_1.pdf", width = 12, height = 6)
+
+par(
+  mfrow = c(n_distinct(avospace$season), n_distinct(avospace$ecoregion)),
+  mar = c(3, 3, 2, 1)
+)
 
 for (i in seq_len(nrow(panels))) {
-  d <- avospace %>% filter(ecoregion == panels$ecoregion[i], season == panels$season[i])
-  plot(range(avospace$PC1), range(avospace$PC2), type = "n", las = 1,
-       main = paste(panels$ecoregion[i], panels$season[i], sep = " | "), cex.main = 0.8)
+  d <- avospace %>% filter(ecoregion == panels$ecoregion[i], season == panels$season[i]) # for each species in each ecoregion and season, plot the range of PC scores
+  plot(range(avospace$PC1), range(avospace$PC2),
+    type = "n", las = 1,
+    main = paste(panels$ecoregion[i], panels$season[i], sep = " | "), cex.main = 0.8
+  )
   if (nrow(d) == 0) next
 
   xy <- as.matrix(d[, c("PC1", "PC2")])
-  g  <- droplevels(d$status)
+  g <- droplevels(d$status)
 
   points(xy, pch = 16, col = adjustcolor(pal[as.character(g)], 0.6))
-  ordiellipse(xy, g, display = "sites", kind = "sd", conf = 0.95,
-              draw = "polygon", col = pal[levels(g)], alpha = 50, label = FALSE)
-  ordispider(xy, g, display = "sites", col = pal[levels(g)], lwd = 1)
+  ordiellipse(xy, g, # plot status groups as ellipses
+    display = "sites", kind = "sd", conf = 0.95,
+    draw = "polygon", col = pal[levels(g)], alpha = 50, label = FALSE # draw polygon around the coords of each stauts group
+  )
+  ordispider(xy, g, display = "sites", col = pal[levels(g)], lwd = 1) # plot distance from centroid of each group to points
 
   if (i == 1) legend("topright", legend = names(pal), fill = pal, bty = "n", cex = 0.7)
 }
 
-#PC 3V4:
+dev.off()
+
+# centroids very overlapping between migrants and residents across all seasons for each ecoregion, apart from in european atlantic forests where migrants and residents a bit more distinct in terms of average combinations
+# in celtic broadleaf forests migrants and residents are particuarly overlapping
+# species are quite spread from centroid in both migrant and resident groups across all ecoregions and seasons (although this seems like quite a normal distribution)
+
+# PC 3V4:
+
+
+pdf("ordi_1.pdf", width = 12, height = 6)
 
 avospace <- avospace %>% mutate(status = factor(status))
 pal <- setNames(hcl.colors(nlevels(avospace$status), "Dark 3"), levels(avospace$status))
 
-panels <- expand.grid(ecoregion = sort(unique(avospace$ecoregion)),
-                      season = sort(unique(avospace$season)),
-                      stringsAsFactors = FALSE)
+panels <- expand.grid(
+  ecoregion = sort(unique(avospace$ecoregion)),
+  season = sort(unique(avospace$season)),
+  stringsAsFactors = FALSE
+)
 
-par(mfrow = c(n_distinct(avospace$season), n_distinct(avospace$ecoregion)),
-    mar = c(3, 3, 2, 1))
+par(
+  mfrow = c(n_distinct(avospace$season), n_distinct(avospace$ecoregion)),
+  mar = c(3, 3, 2, 1)
+)
 
 for (i in seq_len(nrow(panels))) {
   d <- avospace %>% filter(ecoregion == panels$ecoregion[i], season == panels$season[i])
-  plot(range(avospace$PC3), range(avospace$PC4), type = "n", las = 1,
-       main = paste(panels$ecoregion[i], panels$season[i], sep = " | "), cex.main = 0.8)
+  plot(range(avospace$PC3), range(avospace$PC4),
+    type = "n", las = 1,
+    main = paste(panels$ecoregion[i], panels$season[i], sep = " | "), cex.main = 0.8
+  )
   if (nrow(d) == 0) next
 
   xy <- as.matrix(d[, c("PC3", "PC4")])
-  g  <- droplevels(d$status)
+  g <- droplevels(d$status)
 
   points(xy, pch = 16, col = adjustcolor(pal[as.character(g)], 0.6))
-  ordiellipse(xy, g, display = "sites", kind = "sd", conf = 0.95,
-              draw = "polygon", col = pal[levels(g)], alpha = 50, label = FALSE)
+  ordiellipse(xy, g,
+    display = "sites", kind = "sd", conf = 0.95,
+    draw = "polygon", col = pal[levels(g)], alpha = 50, label = FALSE
+  )
   ordispider(xy, g, display = "sites", col = pal[levels(g)], lwd = 1)
 
   if (i == 1) legend("topright", legend = names(pal), fill = pal, bty = "n", cex = 0.7)
 }
 
-# pc 5V6
+dev.off()
 
-avospace <- avospace %>% mutate(status = factor(status))
-pal <- setNames(hcl.colors(nlevels(avospace$status), "Dark 3"), levels(avospace$status))
-
-panels <- expand.grid(ecoregion = sort(unique(avospace$ecoregion)),
-                      season = sort(unique(avospace$season)),
-                      stringsAsFactors = FALSE)
-
-par(mfrow = c(n_distinct(avospace$season), n_distinct(avospace$ecoregion)),
-    mar = c(3, 3, 2, 1))
-
-for (i in seq_len(nrow(panels))) {
-  d <- avospace %>% filter(ecoregion == panels$ecoregion[i], season == panels$season[i])
-  plot(range(avospace$PC5), range(avospace$PC6), type = "n", las = 1,
-       main = paste(panels$ecoregion[i], panels$season[i], sep = " | "), cex.main = 0.8)
-  if (nrow(d) == 0) next
-
-  xy <- as.matrix(d[, c("PC5", "PC6")])
-  g  <- droplevels(d$status)
-
-  points(xy, pch = 16, col = adjustcolor(pal[as.character(g)], 0.6))
-  ordiellipse(xy, g, display = "sites", kind = "sd", conf = 0.95,
-              draw = "polygon", col = pal[levels(g)], alpha = 50, label = FALSE)
-  ordispider(xy, g, display = "sites", col = pal[levels(g)], lwd = 1)
-
-  if (i == 1) legend("topright", legend = names(pal), fill = pal, bty = "n", cex = 0.7)
-}
-
-
+# again centroids very overlapping across all seasons and ecoregions, however, again in european atlantic migrants less so, especially in autumn, spring and winter
+# highlights importance of llokiong at overlap on individual axes- suggests again maybe shape/ beaklength and beak shape/wing length more important than size for seperating migrants?
+```

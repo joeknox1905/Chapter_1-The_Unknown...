@@ -138,7 +138,7 @@ pdf(minus_HWI, "corrplots_compared_+/-_HWI.pdf")
 pca <- prcomp(my_residual_data, scale. = TRUE) # scale
 
 full_space_axes <- select.axes(pca, threshold = 0.95, inc.threshold = TRUE) # select axes using disprity
-# 7 dimensions needed
+# 6 dimensions needed
 
 summary(full_space_axes) # PCs1:6 explain 95.5% of variance
 
@@ -273,7 +273,7 @@ pca_variance <- summary(pca)$importance %>%
   rename(
     SD = `Standard deviation`, Proportion_of_Variance = `Proportion of Variance`,
     Cumulative_Proportion = `Cumulative Proportion`
-  ) # PC1-6 explain 95.1% of variance (>95% threshold); PC1 less dominant than when body mass is not controlled for (26.3% of variance) #TG: classic! Nice one though
+  )
 
 
 kable(pca_variance, align = rep("c", ncol(pca_variance))) # save in table
@@ -351,7 +351,6 @@ summary(year_eco_beak_mig_axes) # explains 98.4 to 99.3% of variance across ecor
 pdf("Beak_PCA_axes_variance_explained_by_ecoregion_status_year_group.pdf", width = 14, height = 10)
 plot(year_eco_beak_mig_axes)
 dev.off() # variances explained mostly differing across ecoregions and migrant vs resident groups in the variance explained by PC2
-
 
 
 # #check that 4 dimensions is ok across all ecoregional migrant subsets for seasonal analysis---:
@@ -442,10 +441,12 @@ plot(eco_year_beak_subsets, type = "preview")
 plot(eco_year_beak_subsets, type = "preview", specific.args = list(dimensions = c(2, 3)))
 
 
-although similar amounts of variance explained across PC1-3, beak space is much denser and homogenous across PC2/3 whereas full space is more heterogenous (uneven clumping)
+# although similar amounts of variance explained across PC1-3, beak space is much denser and homogenous across PC2/3 whereas full space is more heterogenous (uneven clumping)
 
-#clumpiness suggests some interesting aptterns worth exploring with full space
+# clumpiness suggests some interesting patterns worth exploring with full space
 
+
+# essentially what this does is PC1-3 explain shape independent of body mass, PC4 explains size (11% of variance)- so can take PC1-3 if just want a size-corrected "shape space" (~71% of variance).
 ```
 
 #------------------------------Checking loadings--------------------------------------------
@@ -454,15 +455,15 @@ Loadings as an exploration, should not use this to infer trait correlations with
 
 ```{r}
 # full traitspace
-full_loadings <- as.data.frame(pca$rotation)[1:7]  
+full_loadings <- as.data.frame(pca$rotation)[1:7]
 
-#PC1 correlates negatively with wing length and beak shape
-#PC2 correlates positively with beak length and tarsus length (once other variation is removed)
-#PC3 correlates positively with beak width and depth and negatively with wing length  (once other variation is removed)
-#PC4 correlates completely with body mass  (once other variation is removed)
-#PC5 correlates positively with tarsus length and negatively with wing length  (once other variation is removed)
+# PC1 correlates negatively with wing length and beak shape
+# PC2 correlates positively with beak length and tarsus length (once other variation is removed)
+# PC3 correlates positively with beak width and depth and negatively with wing length  (once other variation is removed)
+# PC4 correlates completely with body mass  (once other variation is removed) i.e. body mass explans 11% of variance
+# PC5 correlates positively with tarsus length and negatively with wing length  (once other variation is removed)
 # PC6 correlates positively with beak width and negatively with beak depth  (once other variation is removed)
-#PC7 correlates posiitvely with wing length and negatively with tail length  (once other variation is removed)
+# PC7 correlates posiitvely with wing length and negatively with tail length  (once other variation is removed)
 
 # plot loadings for full traitspace---------------------
 
@@ -536,8 +537,6 @@ pall_full_no_loadings <- gridExtra::arrangeGrob(p1_full_no_loadings, p2_full_no_
 pdf("PCA_plot_no_loadings_PC1:6.pdf", width = 14, height = 10)
 plot(pall_full_no_loadings)
 dev.off()
-
-
 ```
 
 ## no need to correct for phylogenetic signal because this can be done afterwards if you are testing with models for example e.g. PGLS/GLM- phylogeny becomes and issue when you are looking at the relationships of a variable with a trait e.g. migrantory status vs PC1 or body size
@@ -563,7 +562,7 @@ avonet_traits2 <- tibble(species = spp_name, ) %>%
 avonet_na_any <- avonet_traits2 %>%
   filter(if_any(-species, is.na)) %>%
   print()
-avonet_na_all <- avonet_traits2%>%
+avonet_na_all <- avonet_traits2 %>%
   filter(if_all(-species, is.na)) %>%
   print()
 
@@ -584,17 +583,17 @@ LogMass <- log(morph_traits2$Mass) # logging as although, not so relevant for br
 
 res_traits2 <- apply(morph_traits2[, -c(9, 6)], 2, get.residuals) # apply to all columns except body mass and HWI
 colnames(res_traits2) <- paste0("Res", colnames(res_traits2)) # rename to reflective relative trait values
-my_residual_data2<- cbind(res_traits2, LogMass, Hand.Wing.Index = morph_traits2$Hand.Wing.Index)
+my_residual_data2 <- cbind(res_traits2, LogMass, Hand.Wing.Index = morph_traits2$Hand.Wing.Index)
 
 
 # Check correlations among logged morphological traits
-plus_HWI<- ggcorrplot(cor(my_residual_data2[, 1:9]), hc.order = TRUE) 
+plus_HWI <- ggcorrplot(cor(my_residual_data2[, 1:9]), hc.order = TRUE)
 
-#HWI loosely correlated with body mass (but only because not residualed), tail length and secondary length correlated and beak length traits correlated
+# HWI loosely correlated with body mass (but only because not residualed), tail length and secondary length correlated and beak length traits correlated
 
 
-pdf(file ="corrplots_compared_HWI.pdf", width = 14, height = 10)
-grid.arrange(minus_HWI, plus_HWI, nrow=1)
+pdf(file = "corrplots_compared_HWI.pdf", width = 14, height = 10)
+grid.arrange(minus_HWI, plus_HWI, nrow = 1)
 dev.off()
 ```
 
@@ -606,7 +605,7 @@ pca <- prcomp(my_residual_data2, scale. = TRUE) # scale
 full_space_axes <- select.axes(pca, threshold = 0.95, inc.threshold = TRUE) # select axes using disprity
 # 6 dimensions needed
 
-summary(full_space_axes) # PCs1:6 explain 95.3% of variance
+summary(full_space_axes) # PCs1:6 explain 95.3% of variance, similar to no HWI but PC3 and 4 explain almost equal variance
 
 pdf("PCA_axes_variance_explained__BI_HWI_space", width = 14, height = 10)
 plot(full_space_axes)
@@ -649,7 +648,7 @@ pdf("PCA_axes_variance_explained_by_ecoregion_status_year_group_HWI.pdf", width 
 plot(year_eco_mig_axes)
 dev.off()
 
-#checking seasonal variance-----------
+# checking seasonal variance-----------
 
 
 eco_season_pca <- assemb %>%
@@ -708,8 +707,9 @@ eco_season_pca_8 <- assemb %>%
   inner_join(avospace_8, by = "species")
 
 # save full traitspace with metadata (ecoregion, season, mig status, annual months present, seasonal month present)
-write.csv(eco_season_pca_8, "eco_region_season_traitspace_PCA_beak_BI_HWI.csv")
+write.csv(eco_season_pca_8, "eco_region_season_traitspace_PCA_BI_HWI.csv")
 
-
-
+# this space is now a shape space but with HWI allowed to vary with allometry- may need to control for this if choose to use (i.e. by taking the residual of HWI)
+# in terms of loadings it seems that HWI and mass explain a lot of similar variance, apart from along PC5, 6 and 7 where they seperate
+# similar amount of variance explained by each axes with and without HWI
 ```

@@ -287,7 +287,7 @@ avospace_8 <- as_tibble(pca$x, rownames = "species") %>%
 
 eco_season_pca_8 <- assemb %>%
   distinct(ecoregion, species, season, status, n_month_year, n_month_season) %>%
-  inner_join(avospace, by = "species")
+  inner_join(avospace_8, by = "species")
 
 # save full traitspace with metadata (ecoregion, season, mig status, annual months present, seasonal month present)
 write.csv(eco_season_pca_8, "eco_region_season_traitspace_PCA_BI.csv")
@@ -422,7 +422,7 @@ write.csv(eco_beak_season_pca_5, "eco_region_season_traitspace_PCA_beak_BI.csv")
 ```
 
 
-# ------------------Plotting interesting patterns that have spotted with variance plots earlier with plot.dispRity----------------------
+# ------------------Plotting preliminary morphospace (PC1-3)----------------------
 
 ```{r}
 # create yearly ecoregion x migratory status subsets from full PCA
@@ -682,7 +682,7 @@ dev.off() # seems to be more variants between residents and migrants in ecoregio
 
 # checking monthly migrant group variance----------------
 
-eco_beak_month_mig_group <- eco_pca %>%
+eco_month_mig_group <- eco_pca %>%
   distinct(ecoregion, n_month_year, species) %>%
   {
     split(.$species, paste(.$ecoregion, .$n_month_year, sep = "_"))
@@ -692,29 +692,23 @@ lengths(eco_month_mig_group) # only one ecoregion (Caledon conifer forests) has 
 
 # select.axes on subsetted ecoregional migrant group matrices
 
-
-beak_eco_month_axes <- select.axes(beak_pca, group = eco_beak_month_mig_group, threshold = 0.95, inc.threshold = TRUE)
+eco_month_axes <- select.axes(pca, group = eco_month_mig_group, threshold = 0.95, inc.threshold = TRUE)
 # get dimensions necessary for each group
 
-# this time 5 dimensions would be needed as for English lowland forest migrants present for 2 months of the year explains only 94.9% of variance (bit silly but will save 5 dims)
+# 7 dimensions needed
 
-summary(beak_eco_month_axes) # PC5 explains 100% of variance in all groups (apart from migrant_month1 where is NA)
+summary(eco_month_axes) # PC1:7 explains 96.2 to 99.2% of variance (apart from migrant_month1 where is NA)
 
-pdf("Beak_PCA_axes_variance_explained_by_ecoregion_mon_present_group.pdf", width = 14, height = 10)
-plot(beak_eco_month_axes)
-dev.off() # cant save due to same issue as before
-
-
-beak_avospace_5 <- as_tibble(pca$x, rownames = "species") %>%
-  select(species, any_of(paste0("PC", 1:5))) # save 5 dimensions
+avospace_8 <- as_tibble(pca$x, rownames = "species") %>%
+  select(species, any_of(paste0("PC", 1:7)))
 
 
-eco_beak_season_pca_5 <- assemb %>%
+eco_season_pca_8 <- assemb %>%
   distinct(ecoregion, species, season, status, n_month_year, n_month_season) %>%
-  inner_join(beak_avospace_5, by = "species")
+  inner_join(avospace_8, by = "species")
 
 # save full traitspace with metadata (ecoregion, season, mig status, annual months present, seasonal month present)
-write.csv(eco_beak_season_pca_5, "eco_region_season_traitspace_PCA_beak_BI.csv")
+write.csv(eco_season_pca_8, "eco_region_season_traitspace_PCA_beak_BI_HWI.csv")
 
 
 

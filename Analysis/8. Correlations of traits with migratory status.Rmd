@@ -7,6 +7,7 @@
 #load packages
 
 ```{r}
+library(tidyr)
 library(nlme)
 library(ape) # gls(model, tree, correlation = corBrownian) # assumes brownian motion model
 # or phytools
@@ -15,10 +16,10 @@ library(ape) # gls(model, tree, correlation = corBrownian) # assumes brownian mo
 # load trait data and metadata--------
 ```{r}
 avo <- read.csv("Data/Processed/raw_avonet_traits.csv")
-meta <- read.csv("eco_region_season_traitspace_PCA_BI.csv")
+meta <- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI.csv")
 
 trait_cols <-
-    avo <- avo %.%
+    avo <- avo %>%
     left_join(trait_cols, meta, by = "species")
 
 

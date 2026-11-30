@@ -170,16 +170,7 @@ dev.off()
 # PC 3V4:
 
 
-pdf("ordi_1.pdf", width = 12, height = 6)
-
-avospace <- avospace %>% mutate(status = factor(status))
-pal <- setNames(hcl.colors(nlevels(avospace$status), "Dark 3"), levels(avospace$status))
-
-panels <- expand.grid(
-  ecoregion = sort(unique(avospace$ecoregion)),
-  season = sort(unique(avospace$season)),
-  stringsAsFactors = FALSE
-)
+pdf("ordi_2.pdf", width = 12, height = 6)
 
 par(
   mfrow = c(n_distinct(avospace$season), n_distinct(avospace$ecoregion)),
@@ -207,8 +198,10 @@ for (i in seq_len(nrow(panels))) {
   if (i == 1) legend("topright", legend = names(pal), fill = pal, bty = "n", cex = 0.7)
 }
 
-dev.off()
+dev.off() # need to workout why this second ordi plot is plotting each plot on a seperate page
 
 # again centroids very overlapping across all seasons and ecoregions, however, again in european atlantic migrants less so, especially in autumn, spring and winter
 # highlights importance of llokiong at overlap on individual axes- suggests again maybe shape/ beaklength and beak shape/wing length more important than size for seperating migrants?
 ```
+
+# work out how to plot distance of migrant to resident centroid and resident to migrant centroid

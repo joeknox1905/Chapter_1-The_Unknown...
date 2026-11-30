@@ -1,4 +1,4 @@
-\begin{thebibliography}{50}
+\begin{thebibliography}{51}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -11,6 +11,13 @@ S.~Bauer and B.~J. Hoye.
 \newblock \emph{Science}, 344, 4 2014.
 \newblock ISSN 0036-8075.
 \newblock \doi{10.1126/science.1242552}.
+
+\bibitem[Bellvé et~al.(2026)Bellvé, Miyajima, and Jarzyna]{Bellv2026}
+André~M. Bellvé, Reymond~J. Miyajima, and Marta~A. Jarzyna.
+\newblock Spatial and seasonal variation in avian dietary strategies.
+\newblock \emph{Global Ecology and Biogeography}, 35, 7 2026.
+\newblock ISSN 1466-822X.
+\newblock \doi{10.1111/geb.70276}.
 
 \bibitem[Blonder(2018)]{Blonder2018}
 Benjamin Blonder.
@@ -81,13 +88,6 @@ Kevin~J. Gaston.
 \newblock ISSN 0003-0147.
 \newblock \doi{10.1086/702250}.
 
-\bibitem[Gaüzère et~al.(2025)Gaüzère, Violle, Schrodt, Grenié, Santini, Hedde, Porcher, Goury, Beck, and Thuiller]{Gazre2025}
-Pierre Gaüzère, Cyrille Violle, Franziska Schrodt, Matthias Grenié, Luca Santini, Mickaël Hedde, Emmanuelle Porcher, Romain Goury, Miriam Beck, and Wilfried Thuiller.
-\newblock Bridging macroecology and temporal dynamics to better attribute global change impacts on biodiversity.
-\newblock \emph{Global Ecology and Biogeography}, 34, 7 2025.
-\newblock ISSN 1466-822X.
-\newblock \doi{10.1111/geb.70086}.
-
 \bibitem[Germain et~al.(2023)Germain, Feng, Buffan, Carmona, Chen, Graves, Tobias, Rahbek, Lei, Fjeldså, Hosner, Gilbert, Zhang, and Nogués-Bravo]{Germain2023}
 Ryan~R. Germain, Shaohong Feng, Lucas Buffan, Carlos~P. Carmona, Guangii Chen, Gary~R. Graves, Joseph~A. Tobias, Carsten Rahbek, Fumin Lei, Jon Fjeldså, Peter~A. Hosner, M.~Thomas~P. Gilbert, Guojie Zhang, and David Nogués-Bravo.
 \newblock Changes in the functional diversity of modern bird species over the last million years.
@@ -100,14 +100,6 @@ Madhurankhi Goswami, Purnita Bhattacharyya, Indranil Mukherjee, and Prosun Tribe
 \newblock Functional diversity: An important measure of ecosystem functioning.
 \newblock \emph{Advances in Microbiology}, 07:\penalty0 82--93, 10 2016.
 \newblock \doi{10.4236/aim.2017.71007}.
-
-\bibitem[Green et~al.(2022)Green, Brookson, Hardy, and Crowder]{10.1098/rspb.2022.0071}
-Stephanie~J. Green, Cole~B. Brookson, Natasha~A. Hardy, and Larry~B. Crowder.
-\newblock Trait-based approaches to global change ecology: moving from description to prediction.
-\newblock \emph{Proceedings of the Royal Society B: Biological Sciences}, 289\penalty0 (1971):\penalty0 20220071, 03 2022.
-\newblock ISSN 0962-8452.
-\newblock \doi{10.1098/rspb.2022.0071}.
-\newblock URL \url{https://doi.org/10.1098/rspb.2022.0071}.
 
 \bibitem[Guillerme et~al.(2020)Guillerme, Puttick, Marcy, and Weisbecker]{Guillerme2020}
 Thomas Guillerme, Mark~N. Puttick, Ariel~E. Marcy, and Vera Weisbecker.
@@ -222,6 +214,14 @@ Christy~M. Mccain and Sarah~R.B. King.
 \newblock ISSN 13652486.
 \newblock \doi{10.1111/gcb.12499}.
 
+\bibitem[McGill et~al.(2015)McGill, Dornelas, Gotelli, and Magurran]{MCGILL2015104}
+Brian~J. McGill, Maria Dornelas, Nicholas~J. Gotelli, and Anne~E. Magurran.
+\newblock Fifteen forms of biodiversity trend in the anthropocene.
+\newblock \emph{Trends in Ecology & Evolution}, 30\penalty0 (2):\penalty0 104--113, 2015.
+\newblock ISSN 0169-5347.
+\newblock \doi{https://doi.org/10.1016/j.tree.2014.11.006}.
+\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0169534714002456}.
+
 \bibitem[Neumann et~al.(2022)Neumann, Davis, Fuhlendorf, Andersson, Elmore, and Goodman]{https://doi.org/10.1002/ecs2.4149}
 L.~K. Neumann, C.~A. Davis, S.~D. Fuhlendorf, K.~Andersson, R.~D. Elmore, and L.~E. Goodman.
 \newblock Understanding how diel and seasonal rhythms affect the movements of a small non-migratory bird.
@@ -229,13 +229,12 @@ L.~K. Neumann, C.~A. Davis, S.~D. Fuhlendorf, K.~Andersson, R.~D. Elmore, and L.
 \newblock \doi{https://doi.org/10.1002/ecs2.4149}.
 \newblock URL \url{https://esajournals.onlinelibrary.wiley.com/doi/abs/10.1002/ecs2.4149}.
 
-\bibitem[Nunes et~al.(2026)Nunes, Niederman, and Dreiss]{NUNES2026182318}
-Laura~A. Nunes, Talia~E. Niederman, and Lindsay~M. Dreiss.
-\newblock Mapping potential global change impacts on biodiversity important areas of the contiguous us.
-\newblock \emph{Science of The Total Environment}, 1052:\penalty0 182318, 2026.
-\newblock ISSN 0048-9697.
-\newblock \doi{https://doi.org/10.1016/j.scitotenv.2026.182318}.
-\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0048969726009861}.
+\bibitem[Oliveira et~al.(2016)Oliveira, Machac, Costa, Brooks, Davidson, Rondinini, and Graham]{Oliveira2016}
+Brunno~F. Oliveira, Antonin Machac, Gabriel~C. Costa, Thomas~M. Brooks, Ana~D. Davidson, Carlo Rondinini, and Catherine~H. Graham.
+\newblock Species and functional diversity accumulate differently in mammals.
+\newblock \emph{Global Ecology and Biogeography}, 25:\penalty0 1119--1130, 9 2016.
+\newblock ISSN 1466-822X.
+\newblock \doi{10.1111/geb.12471}.
 
 \bibitem[Oskyrko et~al.(2024)Oskyrko, Mi, Meiri, and Du]{Oskyrko2024}
 Oleksandra Oskyrko, Chunrong Mi, Shai Meiri, and Weiguo Du.
@@ -264,14 +263,6 @@ Owen~L. Petchey and Kevin~J. Gaston.
 \newblock \emph{Ecology Letters}, 9:\penalty0 741--758, 6 2006.
 \newblock ISSN 1461-023X.
 \newblock \doi{10.1111/j.1461-0248.2006.00924.x}.
-
-\bibitem[Pfenning-Butterworth et~al.(2024)Pfenning-Butterworth, Buckley, Drake, Farner, Farrell, Gehman, Mordecai, Stephens, Gittleman, and Davies]{PFENNINGBUTTERWORTH2024e270}
-Alaina Pfenning-Butterworth, Lauren~B Buckley, John~M Drake, Johannah~E Farner, Maxwell~J Farrell, Alyssa-Lois~M Gehman, Erin~A Mordecai, Patrick~R Stephens, John~L Gittleman, and T~Jonathan Davies.
-\newblock Interconnecting global threats: climate change, biodiversity loss, and infectious diseases.
-\newblock \emph{The Lancet Planetary Health}, 8\penalty0 (4):\penalty0 e270--e283, 2024.
-\newblock ISSN 2542-5196.
-\newblock \doi{https://doi.org/10.1016/S2542-5196(24)00021-4}.
-\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S2542519624000214}.
 
 \bibitem[Pigot et~al.(2020)Pigot, Sheard, Miller, Bregman, Freeman, Roll, Seddon, Trisos, Weeks, and Tobias]{Pigot2020}
 Alex~L. Pigot, Catherine Sheard, Eliot~T. Miller, Tom~P. Bregman, Benjamin~G. Freeman, Uri Roll, Nathalie Seddon, Christopher~H. Trisos, Brian~C. Weeks, and Joseph~A. Tobias.
@@ -342,12 +333,26 @@ Jan {Vigués Jorba}, Daniel Scherrer, François Duchenne, Florian Zellweger, Mar
 \newblock \doi{https://doi.org/10.1016/j.ecolind.2025.113855}.
 \newblock URL \url{https://www.sciencedirect.com/science/article/pii/S1470160X2500785X}.
 
+\bibitem[Violle et~al.(2007)Violle, Navas, Vile, Kazakou, Fortunel, Hummel, and Garnier]{Violle2007}
+Cyrille Violle, Marie‐Laure Navas, Denis Vile, Elena Kazakou, Claire Fortunel, Irène Hummel, and Eric Garnier.
+\newblock Let the concept of trait be functional!
+\newblock \emph{Oikos}, 116:\penalty0 882--892, 5 2007.
+\newblock ISSN 0030-1299.
+\newblock \doi{10.1111/j.0030-1299.2007.15559.x}.
+
 \bibitem[Wilman et~al.(2014)Wilman, Belmaker, Simpson, de~la Rosa, Rivadeneira, and Jetz]{Wilman2014}
 Hamish Wilman, Jonathan Belmaker, Jennifer Simpson, Carolina de~la Rosa, Marcelo~M. Rivadeneira, and Walter Jetz.
 \newblock Eltontraits 1.0: Species‐level foraging attributes of the world's birds and mammals.
 \newblock \emph{Ecology}, 95:\penalty0 2027--2027, 7 2014.
 \newblock ISSN 0012-9658.
 \newblock \doi{10.1890/13-1917.1}.
+
+\bibitem[Yaxley et~al.(2023)Yaxley, Skeels, and Foley]{Yaxley2023}
+Keaghan~J. Yaxley, Alexander Skeels, and Robert~A. Foley.
+\newblock Global variation in the relationship between avian phylogenetic diversity and functional distance is driven by environmental context and constraints.
+\newblock \emph{Global Ecology and Biogeography}, 32, 2023.
+\newblock ISSN 14668238.
+\newblock \doi{10.1111/geb.13762}.
 
 \bibitem[Zamora-López et~al.(2026)Zamora-López, Guerrero-Gómez, Torralva, Zamora-Marín, Herrero-Reyes, Guerreiro, and Oliva-Paterna]{ZAMORALOPEZ2026119617}
 Antonio Zamora-López, Adrián Guerrero-Gómez, Mar Torralva, José~Manuel Zamora-Marín, Antonio~Andrés Herrero-Reyes, Pedro~Miguel Guerreiro, and Francisco~José Oliva-Paterna.

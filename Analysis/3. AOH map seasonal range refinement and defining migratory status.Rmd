@@ -237,9 +237,9 @@ make.pools <- function(use_aoh = FALSE) { # adding so can use un-refined birdlif
         cross_join(tibble(month = month_cols)) %>%
         left_join(pheno_long, by = c("species", "month")) %>%
         mutate(code = if_else(code == 4 & !species %in% pass_sp, 3, code)) %>%
-        # if species has passage range in birdlife but no passage phenology in Bellve et al (2026), use non-breeding range for those months (estimates distribution for these months)
+        # if species have passage phenology in Bellve et al (2026) but no passage range in birdlife, use non-breeding range for those months (estimates distribution for these months)
         filter(seasonal == 1 | seasonal == code) %>% # resident polygons count in every month, non-resident polygons only count in a month if they match the phenology from Bellve et al (2026).
-        distinct(ecoregion, species, month) %>% # ensures one row per species, else partial migrants may be duplicated if they have breeding and non-breeding layers overlapping the same ecoregion.
+        distinct(ecoregion, sisid, species, month) %>% # ensures one row per species, else partial migrants may be duplicated if they have breeding and non-breeding layers overlapping the same ecoregion.
         mutate(season = unname(season_lookup[month])) # assign each month to the seasons specified above.
 
     # Check species omitted due to no phenology (or birdlife range matching phenology)
@@ -247,6 +247,8 @@ make.pools <- function(use_aoh = FALSE) { # adding so can use un-refined birdlif
     lost <- range_eco %>%
         distinct(ecoregion, sisid, species) %>%
         anti_join(eco_month, by = c("ecoregion", "species"))
+
+    setdiff(range_all$species[range_all$km2 >= min_km2], pools_aoh$season$species)
 
     # Get migratory status based on months present to see if migrant contribution differs between passage/short-stay species and longer-stay species-----
 
@@ -269,7 +271,9 @@ pools_aoh <- make.pools()
 
 length(unique(pools_aoh$season$species)) # 219 species retained after aoh refinement
 
-length(unique(pools_aoh$aoh_dropped$species)) # range rows removed after aoh verification (40 species lost)
+length(unique(pools_aoh$aoh_dropped$species)) # range rows removed after aoh verification (40 range polygons lost)
+setdiff(range_all$species[range_all$km2 >= min_km2], pools_aoh$season$species) # distinct species lost after aoh refinement
+
 length(unique(pools_aoh$lost$species)) # range rows removed by phenology matching (0)
 
 saveRDS(pools_aoh$season, paste0(out_dir, "seasonal_ecoregion_pools_aoh.rds")) # seasonal

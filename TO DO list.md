@@ -13,8 +13,9 @@ Chapter 1:
 
 
 To do:
+[] re-run aoh part with sisid
 [] rerun PCA (got to HWI bit) and  ordi/ellipse plots
-[] taxonomic mismatching- birdlife v8 to v10 using mctavish from Rob 
+[] taxonomic mismatching- birdlife v8 to v10 using mctavish from Rob, use sisid from birdlife metadata to identify which species the birdlife names refer to in cases of many birdlife to one taxonomy matches
 [] unit test originality vs specialisation metrics
 [] get raw traits and then plot correlations of each trait- or can do after and get from literature when have disprity as a distribution e.g. subsets of each quantile of the distribution against traits (histograms or as violin plots)
 [] Work on report- need to cite second paragraph (stewart et al etc) and make sure that it reads ok and that you have cites actual studies and what they have found so far.

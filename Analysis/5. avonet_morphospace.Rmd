@@ -40,7 +40,7 @@ get.residuals <- function(x) {
 
 # Read in, select and match trait data-----------------
 ```{r}
-assemb <- readRDS("Data/Processed/seasonal_ecoregion_pools_aoh") # species from britain and ireland for full annual trait space
+assemb <- readRDS("Data/Processed/seasonal_ecoregion_pools_aoh.rds") # species from britain and ireland for full annual trait space (219 species)
 
 # load avonet trait data
 avonet <- read.csv("Data/Raw/AVONET1_BirdLife.csv") # trait means in Birdlife V7
@@ -64,7 +64,6 @@ avonet_crosswalk %>%
   View()
 
 # Old Birdlife names to use to get traits from AVONET database, retaining Birdlife V10 names
-# Also get taxonomy match from Rob in future
 avonet_lookup <- c(
   Curruca_communis = "Sylvia_communis",
   Curruca_curruca = "Sylvia_curruca",
@@ -87,10 +86,9 @@ avonet_na_any <- avonet_traits %>%
   print()
 avonet_na_all <- avonet_traits %>%
   filter(if_all(-species, is.na)) %>%
-  print()
-
-# save raw avonet traits for britain ireland
-write.csv(avonet_traits, "raw_avonet_traits.csv")
+  print() <-
+  # save raw avonet traits for britain ireland
+  write.csv(avonet_traits, "raw_avonet_traits.csv")
 ```
 
 
@@ -124,10 +122,8 @@ minus_HWI <- ggcorrplot(cor(my_residual_data[, 1:9]), hc.order = TRUE)
 # tail length correlated with wing traits
 # secondary 1 and wing length correlated
 # beak length measurements correlated
+# beak width and depth correlated
 # body mass not correlated with anything so effectively removes allometry
-
-
-pdf(minus_HWI, "corrplots_compared_+/-_HWI.pdf")
 ```
 
 
@@ -140,7 +136,7 @@ pca <- prcomp(my_residual_data, scale. = TRUE) # scale
 full_space_axes <- select.axes(pca, threshold = 0.95, inc.threshold = TRUE) # select axes using disprity
 # 6 dimensions needed
 
-summary(full_space_axes) # PCs1:6 explain 95.5% of variance
+summary(full_space_axes) # PCs1:6 explain 95.6% of variance
 
 pdf("PCA_axes_variance_explained_full_BI_space", width = 14, height = 10)
 plot(full_space_axes)
@@ -164,7 +160,7 @@ eco_mig_group <- eco_pca %>%
     split(.$species, paste(.$ecoregion, .$status, sep = "_"))
   } # list of species in each migrant group by ecoregion
 
-lengths(eco_mig_group) # 15 to 122 species per group
+lengths(eco_mig_group) # 53 to 131 species per group
 
 # select.axes on subsetted ecoregional migrant group matrices
 year_eco_mig_axes <- select.axes(pca, group = eco_mig_group, threshold = 0.95, inc.threshold = TRUE)
@@ -176,12 +172,12 @@ plot(year_eco_mig_axes) # PC2 tends to explain relatively more variation than PC
 
 
 
-summary(year_eco_mig_axes) # explains 96 to 97.9% of variance across ecoregions and migrant groups
+summary(year_eco_mig_axes) # PC1:7 explains 97.1 to 98.1% of variance across ecoregions and migrant groups
 
 
 pdf("PCA_axes_variance_explained_by_ecoregion_status_year_group.pdf", width = 14, height = 10)
 plot(year_eco_mig_axes)
-dev.off()
+dev.off() # across all ecoregions, migrants and residents generally differ in the variance explained by PC2 vs 3. Migrant shave more variance explained by PC2, whilst residents have more variance explained by PC3.
 ```
 
 
@@ -191,6 +187,7 @@ dev.off()
 # join metadata (migratory status, monthly presence)
 
 eco_season_pca <- assemb %>%
+  filter(n_month_season > 0) %>%
   distinct(ecoregion, species, season, status, n_month_year, n_month_season) %>%
   inner_join(avospace, by = "species")
 
@@ -200,7 +197,7 @@ eco_season_mig_group <- eco_season_pca %>%
     split(.$species, paste(.$ecoregion, .$status, .$season, sep = "_"))
   } # list of species in each migrant group by ecoregion and season
 
-lengths(eco_season_mig_group) # 15 to 102 species per group
+lengths(eco_season_mig_group) # 34 to 131 species per group
 
 # select.axes on subsetted ecoregional migrant group matrices
 
@@ -211,11 +208,11 @@ season_eco_mig_axes <- select.axes(pca, group = eco_season_mig_group, threshold 
 
 plot(season_eco_mig_axes) # difference in variance explained tends to be between ecorgions and between resident and migrant groups than between seasons. Again difference is in relative variance explained by PC2 to 3
 
-summary(season_eco_mig_axes) # explains 96 to 98.1% of variance
+summary(season_eco_mig_axes) # explains 97.1 to 98.1% of variance
 
 pdf("PCA_axes_variance_explained_by_ecoregion_status_season_group.pdf", width = 14, height = 10)
 plot(season_eco_mig_axes)
-dev.off()
+dev.off() # again seems that between seasons migrant groups are differing along PC2 v 3, so suggests this difference in variance is not neccasrily driven by migratory status
 ```
 
 
@@ -229,17 +226,17 @@ eco_month_mig_group <- eco_pca %>%
   } # list of species in each group by ecoregion and number of months present (more granular migratory status definition)
 
 lengths(eco_month_mig_group)
-# 0 to 72 species per group- only one ecoregion (Caledon conifer forests) has migrant present in only one month of the year. species-level metrics will work better than group-level metrics for this monthly migrant analysis but still will not be able to include groups with <3 species in model
+# 0 to 131 species per group- no ecoregions have migrants present in only one month of the year. species-level metrics will work better than group-level metrics for this monthly migrant analysis but still will not be able to include groups with <3 species in modelm so may need to restrict to month 3
 
 
 eco_month_axes <- select.axes(pca, group = eco_month_mig_group, threshold = 0.95, inc.threshold = TRUE)
 # 8 dimensions necessary for each group
 
-summary(eco_month_axes) # PC8 (not enough variance explained by 7 dimensions for european_atlantic_migrants present for 9 months of the year) explains 97.8 to 99.9% of variance in all groups (apart from migrant_month1 where is NA)
+summary(eco_month_axes) # PC1:8 explain 98-100% of variance for each group
 
 pdf("PCA_axes_variance_explained_by_ecoregion_mon_present_group.pdf", width = 14, height = 10)
 plot(eco_month_axes)
-dev.off() # cannot plot due to lack of species present in only 1 month of year
+dev.off() # too many groups to plot clearly
 
 
 # may need to check whether number of dimensions is enough for migrant grouping by number of months present in each season if decide to do this--------------
@@ -250,7 +247,7 @@ eco_month_season_mig_group <- eco_season_pca %>%
     split(.$species, paste(.$ecoregion, .$season, .$n_month_season, sep = "_"))
   } # list of species in each group by ecoregion and number of months present (more granular migratory status definition)
 
-lengths(eco_month_season_mig_group) # JK:TG<- 0 to 124 species, notably low species richness in winter, would have to rarefy, also number of months for each season, would have to run seperate models for each season. not ideal- maybe better not to model and look at raw output of funcitonal uniquenesss per group
+lengths(eco_month_season_mig_group) # 0 to 170 species, lower species richness with less months present in each season (species present in all months of the season includes residents), would have to rarefy, also number of months for each season, would have to run seperate models for each season. not ideal- maybe better not to model and look at raw output of funcitonal uniquenesss per group
 
 
 eco_month_season_axes <- select.axes(pca, group = eco_month_season_mig_group, threshold = 0.95, inc.threshold = TRUE)
@@ -258,7 +255,7 @@ eco_month_season_axes <- select.axes(pca, group = eco_month_season_mig_group, th
 
 eco_month_season_axes # 7 dimensions needed
 
-summary(eco_month_season_axes) # PC1:7 explain 96.3 to 99.4% of variance in all groups
+summary(eco_month_season_axes) # PC1:7 explain 97.1 to 99.9% of variance in all groups
 
 pdf("PCA_axes_variance_explained_by_ecoregion_season_mon_present_group.pdf", width = 14, height = 10)
 plot(eco_month_season_axes)

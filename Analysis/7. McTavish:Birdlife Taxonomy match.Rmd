@@ -16,6 +16,27 @@ library(clootl)
 
 tav_tax <- read.csv("Data/Raw/OTT_crosswalk_2025.csv")
 
+tav_tax <- tav_tax %>%
+    select(Birdlife_name, sci_name_2025)
+
+
+birdlife_10_name_BI <- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI.csv")
+
+
+tax_df <- birdlife_10_name_BI %>%
+    mutate(species = str_replace_all(species, "_", " ")) %>%
+    rename(Birdlife_name_v10 = species) %>%
+    left_join(tav_tax,
+        by = c("Birdlife_name_v10" = "Birdlife_name"),
+        keep = TRUE
+    ) %>%
+    rename(Birdlife_name_v8 = Birdlife_name)
+
+tax_df %>%
+    distinct(Birdlife_name_v10) %>%
+    is.na()
+
+
 # Load McTavish taxonomy
 mctav <- read.csv(
     here::here(

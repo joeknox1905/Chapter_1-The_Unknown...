@@ -13,12 +13,13 @@ Chapter 1:
 
 
 To do:
+[] rerun PCA (got to HWI bit) and  ordi/ellipse plots
+[] taxonomic mismatching- birdlife v8 to v10 using mctavish from Rob 
 [] unit test originality vs specialisation metrics
 [] get raw traits and then plot correlations of each trait- or can do after and get from literature when have disprity as a distribution e.g. subsets of each quantile of the distribution against traits (histograms or as violin plots)
 [] Work on report- need to cite second paragraph (stewart et al etc) and make sure that it reads ok and that you have cites actual studies and what they have found so far.
 [] make uniquness and specialization metrics
 [] start analyses
-[] taxonomic mismatching- birdlife v8 to v10 using mctavish from Rob 
 [] run models of migratory status against species-level disprity metrics with PGLS (brms package)
 
 

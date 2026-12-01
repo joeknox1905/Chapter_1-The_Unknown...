@@ -487,6 +487,35 @@ mean(dist_rank[seq_len(min(k, sum((dist_rank))))], na.rm = TRUE) #get the mean o
 
 make.metric(species.five.nearest.neighbour.distance) # dimension level 2, returns one (mean) value per element (species)
 
+
+#testing complete overlap
+
+
+#metric for calculating innovation of species?
+
+#distance along centroid of all other PCs/distance from centroid along PC1 (elaborative traits)- larger = more innovative traits, so not just elaborating on existing traits but coming up with new traits/niches? More indicative of trait uniqueness rather than niche uniqueness
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #----------------metric for calculating distribution of species within each group around centroid----------------
 
 #which migrants are most unique among migrants?

@@ -283,7 +283,7 @@ avospace_8 <- as_tibble(pca$x, rownames = "species") %>%
 
 
 eco_season_pca_8 <- assemb %>%
-  distinct(ecoregion, species, season, status, n_month_year, n_month_season) %>%
+  distinct(ecoregion, sisid, species, season, status, n_month_year, n_month_season) %>%
   inner_join(avospace_8, by = "species")
 
 # save full traitspace with metadata (ecoregion, season, mig status, annual months present, seasonal month present)
@@ -410,7 +410,7 @@ beak_avospace_5 <- as_tibble(pca$x, rownames = "species") %>%
 
 
 eco_beak_season_pca_5 <- assemb %>%
-  distinct(ecoregion, species, season, status, n_month_year, n_month_season) %>%
+  distinct(ecoregion, sisid, species, season, status, n_month_year, n_month_season) %>%
   inner_join(beak_avospace_5, by = "species")
 
 # save full traitspace with metadata (ecoregion, season, mig status, annual months present, seasonal month present)
@@ -700,7 +700,7 @@ avospace_8 <- as_tibble(pca$x, rownames = "species") %>%
 
 
 eco_season_pca_8 <- assemb %>%
-  distinct(ecoregion, species, season, status, n_month_year, n_month_season) %>%
+  distinct(ecoregion, sisid, species, season, status, n_month_year, n_month_season) %>%
   inner_join(avospace_8, by = "species")
 
 # save full traitspace with metadata (ecoregion, season, mig status, annual months present, seasonal month present)

@@ -242,25 +242,25 @@ make.pools <- function(use_aoh = FALSE) { # adding so can use un-refined birdlif
         distinct(ecoregion, sisid, species, month) %>% # ensures one row per species, else partial migrants may be duplicated if they have breeding and non-breeding layers overlapping the same ecoregion.
         mutate(season = unname(season_lookup[month])) # assign each month to the seasons specified above.
 
+
     # Check species omitted due to no phenology (or birdlife range matching phenology)
 
     lost <- range_eco %>%
         distinct(ecoregion, sisid, species) %>%
         anti_join(eco_month, by = c("ecoregion", "species"))
 
-    setdiff(range_all$species[range_all$km2 >= min_km2], pools_aoh$season$species)
 
     # Get migratory status based on months present to see if migrant contribution differs between passage/short-stay species and longer-stay species-----
 
     eco_year <- eco_month %>%
-        count(ecoregion, species, name = "n_month_year") %>% # get number of month columns for each species (i.e. yearly presence) and assign to column
+        count(ecoregion, sisid, species, name = "n_month_year") %>% # get number of month columns for each species (i.e. yearly presence) and assign to column
         mutate(status = if_else(n_month_year == length(month_cols), "resident", "migrant")) # species present year-round are classed as residents, all other other species are classed as migrants
 
     # get seasonal presence
     eco_season <- eco_month %>%
-        count(ecoregion, species, season, name = "n_month_season") %>% # number of months present in season
-        complete(nesting(ecoregion, species), season = unique(season_lookup), fill = list(n_month_season = 0)) %>% # if a species is present in at least 1 month, it is counted as present in that season, with NA species x season combos filled in as 0
-        left_join(eco_year, by = c("ecoregion", "species")) # join to annual presence
+        count(ecoregion, sisid, species, season, name = "n_month_season") %>% # number of months present in season
+        complete(nesting(ecoregion, sisid, species), season = unique(season_lookup), fill = list(n_month_season = 0)) %>% # if a species is present in at least 1 month, it is counted as present in that season, with NA species x season combos filled in as 0
+        left_join(eco_year, by = c("ecoregion", "sisid", "species")) # join to annual presence
 
     list(season = eco_season, lost = lost, aoh_dropped = aoh_dropped)
 }
@@ -272,7 +272,13 @@ pools_aoh <- make.pools()
 length(unique(pools_aoh$season$species)) # 219 species retained after aoh refinement
 
 length(unique(pools_aoh$aoh_dropped$species)) # range rows removed after aoh verification (40 range polygons lost)
-setdiff(range_all$species[range_all$km2 >= min_km2], pools_aoh$season$species) # distinct species lost after aoh refinement
+
+setdiff(range_all$species[range_all$km2 >= min_km2], pools_aoh$season$species) # 31 distinct species lost after aoh refinement, most marine species apart from Lagopus muta and Apus apus
+
+range_all %>% filter(species %in% c("Lagopus_muta", "Apus_apus"))
+pheno_long %>% filter(species %in% c("Lagopus_muta", "Apus_apus")) # maybe due aoh maps representing them poorly.
+
+
 
 length(unique(pools_aoh$lost$species)) # range rows removed by phenology matching (0)
 

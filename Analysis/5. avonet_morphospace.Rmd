@@ -86,9 +86,9 @@ avonet_na_any <- avonet_traits %>%
   print()
 avonet_na_all <- avonet_traits %>%
   filter(if_all(-species, is.na)) %>%
-  print() <-
-  # save raw avonet traits for britain ireland
-  write.csv(avonet_traits, "raw_avonet_traits.csv")
+  print()
+# save raw avonet traits for britain ireland
+write.csv(avonet_traits, "raw_avonet_traits.csv")
 ```
 
 
@@ -154,8 +154,29 @@ eco_pca <- assemb %>%
   distinct(ecoregion, species, status, n_month_year) %>%
   inner_join(avospace, by = "species")
 
-eco_mig_group <- eco_pca %>%
-  distinct(ecoregion, species, status) %>%
+eco_mig_group <- eco_pca %>% pca() <- prcomp(my_residual_data, scale. = TRUE) # scale
+
+full_space_axes <- select.axes(pca, threshold = 0.95, inc.threshold = TRUE) # select axes using disprity
+# 6 dimensions needed
+
+summary(full_space_axes) # PCs1:6 explain 95.6% of variance
+
+pdf("PCA_axes_variance_explained_full_BI_space", width = 14, height = 10)
+plot(full_space_axes)
+dev.off()
+
+
+# create dataframe with tibble for joining metadata
+avospace <- as_tibble(pca$x, rownames = "species") %>%
+  select(species, starts_with(paste0("PC")))
+
+# check that dimensions are ok for groups in yearly migrant contribution analysis---
+
+# join metadata (migratory status, monthly presence)
+eco_pca <- assemb %>%
+  distinct(ecoregion, species, status, n_month_year) %>%
+  inner_join(avospace, by = "species")
+distinct(ecoregion, species, status) %>%
   {
     split(.$species, paste(.$ecoregion, .$status, sep = "_"))
   } # list of species in each migrant group by ecoregion

@@ -36,6 +36,14 @@ get.residuals <- function(x) {
   LogTrait <- log(x)
   ResTrait <- lm(LogTrait ~ LogMass)$residuals
 }
+
+
+get.residuals <- function(trait, mass) {
+  lm(log(trait) ~ log(mass))$residuals
+}
+
+# Usage:
+res_traits <- apply(morph_traits[, -9], 2, get.residuals, mass = morph_traits$Mass)
 ```
 
 # Read in, select and match trait data-----------------
@@ -154,29 +162,8 @@ eco_pca <- assemb %>%
   distinct(ecoregion, species, status, n_month_year) %>%
   inner_join(avospace, by = "species")
 
-eco_mig_group <- eco_pca %>% pca() <- prcomp(my_residual_data, scale. = TRUE) # scale
-
-full_space_axes <- select.axes(pca, threshold = 0.95, inc.threshold = TRUE) # select axes using disprity
-# 6 dimensions needed
-
-summary(full_space_axes) # PCs1:6 explain 95.6% of variance
-
-pdf("PCA_axes_variance_explained_full_BI_space", width = 14, height = 10)
-plot(full_space_axes)
-dev.off()
-
-
-# create dataframe with tibble for joining metadata
-avospace <- as_tibble(pca$x, rownames = "species") %>%
-  select(species, starts_with(paste0("PC")))
-
-# check that dimensions are ok for groups in yearly migrant contribution analysis---
-
-# join metadata (migratory status, monthly presence)
-eco_pca <- assemb %>%
-  distinct(ecoregion, species, status, n_month_year) %>%
-  inner_join(avospace, by = "species")
-distinct(ecoregion, species, status) %>%
+eco_mig_group <- eco_pca %>%
+  distinct(ecoregion, species, status) %>%
   {
     split(.$species, paste(.$ecoregion, .$status, sep = "_"))
   } # list of species in each migrant group by ecoregion
@@ -324,7 +311,12 @@ my_residual_beak_data <- my_residual_data[, c(
 
 
 # Check correlations among morphological traits
-ggcorrplot(cor(my_residual_beak_data), hc.order = TRUE) # beak depth and width and beak length  traits correlated, body mass not correlated with anything as for full space so allometry removed
+beak_plot <- ggcorrplot(cor(my_residual_beak_data), hc.order = TRUE) # beak depth and width and beak length  traits correlated, body mass not correlated with anything as for full space so allometry removed
+
+
+pdf(file = "corrplots_beak_pca.pdf", width = 14, height = 10)
+grid.arrange(beak_plot, nrow = 1)
+dev.off()
 
 # Perform PCA--------------
 beak_pca <- prcomp(my_residual_beak_data, scale. = TRUE) # pca with scaling
@@ -396,7 +388,7 @@ summary(beak_season_eco_mig_axes) # PCs1:4 explain 98.1 to 99.3% of variance
 
 pdf("Beak_PCA_axes_variance_explained_by_ecoregion_status_season_group.pdf", width = 14, height = 10)
 plot(beak_season_eco_mig_axes)
-dev.off() # again almost no variation in variance explained across seasons but a lot along PC2/1 between migrant and resident groups and across ecoregions
+dev.off() # again almost no variation in variance explained across seasons in migrant groups (apart from less variance explained by PC2 in summer compared to other seasons in European atlantic forests) but a lot of variation along PC2/1 between migrant and resident groups within ecoregions
 ```
 
 ## checking monthly migrant defintion groups for the yearly analysis------------------
@@ -780,6 +772,18 @@ write.csv(eco_season_pca_8_2, "eco_region_season_traitspace_PCA_BI_HWI.csv") # f
 #HWI loadings plot----------------
 
 ```{r}
+# PC1 correlates positively with mass, beak width, depth, tail length and secondary 1
+# PC2 correlates negatively with tarsus length and beak length (once other variation is removed)
+# PC3 correlates positively with HWI, mass, beak width and depth and negatively with tarsus length
+# PC4 correlates negatively with secondary 1 and tail length
+# PC5 correlates negatively with tail length and positively with tarsus length and mass
+# PC6 correlates positively with beak depth and negatively with beak width
+# PC7 correlates negatively with HWI, tarsus length and beak width, and positively with beak depth and beak depth and mass
+# PC8 correlates negatively with tail length and positively with secondary 1
+
+# i.e. less important axes seperate out covariation in traits
+
+
 p1_full2 <- autoplot(pca2,
   x = 1, y = 2, data = avospace_8_2, colour = "species",
   loadings = TRUE, loadings.colour = "red",
@@ -818,3 +822,5 @@ pdf("PCA_Loadings_plot_PC1:8_HWI.pdf", width = 14, height = 10)
 plot(pall_full2)
 dev.off()
 `````
+
+

@@ -99,5 +99,7 @@ if (Sys.getenv("AVESDATA_PATH") != "") {
         "Sitta canadensis"
     ))
 }
+
+# add clements taxonomy to final  traitspace data
 ```
 

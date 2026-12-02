@@ -486,7 +486,7 @@ Loadings as an exploration, should not use this to infer trait correlations with
 full_loadings <- as.data.frame(pca$rotation)[1:8]
 
 # PC1 correlates negatively with wing length, tail length and beak shape
-# PC2 correlates positively with beak length and tarsus length (once other variation is removed)
+# PC2 correlates negatively with beak length and tarsus length (once other variation is removed)
 # PC3 correlates positively with beak width and depth and negatively with wing length  (once other variation is removed)
 # PC4 correlates completely with body mass  (once other variation is removed) i.e. body mass explans 11% of variance- comapre size (PC4) to shape space (PC1-3)?
 # PC5 correlates negatively with tarsus length and positively with wing length  (once other variation is removed)

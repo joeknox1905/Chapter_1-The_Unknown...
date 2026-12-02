@@ -35,14 +35,12 @@ ellipse_plot_2 <- ggplot(avospace, aes(PC3, PC4, colour = status)) +
   facet_wrap(~ecoregion) +
   theme_light()
 
-# nestedness of migrant group in resident group in cletic broadleaf forests, but quite a few outliers across all ecoregions, especially in migrant groups
-# otherwise migrants tend to occuoy higher values of PC2 (and to a lesser extent PC1)
-# migrants and residents tend to occupy quite similar volumes of morphospace in each ecoregion, apart from in EUropean atlantic forests and caledon conifer forests
-# in European atlantic forests, residents form a smaller, mostly nested subset within migrants at lower levels of PC1/2 (short beak and tarsus lengths, longer wings and wider/deeper beaks)- but hard to say as variance explained is somewhat artifical (once variance explained by PC1 is removed)
+# for PC1 v 2, high nestedness across all ecoregions, for european atlantic forests residents are almost a complete subset of migrants
+# migrants tend to occupy unique parts at lower levels of PC2 ( correlated with long beaks and tarsi?), residents tend to be slightly more spread along PC1, occupying some unique space at low levels of PC2 (longer wings/TAILS/WIder and deeper beaks)
+# residents and migrants exhibit less overlap in Caledon conifer forests and european atlantic forests
 
-# for PC3 V4, quite similar overlap of groups across ecoregions with high nestedness, although again residents more distinct from migrants in European atlantic forests (residents are mostly a smaller subset of the migrants)
-# again high nestedness, with migrants tending to occupy slighty higher (and lower) values along PC4 (correlates with wider variation in body size? (artificially)), whislt residents more spread along PC3 (beak shape and wing length)
-# for PC1-4 migrants tend to occupy very simialr positions across ecoregions whereas residents change, migrants more likely to be habitat generalists, whilst residents are more specialist?
+# for PC3/4 overlap and position in trait space extremely similar across ecoregions and again quite nested- species composition must be quite similar across ecoregions
+# residents tend to be more spread along PC3 than migrants
 
 # save plots
 

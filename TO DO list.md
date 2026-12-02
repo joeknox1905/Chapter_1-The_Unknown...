@@ -14,7 +14,7 @@ Chapter 1:
 
 To do:
 
-[] r stats (do readings tonight)
+[] r stats- lecture + assignment
 [] thesis plan figure
 [] rerun  ordi/ellipse plots-corrected and not-corrected, got up to ellipse plot 3 for residually-corrected pca
 [] Work on report- need to cite second paragraph (stewart et al etc) and make sure that it reads ok and that you have cites actual studies and what they have found so far.

@@ -20,7 +20,7 @@ To do:
 [] Work on report- need to cite second paragraph (stewart et al etc) and make sure that it reads ok and that you have cites actual studies and what they have found so far.
 [] decide on which PCA to use
 [] help caleb with workshop
-[] get raw traits and then plot correlations of each trait (extract family and plot on pca)- or can do after and get from literature when have disprity as a distribution e.g. subsets of each quantile of the distribution against traits (histograms or as violin plots)
+[] get raw traits and then plot correlations of each trait (extract family if want to do PGLS for raw trait correlations, but can also do after have got result from first anlysis about distributions to look at trait correlations once find distribuiton from reisdent/migrant centroid)- or can do after and get from literature when have disprity as a distribution e.g. subsets of each quantile of the distribution against traits (histograms or as violin plots)
 [] start analyses
 [] run models of migratory status against species-level disprity metrics with PGLS (brms package, glm)
 

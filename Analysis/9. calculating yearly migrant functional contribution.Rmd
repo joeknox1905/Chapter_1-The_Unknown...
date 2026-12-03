@@ -83,14 +83,23 @@ distribution.of.species.from.other.group.centroid <- function(matrix, matrix2) {
   dist<- point.dist(matrix, matrix2) #euclidean distance from each species in group1 to the centroid of group2
   
 } #returns 1 distance value for each element (species)
+
+
+#calculating uniqueness- as distance from five nearest neighbours
+
+species.five.nearest.neighbour.distance<- function(matrix) {
+  dist_mat <- as.matrix(dist(matrix)) # generate a distance matrix
+  apply(dist_mat, 1, function(d) sum(sort(d)[2:6]))  #get smallest 5 distances for each row (species) and sum the distances across all dimensions. exclude self distance ([1])
+}
+
+#returns one value per species
 ```
-
-
 
 ##Load traitspace and convert to matrix------------------------
 
 ```{r}
 traitspace_df <- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI.csv")
+
 
 pc_cols <- names(traitspace_df)[8:13] # get names of PC columns excluding metadata
 species_pcs <- unique(traitspace_df[c("species", pc_cols)]) # get unique pc cols per species # i.e. the full trait space, 1 row per species
@@ -211,6 +220,10 @@ dev.off()
 
 
 #create migrant and resident group by ecoergion and season
+
+#filter to out rows where species not present in a season
+traitspace_df<- traitspace_df %>%
+filter(n_month_season >0)
 
 groups_seasonally <- make.ecoregional.migrant.groups(traitspace_df = traitspace_df, by = c("ecoregion", "season", "status")) #seasonal analysis has additional season split
 

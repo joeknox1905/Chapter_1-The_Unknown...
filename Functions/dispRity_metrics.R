@@ -373,12 +373,12 @@ groups<- custom.subsets()
 ##return distrubtion of group1 species from centroid of group2 and distrubtion of group2 species from centroid of group1
 distribution<- dispRity(groups, metric = distribution.of.species.from.other.group.centroid, between.groups = list(c("A","B"), c("B", "A")))
 
-#plot
-#op <- par(bty = "n", mfrow = c(1, 2))
-#
-point_to_centroid_dists<= plot(distribution,
-     ylab = "Distribution of species distances from centroid by group")
+plot(disp_result,
+ylab = "Distribution of groups to other centroid")
 
+#note can also compare probability of overlap between the dsitributions of distances to each centroid
+#i.e. how similar are the distributions of the two groups from the other group centroid- is one group closer to the other groups centroid then th eother?
+#but may not be needed
 
 
 #unit testing-----------------------------
@@ -413,6 +413,8 @@ half<- floor(length(idx)/2)
   # plot(partial_overlap)
   disp_result<- dispRity(partial_overlap, metric = distribution.of.species.from.other.group.centroid, between.groups = list(c("A","B"), c("B","A")))
 disp_sum<-summary(disp_result)
+
+
 
 test_that("groups with partial overlap should have different distributions of distances from the centroid of the other group", {
 expect_failure(expect_equal(disp_sum$obs.median[1], disp_sum$obs.median[2]))
@@ -454,33 +456,46 @@ test_that("nested group distance to centroid of non-nested group is < non-nested
 metric for calculating distance of species from ecoregional centroid (specialiszation, relative to ecoregion so characterises a species specialism to the niches in their habitat)----------------------------------------------
 
 #same metric as before but need make.migrant.subsets to be per ecoregion, not ecoregion and status and between groups = FALSE
-distribution.of.species.from.other.group.centroid <- function(matrix, matrix2) {
+distribution.of.species.from.centroid <- function(matrix) {
     ## calculate the centroid of the matrices of n-dimensional traitspace
-  point.dist(matrix, matrix2) #euclidean distance from each species in group1 to the centroid of group2
+  point.dist(matrix) #euclidean distance from each species in group1 to the centroid of group2
   
 } #returns 1 distance value for each element (species)
 
 groups<- custom.subsets()
 
 ##return distrubtion of group1 species from centroid of group2 and distrubtion of group2 species from centroid of group1
-distribution<- dispRity(groups, metric = distribution.of.species.from.other.group.centroid, between.groups = FALSE)
+distribution<- dispRity(partial_overlap, metric = distribution.of.species.from.centroid, between.groups = FALSE)
 
 #unit testing----------------------------
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 make.metric(distribution.of.species.from.other.group.centroid) # Dimension level 2- returns with observations as species
 
-# metric for calculating sum of distances of species to its 5 nearest neighbours (uniqueness of species)
 
-species.five.nearest.neighbour.distance <- function(matrix) {
-dist_mat <- dist(scale(matrix), method = "euclidean", diag =FALSE) #calculate euclidean distances by computing distance matrix from trait matrix, removing self-points
-k <- 5 #set neighbours to 5
-nn5_per_species <- apply(dist_mat, 1, function(dist) { #apply function row-wise i.e. for each species:
-  dist_rank <- sort(dist) #sort distances 
-mean(dist_rank[seq_len(min(k, sum((dist_rank))))], na.rm = TRUE) #get the mean of the smallest sum of 5 distances (averaged across all dimensions) for each species
-})
-} #could make proportional e.g. the most funcitonally unique species gets 1 and most similar species gets 0, e.g. (dist(i)-min(dist)) / (max(dist) - min(dist))) i.e. larger distance = larger rank-1
 
+# metric for calculating sum of distances of species to its 5 nearest neighbours (uniqueness of species)--------------------------------------
+
+species.five.nearest.neighbour.distance<- function(matrix) {
+  dist_mat <- as.matrix(dist(matrix)) # generate a distance matrix
+  apply(dist_mat, 1, function(d) sum(sort(d)[2:6]))  #get smallest 5 distances for each row (species) and sum the distances across all dimensions. exclude self distance ([1])
+}
+
+#outputs a matrix, one value (sum of 5 nearest neighbours) per row (species) 
+
+#will need to call with between groups = FALSE 
 
 
 #unit testing--------------
@@ -488,12 +503,52 @@ mean(dist_rank[seq_len(min(k, sum((dist_rank))))], na.rm = TRUE) #get the mean o
 make.metric(species.five.nearest.neighbour.distance) # dimension level 2, returns one (mean) value per element (species)
 
 
-#testing complete overlap
+#test that two matrices of the same type return the same nearest neighbour distances
+
+# testing equal matrices0----
+set.seed(1)
+matrix_1 <- matrix(rnorm(25), 10, 5)
+matrix_2 <- matrix_1
+
+# Compute distances separately for each matrix
+dist_1 <- species.five.nearest.neighbour.distance(matrix_1) 
+dist_2 <- species.five.nearest.neighbour.distance(matrix_2)
+
+# expect that the distances for both matrices are equal
+
+test_that("equal matrices should have the same nearest neighbour distances", {
+expect_equal(dist_1, dist_2)
+}) # good
+
+
+#testing that a densely clustered group returns a smaller nearest neighbour distance than a spread out group
+set.seed(1)
+n_species<- 30
+#generate two random hypothetical 2d traitspaces
+
+# dense trait space
+clumped <- matrix(rnorm(n_species * 2, mean = 0, sd = 0.2), ncol = 2)
+plot(clumped)
+
+#dispersed trait space
+spread  <- matrix(rnorm(n_species * 2, mean = 0, sd = 5.0), ncol = 2)
+plot(spread)
+
+#calculate disprity
+disp_clump  <- dispRity(clumped, metric =species.five.nearest.neighbour.distance)
+disp_spread <- dispRity(spread, metric = species.five.nearest.neighbour.distance)
+
+test_that ("clumped group has shorter 5 nearest neighbour distance than spread group on average", {
+expect_lt(
+summary(disp_clump)$obs.median,
+summary(disp_spread)$obs.median)
+}) # yay!
+
 
 
 #metric for calculating innovation of species?
 
-#distance along centroid of all other PCs/distance from centroid along PC1 (elaborative traits)- larger = more innovative traits, so not just elaborating on existing traits but coming up with new traits/niches? More indicative of trait uniqueness rather than niche uniqueness
+#mean distance from centroid of all other PCs/distance from centroid of PC1 (elaborative traits)- larger = more innovative traits, so not just elaborating on existing traits but coming up with new traits/niches? More indicative of trait uniqueness rather than niche uniqueness
 
 
 

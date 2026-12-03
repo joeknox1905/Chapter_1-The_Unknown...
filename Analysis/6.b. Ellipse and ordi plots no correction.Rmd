@@ -13,6 +13,9 @@ library(ggplot2)
 # non-regressed traits
 avospace <- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI_no_res.csv")
 
+avospace <- avospace %>%
+    filter(n_month_season > 0)
+
 
 #######################################################################
 # visualising overlap of groups in traitspace with ggplot------------------
@@ -33,20 +36,18 @@ ellipse_plot_2 <- ggplot(avospace, aes(PC3, PC4, colour = status)) +
     facet_wrap(~ecoregion) +
     theme_light()
 
-# nestedness of migrant group in resident group in cletic broadleaf forests, but quite a few outliers across all ecoregions, especially in migrant groups
-# otherwise migrants tend to occuoy higher values of PC2 (and to a lesser extent PC1)
-# migrants and residents tend to occupy quite similar volumes of morphospace in each ecoregion, apart from in EUropean atlantic forests and caledon conifer forests
-# in European atlantic forests, residents form a smaller, mostly nested subset within migrants at lower levels of PC1/2 (short beak and tarsus lengths, longer wings and wider/deeper beaks)- but hard to say as variance explained is somewhat artifical (once variance explained by PC1 is removed)
+# similar results to residualled PCA, again european atlantic migrants occupying unique parts of trait space along PC2, with high nestedness of residents
+# otherwise residents and migrants very overlapping but with many outliers
 
-# for PC3 V4, quite similar overlap of groups across ecoregions with high nestedness, although again residents more distinct from migrants in European atlantic forests (residents are mostly a smaller subset of the migrants)
-# again high nestedness, with migrants tending to occupy slighty higher (and lower) values along PC4 (correlates with wider variation in body size? (artificially)), whislt residents more spread along PC3 (beak shape and wing length)
-# for PC1-4 migrants tend to occupy very simialr positions across ecoregions whereas residents change, migrants more likely to be habitat generalists, whilst residents are more specialist?
+# similar again to residualled pcas but residents completely nested inside migrants in european atlantic forests and does not seem to resolve turnover as well
+# in general species composition seems to be very simialr across all ecoregions except european atlantic forests (channel islands) so likely the difference in pattern here is due to this
 
 # save plots
 
-ggsave("ecoregion_yearly_status_pca_ellipses_plot1.png", plot = ellipse_plot_1, dpi = 300)
+ggsave("ecoregion_yearly_status_pca_ellipses_plot1.png_no_res.pdf", plot = ellipse_plot_1, width = 12, height = 6)
 
-ggsave("ecoregion_yearly_status_pca_ellipses_plot2.png", plot = ellipse_plot_2, dpi = 300)
+
+ggsave("ecoregion_yearly_status_pca_ellipses_plot2.png_no_res.pdf", plot = ellipse_plot_2, width = 12, height = 6)
 
 
 # ellipses of migrant vs resident group in traitspace by ecoregion and season
@@ -57,8 +58,7 @@ ellipse_plot_seas_1 <- ggplot(avospace, aes(PC1, PC2, colour = status)) +
     theme_light()
 
 # very little variation across seasons.
-# in celtic broadleaf forests, migrants are essentially a complete subset of the residents (with less spread in summer), once outliers are removed.
-# caledon conifer forests and european atlantic mixed forest migrants are much less nested, residents actually mostly being nested inside migrants instead
+# seems to almost replicate residualled pca but returns more nestedness of groups and species are less evenly dispersed across trait space, residualled pca seems to capture variance better
 
 ellipse_plot_seas_2 <- ggplot(avospace, aes(PC3, PC4, colour = status)) +
     stat_ellipse(aes(fill = status), geom = "polygon", alpha = 0.2) +
@@ -66,46 +66,17 @@ ellipse_plot_seas_2 <- ggplot(avospace, aes(PC3, PC4, colour = status)) +
     facet_wrap(~ season + ecoregion) +
     theme_light()
 
-# within ecoregions, summer migrants tend to be most unique compared to migrants in other seasons, however they are mainly nested within the summer residents
-# other than that, there is quite little seasonal variation between migrants and residents across seasons in the same ecoregion (although more than in PC1 V2)
-# between ecoregions, migrants occupy quite similar posiitons across seasons and so do residents although, european atlantic residents and are less spread along PC3 in English lowland forests, whilst residents in European atlantic forests ocucpy lower levels of PC4 than in other seasons (smaller?). european atalntic migrants also appear more spread across PC3 than in other ecoregions.
+# again simialr results but hogher nestedness and does not seem to capture spread of groups as well as residualled data (could also be a consequence of stat.ellipse function not dealing with these outliers well)
 
-# high nestedness, and most variation occurs between ecoregions not seasons and migrants tend be subsets of residents (except in Caledon forests and european atlantic forests where residents occupy a smaller posiiton of morphosapce at low level of PC1/2)
 
-ggsave("ecoregion_seasonal_status_pca_ellipses_plot1.png", plot = ellipse_plot_seas_1, dpi = 300)
+ggsave("ecoregion_seasonal_status_pca_ellipses_plot1_no_res.pdf", plot = ellipse_plot_seas_1, width = 12, height = 6)
 
-ggsave("ecoregion_seasonal_status_pca_ellipses_plot2.png", plot = ellipse_plot_seas_2, dpi = 300)
+
+ggsave("ecoregion_seasonal_status_pca_ellipses_plot2.png_no_res.pdf", plot = ellipse_plot_seas_2, width = 12, height = 6)
 
 
 # in general migrants seem to occupy more unique areas of trait space along the shape axes than size axes especially along PC2. so suggests migrants not exclusively seperating from residents in terms of body mass
 # PC2 mainly correlates with beak length- e.g. functions such as probing (see chinese waterbird paper, nectarivory (pollination), pariticuarly for european atlantic mixed forests whihc preliminaryily maybe be more reliant on migrants for a wider breadth of functions?- but take correlation with a pinch of salt
-
-
-# Plotting with HWI instead and no wing length-------------------------
-
-
-# ellipse calculated from transfroming a unit circle
-
-# ellipses of migrant vs resident group in traitspace by ecoregion
-ellipse_plot_3 <- ggplot(avospace2, aes(PC1, PC2, colour = status)) +
-    stat_ellipse(aes(fill = status), geom = "polygon", alpha = 0.2) +
-    geom_point() +
-    facet_wrap(~ecoregion) +
-    theme_light()
-
-# very similar to no HWI
-
-ellipse_plot_4 <- ggplot(avospace2, aes(PC3, PC4, colour = status)) +
-    stat_ellipse(aes(fill = status), geom = "polygon", alpha = 0.2) +
-    geom_point() +
-    facet_wrap(~ecoregion) +
-    theme_light()
-
-# similar to no HWI, just axes swapped?
-
-ggsave("ecoregion_yearly_status_pca_ellipses_plot1_HWI.png", plot = ellipse_plot_3, dpi = 300)
-
-ggsave("ecoregion_yearly_status_pca_ellipses_plot2_HWI.png", plot = ellipse_plot_4, dpi = 300)
 ```
 
 
@@ -129,7 +100,7 @@ panels <- expand.grid(
     stringsAsFactors = FALSE
 )
 
-pdf("ordi_1.pdf", width = 12, height = 6)
+pdf("ordi_1_no_res.pdf", width = 12, height = 6)
 
 par(
     mfrow = c(n_distinct(avospace$season), n_distinct(avospace$ecoregion)),
@@ -159,14 +130,14 @@ for (i in seq_len(nrow(panels))) {
 
 dev.off()
 
-# centroids very overlapping between migrants and residents across all seasons for each ecoregion, apart from in european atlantic forests where migrants and residents a bit more distinct in terms of average combinations
-# in celtic broadleaf forests migrants and residents are particuarly overlapping
-# species are quite spread from centroid in both migrant and resident groups across all ecoregions and seasons (although this seems like quite a normal distribution)
+# again centroids very overlapping, less so for european atlantic forests
+# non-residualled data does not capture spread as well
+
 
 # PC 3V4:
 
 
-pdf("ordi_2.pdf", width = 12, height = 6)
+pdf("ordi_2_no_res.pdf", width = 12, height = 6)
 
 par(
     mfrow = c(n_distinct(avospace$season), n_distinct(avospace$ecoregion)),
@@ -196,11 +167,10 @@ for (i in seq_len(nrow(panels))) {
 
 dev.off() # need to workout why this second ordi plot is plotting each plot on a seperate page
 
-# again centroids very overlapping across all seasons and ecoregions, however, again in european atlantic migrants less so, especially in autumn, spring and winter
-# highlights importance of llokiong at overlap on individual axes- suggests again maybe shape/ beaklength and beak shape/wing length more important than size for seperating migrants?
+# again centroids very overlapping, much more extreme outliers in PC3/4 plots compared to residualled data- suggest outliers might be due to size
+# more nestedness again, and results differ in the spread/turnover of migrants/residents- residents more nested within migrants for non-residualled plots
+# seems that the residualled plots is the way to go
 ```
 
 # work out how to plot distance of migrant to resident centroid and resident to migrant centroid
 
-
-avospace <- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI_no_res.csv")

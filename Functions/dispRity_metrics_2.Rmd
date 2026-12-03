@@ -1,0 +1,73 @@
+
+
+####################
+Functions so far
+#####################
+
+
+```{r}
+# making groups function
+make.ecoregional.migrant.groups <- function(traitspace_df, by) {
+  lapply(split(traitspace_df$species, traitspace_df[by], drop = TRUE), unique) # get list of species per ecoregion, status (and season for seasonal analysis) by splitting dataframe
+}
+```
+
+
+```{r}
+# calculating distance between centroids function
+pairwise.distance.between.centroids <- function(matrix, matrix2) {
+  ## calculate the centroid of the matrices of n-dimensional traitspace
+  sqrt(sum((colMeans(matrix) - colMeans(matrix2))^2))
+}
+
+# calculating quantile overlap function (proportional overlap, does not identify nestedness only how much of traitspace is common to BOTH groups) so a good start- i.e. can answer, are groups occupying different or common areas of trait space?
+quantile.overlap <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+  q1 <- apply(matrix, 2, quantile, probs = probs)
+  q2 <- apply(matrix2, 2, quantile, probs = probs)
+  intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ]))
+  span <- pmax(q1[2, ], q2[2, ]) - pmin(q1[1, ], q2[1, ])
+  intersect / span
+}
+
+# calculating turnover of a group relative to the other group: i.e. what proportion of traits are unique to the group? comparisons are pairwise-----------
+
+quantile.uniqueness <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+  q1 <- apply(matrix, 2, quantile, probs = probs)
+  q2 <- apply(matrix2, 2, quantile, probs = probs)
+  intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ])) # if no intersect, defualts to 0
+  span <- q1[2, ] - q1[1, ]
+  turnover <- span - intersect
+  
+  return(turnover / span)
+}
+
+# calculating nestedness of a group relative to the other group: i.e. what proportion of traits are simply a subset of the other group? comparisons are pairwise-----------
+
+quantile.nestedness <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+  q1 <- apply(matrix, 2, quantile, probs = probs)
+  q2 <- apply(matrix2, 2, quantile, probs = probs)
+  intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ]))
+  span <- q1[2, ] - q1[1, ]
+  
+  return(intersect / span)
+}
+
+# calculating distribution of species' distances from the other groups centroid---------
+
+distribution.of.species.from.other.group.centroid <- function(matrix, matrix2) {
+  ## calculate the centroid of the matrices of n-dimensional traitspace
+  dist<- point.dist(matrix, matrix2) #euclidean distance from each species in group1 to the centroid of group2
+  
+} #returns 1 distance value for each element (species)
+
+#@@@JK:TG<- want to plot this distribution as a histogram for resident species and migrant species side by side rather than a box plot, can I do this with plot.disparity()
+
+
+#calculating uniqueness- as distance from five nearest neighbours-------------
+
+species.five.nearest.neighbour.distance<- function(matrix) {
+  dist_mat <- as.matrix(dist(matrix)) # generate a distance matrix
+  apply(dist_mat, 1, function(d) sum(sort(d)[2:6]))  #get smallest 5 distances for each row (species) and sum the distances across all dimensions. exclude self distance ([1])
+}
+
+#returns one value per species

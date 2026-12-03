@@ -7,6 +7,9 @@
 
 ```{r}
 library(clootl)
+library(dplyr)
+library(tidyr)
+library(stringr)
 ```
 
 ```{r}
@@ -15,17 +18,20 @@ library(clootl)
 # Clements 2025 and Birdlife v8 Taxonomy from McTavish
 tav_tax <- read.csv("Data/Raw/OTT_crosswalk_2025.csv")
 
+
+
+
 # birdlife version 10 names for all species in Britain and Ireland traitspace
 birdlife_10 <- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI.csv")
 
 # remove snake names and get distinct species from traitspace
-birdlife_10_name_BI <- birdlife_10_name_BI %>%
-    distinct(species) %>%
+birdlife_10 <- birdlife_10 %>%
+    distinct(species, sisid) %>%
     mutate(species = str_replace_all(species, "_", " ")) %>%
     rename(Birdlife_name_v10 = species)
 
-
-tax_df <- birdlife_10_name_BI %>%
+#rename columns: birdlife v8 and birdlife v10
+tax_df <- birdlife_10 %>%
     left_join(tav_tax,
         by = c("Birdlife_name_v10" = "Birdlife_name"),
         keep = TRUE
@@ -38,67 +44,78 @@ sum(is.na(tax_df$Birdlife_name_v8))
 # 0
 
 tax_df %>%
-    filter(is.na(Birdlife_name_v10))
+    filter(is.na(Birdlife_name_v8))
 # 10
 
-# correct nas
+#filter by common name
+tav_tax %>%
+filter(PRIMARY_COM_NAME %in% c("Willow Grouse", "Common Teal", "Whimbrel", "Redpoll", "Tawny Owl", "European Herring Gull", "Eurasian Jay", "European Goldfinch", "Common Chiffchaff",  "Little Egret"))
+
+#add ebird name to tax_df by replacing nas for species where common name in mctavish taxonomy matches birdlife 10
+tax_df <- tax_df %>%
+  mutate(
+   sci_name_2025 = case_when(
+      !is.na(sci_name_2025) ~ sci_name_2025,
+     sisid == 22679460 ~ "Lagopus lagopus",
+     sisid == 62774969 ~ "Egretta garzetta",
+      sisid == 22725469 ~ "Strix aluco",
+     sisid == 103723684 ~ "Garrulus glandarius",
+     sisid == 103843725 ~ "Phylloscopus collybita",
+     sisid == 22725044  ~ "Acanthis flammea",
+     sisid == 103764950 ~ "Carduelis carduelis",
+     .default = sci_name_2025
+    )
+  )
+
+  #now that leaves 3 NAs in sci_name_2025, find ebird name using ebird id
+
+tav_tax %>%
+filter(SPECIES_CODE %in% c("euhgul1", "whimbr5", "gnwtea"))
+
+# add to names to sci_name_2025
+
+tax_df <- tax_df %>%
+  mutate(
+   sci_name_2025 = case_when(
+      !is.na(sci_name_2025) ~ sci_name_2025,
+     sisid == 22680321 ~  "Anas crecca",
+     sisid ==  22693178  ~ "Numenius phaeopus",
+    sisid ==  62030608 ~ "Larus argentatus",
+     .default = sci_name_2025
+    )
+  )
+
+tax_df %>%
+    filter(is.na(sci_name_2025))
+
+
+
 
 # identify one to many cases (duplicate matches)
 dupes <- tax_df %>%
     group_by(Birdlife_name_v10) %>%
     filter(n() > 1) %>%
+    select(Birdlife_name_v10, sisid, SPECIES_CODE, PRIMARY_COM_NAME, sci_name_2025) %>%
     ungroup()
-
-length(unique(dupes$Birdlife_name_v10))
 
 print(dupes, n = 30)
 
+#go through hbw and find common names by sisid to pick which one to get rid of
+
+#list ebird name to keep corresponding to the correct birdlife species and then remove the sci_names not in list but in dupes from tax_df
+
+sisid 22694308 = sci_name_2025 "Larus canus"
+
+
+#list sci_names to keep and then remove the sci_names not in list but in dupes from tax_df
+
+
+
+
+
 # use sisid from birdlife to identify which species the birdlife name refers to and manually correct duplicates
 
-# now should match without NAs
-
-# Load McTavish taxonomy
-mctav <- read.csv(
-    here::here(
-        "McTavish_2025_taxonomy",
-        "OTT_crosswalk_2025.csv"
-    )
-) %>%
-    select(
-        TAXON_CONCEPT_ID, SCI_NAME, Birdlife_name, Birdlife_match_type
-    ) %>%
-    rename(
-        mctav_avibase_id = TAXON_CONCEPT_ID,
-        mctav_ebird2025 = SCI_NAME, # ebird 2025 name from clements taxonomy
-        mctav_birdlife_v8 = Birdlife_name, # Birdlife version 8 name
-        mctav_birdlife_v8_match_type = Birdlife_match_type
-    ) %>%
-    mutate(
-        mctav_ebird2021 = gsub(" ", "_", mctav_ebird2021),
-        mctav_birdlife_v8 = gsub(" ", "_", mctav_birdlife_v8),
-        mctav_avibase_id = toupper(mctav_avibase_id)
-    )
-```
-
-```{r}
-# match birdlife v8 to v10
-# birdlife name = birdlife name, ott_name = clements 2025 name
-```
-
-```{r}
-# then match birdlife v10 to clements 2025
-```
-
-```{r}
-# then extract tree for all names in b and I based on clements 2025
-if (Sys.getenv("AVESDATA_PATH") != "") {
-    ex2 <- sampleTrees(species = c(
-        "Turdus migratorius",
-        "Setophaga dominica",
-        "Setophaga ruticilla",
-        "Sitta canadensis"
-    ))
-}
+# reduce to just ebird and birdlife v10 columns
 
 # add clements taxonomy to final  traitspace data
 ```

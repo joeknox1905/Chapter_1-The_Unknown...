@@ -1,4 +1,4 @@
-\begin{thebibliography}{71}
+\begin{thebibliography}{72}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -61,6 +61,13 @@ D.~T.~C. Cox, A.~S. Gardner, and K.~J. Gaston.
 \newblock \emph{Nature Communications}, 12:\penalty0 1753, 3 2021.
 \newblock ISSN 2041-1723.
 \newblock \doi{10.1038/s41467-021-22023-4}.
+
+\bibitem[Cox et~al.(2020)Cox, Maclean, Gardner, and Gaston]{https://doi.org/10.1111/gcb.15336}
+Daniel T.~C. Cox, Ilya M.~D. Maclean, Alexandra~S. Gardner, and Kevin~J. Gaston.
+\newblock Global variation in diurnal asymmetry in temperature, cloud cover, specific humidity and precipitation and its association with leaf area index.
+\newblock \emph{Global Change Biology}, 26\penalty0 (12):\penalty0 7099--7111, 2020.
+\newblock \doi{https://doi.org/10.1111/gcb.15336}.
+\newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/gcb.15336}.
 
 \bibitem[Cox et~al.(2022)Cox, Gardner, and Gaston]{doi:10.1126/sciadv.abn6008}
 Daniel T.~C. Cox, Alexandra~S. Gardner, and Kevin~J. Gaston.

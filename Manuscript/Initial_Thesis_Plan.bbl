@@ -1,14 +1,20 @@
-\begin{thebibliography}{57}
+\begin{thebibliography}{69}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
+\bibitem[Almeida et~al.(2023)Almeida, Bochio, Calsavara, Marques, and dos Anjos]{https://doi.org/10.1111/ibi.13189}
+Bia~A. Almeida, Gabriela~M. Bochio, Larissa~C. Calsavara, Fernanda~C. Marques, and Luiz dos Anjos.
+\newblock Seasonality in niche occupation revealed through bird community functional structure in the southern atlantic rainforest.
+\newblock \emph{Ibis}, 165\penalty0 (3):\penalty0 986--997, 2023.
+\newblock \doi{https://doi.org/10.1111/ibi.13189}.
+\newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/ibi.13189}.
+
 \bibitem[Bauer and Hoye(2014)]{Bauer2014}
 S.~Bauer and B.~J. Hoye.
-\newblock Migratory animals couple biodiversity and ecosystem functioning
-  worldwide.
+\newblock Migratory animals couple biodiversity and ecosystem functioning worldwide.
 \newblock \emph{Science}, 344, 4 2014.
 \newblock ISSN 0036-8075.
 \newblock \doi{10.1126/science.1242552}.
@@ -27,14 +33,18 @@ Benjamin Blonder.
 \newblock ISSN 0906-7590.
 \newblock \doi{10.1111/ecog.03187}.
 
-\bibitem[Brosse et~al.(2021)Brosse, Charpin, Su, Toussaint, Herrera‐R,
-  Tedesco, and Villéger]{Brosse2021}
-Sébastien Brosse, Nicolas Charpin, Guohuan Su, Aurèle Toussaint, Guido~A.
-  Herrera‐R, Pablo~A. Tedesco, and Sébastien Villéger.
-\newblock Fishmorph: A global database on morphological traits of freshwater
-  fishes.
-\newblock \emph{Global Ecology and Biogeography}, 30:\penalty0 2330--2336, 12
-  2021.
+\bibitem[Boyle(2017)]{10.1642/AUK-16-228.1}
+W.~Alice Boyle.
+\newblock Altitudinal bird migration in north america.
+\newblock \emph{The Auk}, 134\penalty0 (2):\penalty0 443--465, 04 2017.
+\newblock ISSN 1938-4254.
+\newblock \doi{10.1642/AUK-16-228.1}.
+\newblock URL \url{https://doi.org/10.1642/AUK-16-228.1}.
+
+\bibitem[Brosse et~al.(2021)Brosse, Charpin, Su, Toussaint, Herrera‐R, Tedesco, and Villéger]{Brosse2021}
+Sébastien Brosse, Nicolas Charpin, Guohuan Su, Aurèle Toussaint, Guido~A. Herrera‐R, Pablo~A. Tedesco, and Sébastien Villéger.
+\newblock Fishmorph: A global database on morphological traits of freshwater fishes.
+\newblock \emph{Global Ecology and Biogeography}, 30:\penalty0 2330--2336, 12 2021.
 \newblock ISSN 1466-822X.
 \newblock \doi{10.1111/geb.13395}.
 
@@ -54,150 +64,60 @@ D.~T.~C. Cox, A.~S. Gardner, and K.~J. Gaston.
 
 \bibitem[Cox et~al.(2022)Cox, Gardner, and Gaston]{doi:10.1126/sciadv.abn6008}
 Daniel T.~C. Cox, Alexandra~S. Gardner, and Kevin~J. Gaston.
-\newblock Global and regional erosion of mammalian functional diversity across
-  the diel cycle.
+\newblock Global and regional erosion of mammalian functional diversity across the diel cycle.
 \newblock \emph{Science Advances}, 8\penalty0 (32):\penalty0 eabn6008, 2022.
 \newblock \doi{10.1126/sciadv.abn6008}.
 \newblock URL \url{https://www.science.org/doi/abs/10.1126/sciadv.abn6008}.
 
-\bibitem[Dawson et~al.(2021)Dawson, Carmona, González‐Suárez, Jönsson,
-  Chichorro, Mallen‐Cooper, Melero, Moor, Simaika, and Duthie]{Dawson2021}
-Samantha~K. Dawson, Carlos~Pérez Carmona, Manuela González‐Suárez, Mari
-  Jönsson, Filipe Chichorro, Max Mallen‐Cooper, Yolanda Melero, Helen Moor,
-  John~P. Simaika, and Alexander~Bradley Duthie.
-\newblock The traits of “trait ecologists”: An analysis of the use of trait
-  and functional trait terminology.
+\bibitem[Dausmann and Cooper(2026)]{https://doi.org/10.1111/gcb.70659}
+Kathrin~H. Dausmann and Christine~Elizabeth Cooper.
+\newblock Are hibernators toast? global climate change and prolonged seasonal hibernation.
+\newblock \emph{Global Change Biology}, 32\penalty0 (1):\penalty0 e70659, 2026.
+\newblock \doi{https://doi.org/10.1111/gcb.70659}.
+\newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/gcb.70659}.
+\newblock e70659 GCB-25-2398.R1.
+
+\bibitem[Dawson et~al.(2021)Dawson, Carmona, González‐Suárez, Jönsson, Chichorro, Mallen‐Cooper, Melero, Moor, Simaika, and Duthie]{Dawson2021}
+Samantha~K. Dawson, Carlos~Pérez Carmona, Manuela González‐Suárez, Mari Jönsson, Filipe Chichorro, Max Mallen‐Cooper, Yolanda Melero, Helen Moor, John~P. Simaika, and Alexander~Bradley Duthie.
+\newblock The traits of “trait ecologists”: An analysis of the use of trait and functional trait terminology.
 \newblock \emph{Ecology and Evolution}, 11:\penalty0 16434--16445, 12 2021.
 \newblock ISSN 2045-7758.
 \newblock \doi{10.1002/ece3.8321}.
 
-\bibitem[de~Sousa Gomes-Gonçalves et~al.(2024)de~Sousa Gomes-Gonçalves,
-  da~Silva~Ferreira, and Araújo]{GOMESGONCALVES2024108818}
-Rafaela de~Sousa Gomes-Gonçalves, Laryssa~Cordeiro da~Silva~Ferreira, and
-  Francisco~Gerson Araújo.
-\newblock Anthropogenic activities decrease functional richness over time, but
-  not other functional aspects of the fish community in a tropical bay.
-\newblock \emph{Estuarine, Coastal and Shelf Science}, 303:\penalty0 108818,
-  2024.
+\bibitem[de~Sousa Gomes-Gonçalves et~al.(2024)de~Sousa Gomes-Gonçalves, da~Silva~Ferreira, and Araújo]{GOMESGONCALVES2024108818}
+Rafaela de~Sousa Gomes-Gonçalves, Laryssa~Cordeiro da~Silva~Ferreira, and Francisco~Gerson Araújo.
+\newblock Anthropogenic activities decrease functional richness over time, but not other functional aspects of the fish community in a tropical bay.
+\newblock \emph{Estuarine, Coastal and Shelf Science}, 303:\penalty0 108818, 2024.
 \newblock ISSN 0272-7714.
 \newblock \doi{https://doi.org/10.1016/j.ecss.2024.108818}.
-\newblock URL
-  \url{https://www.sciencedirect.com/science/article/pii/S0272771424002063}.
+\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0272771424002063}.
 
-\bibitem[Devarajan et~al.(2025)Devarajan, Fidino, Farris, Adalsteinsson,
-  Andrade-Ponce, Angstmann, Anthonysamy, Aquino, Asefa, Avila, Bailey,
-  de~Sousa~Barbosa, de~Frias~Barreto, Barton, Bates, Beltrão, Bird, Biro,
-  Bisi, Bohórquez, Boyce, Brashares, Bullington, Burns, Burr, Butler, Calhoun,
-  Cao, Casado, Cepeda-Duque, Cepek, Chiarello, Collins, Cordeiro-Estrela,
-  Costa, Cremonesi, Cristescu, Cruz, de~Albuquerque, Angelo, de~Campos,
-  de~Sena, Bitetti, de~Matos~Dias, Diefenbach, Doherty, dos Santos, Duarte,
-  Eppley, Erb, Esteves, Evans, Falcão, Fernandes-Ferreira, Fieberg,
-  de~Souza~Filho, Fisher, Fortin, Gale, Gallo, Ganoe, Garcia-Anleu, Gaynor,
-  Gelmi-Candusso, Gichuru, Gomez, Green, Guimarães, Haight, Harris, Hawn,
-  Heiman, Hoang, Huebner, Iannarilli, Iezzi, Ivan, Jaspers, Jordan, Kamilar,
-  Kane, Karimi, Kelly, Kohl, Kuvlesky, Ladle, Larson, Le, Le, Le, Lehrer,
-  Lendrum, Lewis, Link, Lizcano, Lombardi, Long, López-Tello, Lugarini, Lugo,
-  MacKay, Madadi, Magalhães, Magle, Maia, Mandujano, Marchenkova, Marinho,
-  Marker, Pardo, Martinoli, Massara, Masseloux, Matiukhina, Mayer, Mazariegos,
-  McClung, McInturff, McPhail, Mertl, Middaugh, Miller, Mills, Miquelle,
-  Miritis, Moll, Molnár, Montgomery, Morelli, Mortelliti, Mueller, Mukhacheva,
-  Mullen, Murphy, Nepomuceno, Ngoprasert, Nguyen, Nguyen, Nguyen, Quang, Nipko,
-  Nobre, Northrup, Owen, Paglia, Palmer, Palomo-Munoz, Pardo, Parks,
-  de~Oliveira~Paschoal, Patterson, Paviolo, Pejchar, Pendergast,
-  Perotto-Baldivieso, Petrov, Poisson, Polli, Pourmirzai, Reebin, Remine, Rich,
-  Richardson, Robino, Rocha, Rocha, Rodrigues, Rohnke, Ryan, Salsbury, Sander,
-  da~Cruz Santos-Cavalcante, Sekercioglu, Seryodkin, Setiawan, Shadloo,
-  Shahhosseini, Shannon, Shier, Smith, Snyder, Sollmann, Sparks, Sribuarod,
-  Clair, Stankowich, Steinmetz, Stevenson, Sunarto, Surasinghe, Sutyrina,
-  Swaisgood, Taktehrani, Thapa, Thorton, Tilker, Tobler, Tran, Tucker, Horn,
-  Vargas-Soto, Velásquez-C, Venter, Venticinque, Verschueren, Wampole,
-  Watchorn, Wearn, Weiss, Welschen, Widodo, Williamson, Wilting, Wittemyer,
-  Zavaleta, Zellmer, and Gerber]{Devarajan2025}
-Kadambari Devarajan, Mason Fidino, Zach~J. Farris, Solny~A. Adalsteinsson,
-  Gabriel Andrade-Ponce, Julia~L. Angstmann, Whitney Anthonysamy, Jesica
-  Aquino, Addisu Asefa, Belen Avila, Larissa~L. Bailey, Lyandra~Maria
-  de~Sousa~Barbosa, Marcela de~Frias~Barreto, Owain Barton, Chloe~E. Bates,
-  Mayara~Guimarães Beltrão, Tori Bird, Elizabeth~G. Biro, Francesco Bisi,
-  Daniel Bohórquez, Mark Boyce, Justin~S. Brashares, Grace Bullington, Phoebe
-  Burns, Jessica Burr, Andrew~R. Butler, Kendall~L. Calhoun, Tien~Trung Cao,
-  Natalia Casado, Juan~Camilo Cepeda-Duque, Jonathon~D. Cepek, Adriano~Garcia
-  Chiarello, Merri Collins, Pedro Cordeiro-Estrela, Sebastian Costa, Giacomo
-  Cremonesi, Bogdan Cristescu, Paula Cruz, Anna Carolina~Figueiredo
-  de~Albuquerque, Carlos~De Angelo, Cláudia~Bueno de~Campos, Liana Mara~Mendes
-  de~Sena, Mario~Di Bitetti, Douglas de~Matos~Dias, Duane Diefenbach, Tim~S.
-  Doherty, Thais~P. dos Santos, Gabriela~Teixeira Duarte, Timothy~M. Eppley,
-  John Erb, Carolina~Franco Esteves, Bryn Evans, Maria L.~M. Falcão, Hugo
-  Fernandes-Ferreira, John~R. Fieberg, Luiz Carlos~Firmino de~Souza~Filho,
-  Jason Fisher, Marie-Josee Fortin, George~A. Gale, Travis Gallo, Laken~S.
-  Ganoe, Rony Garcia-Anleu, Kaitlyn~M. Gaynor, Tiziana~A. Gelmi-Candusso,
-  Phillys~N. Gichuru, Quimey Gomez, Austin~M. Green, Luiza~Neves Guimarães,
-  Jeffrey~D. Haight, Lavendar~R. Harris, Zachary~D. Hawn, Jordan Heiman,
-  Huy~Quoc Hoang, Sarah Huebner, Fabiola Iannarilli, María~Eugenia Iezzi,
-  Jacob~S. Ivan, Kodi~J. Jaspers, Mark~J. Jordan, Jason Kamilar, Mamadou Kane,
-  Mohammad~Hosein Karimi, Marcella Kelly, Michel~T. Kohl, William~P. Kuvlesky,
-  Andrew Ladle, Rachel~N. Larson, Quy~Tan Le, Duy Le, Van~Son Le, Elizabeth~W.
-  Lehrer, Patrick~E. Lendrum, Jesse Lewis, Andrés Link, Diego~J. Lizcano,
-  Jason~V. Lombardi, Robert Long, Eva López-Tello, Camile Lugarini, David
-  Lugo, Paula MacKay, Maria Madadi, Rodolfo~Assis Magalhães, Seth~B. Magle,
-  Ludmila Hufnagel Regis~Diniz Maia, Salvador Mandujano, Taisiia Marchenkova,
-  Paulo~Henrique Marinho, Laurie Marker, Julia~Martinez Pardo, Adriano
-  Martinoli, Rodrigo~Lima Massara, Juliana Masseloux, Dina Matiukhina, Amy
-  Mayer, Luis Mazariegos, Maureen~R. McClung, Alex McInturff, Darby McPhail,
-  Amy Mertl, Christopher~R. Middaugh, David Miller, David Mills, Dale Miquelle,
-  Vivianna Miritis, Remington~J. Moll, Péter Molnár, Robert~A. Montgomery,
-  Toni~Lyn Morelli, Alessio Mortelliti, Rachael~I. Mueller, Anna~S. Mukhacheva,
-  Kayleigh Mullen, Asia Murphy, Vance Nepomuceno, Dusit Ngoprasert, An~Nguyen,
-  Thanh~Van Nguyen, Van~Thai Nguyen, Hoa Anh~Nguyen Quang, Rob Nipko, Ana
-  Clarissa~Costa Nobre, Joseph Northrup, Megan~A. Owen, Adriano~Pereira Paglia,
-  Meredith~S. Palmer, Gabriela Palomo-Munoz, Lain~E. Pardo, Chrystina Parks,
-  Ana~Maria de~Oliveira~Paschoal, Brent Patterson, Agustin Paviolo, Liba
-  Pejchar, Mary~E. Pendergast, Humberto~L. Perotto-Baldivieso, Timofei Petrov,
-  Mairi K.~P. Poisson, Daiana~Jeronimo Polli, Morteza Pourmirzai, Alexander
-  Reebin, Katie~R. Remine, Lindsey Rich, Christopher~S. Richardson, Facundo
-  Robino, Daniel~G. Rocha, Fabiana~Lopes Rocha, Flávio Henrique~Guimarães
-  Rodrigues, Adam~T. Rohnke, Travis~J. Ryan, Carmen~M. Salsbury, Heather~A.
-  Sander, Nadia~Maria da~Cruz Santos-Cavalcante, Cagan~H. Sekercioglu, Ivan
-  Seryodkin, Dede~Hendra Setiawan, Shabnam Shadloo, Mahsa Shahhosseini, Graeme
-  Shannon, Catherine~J. Shier, G.~Bradley Smith, Tom Snyder, Rahel Sollmann,
-  Kimberly~L. Sparks, Kriangsak Sribuarod, Colleen C.~St. Clair, Theodore
-  Stankowich, Robert Steinmetz, Cassondra~J. Stevenson, Sunarto Sunarto,
-  Thilina~D. Surasinghe, Svetlana~V. Sutyrina, Ronald~R. Swaisgood, Atie
-  Taktehrani, Kanchan Thapa, Matthew Thorton, Andrew Tilker, Mathias~W. Tobler,
-  Van~Bang Tran, Jody Tucker, Russell C.~Van Horn, Juan~S. Vargas-Soto,
-  Karen~L. Velásquez-C, Jan Venter, Eduardo~M. Venticinque, Stijn Verschueren,
-  Erin Wampole, Darcy~J Watchorn, Oliver~R. Wearn, Katherine~C.B. Weiss,
-  Alejandro Welschen, Febri~Anggriawan Widodo, Jacque Williamson, Andreas
-  Wilting, George Wittemyer, Arturo Zavaleta, Amanda~J. Zellmer, and Brian~D.
-  Gerber.
-\newblock When the wild things are: Defining mammalian diel activity and
-  plasticity.
+\bibitem[Devarajan et~al.(2025)Devarajan, Fidino, Farris, Adalsteinsson, Andrade-Ponce, Angstmann, Anthonysamy, Aquino, Asefa, Avila, Bailey, de~Sousa~Barbosa, de~Frias~Barreto, Barton, Bates, Beltrão, Bird, Biro, Bisi, Bohórquez, Boyce, Brashares, Bullington, Burns, Burr, Butler, Calhoun, Cao, Casado, Cepeda-Duque, Cepek, Chiarello, Collins, Cordeiro-Estrela, Costa, Cremonesi, Cristescu, Cruz, de~Albuquerque, Angelo, de~Campos, de~Sena, Bitetti, de~Matos~Dias, Diefenbach, Doherty, dos Santos, Duarte, Eppley, Erb, Esteves, Evans, Falcão, Fernandes-Ferreira, Fieberg, de~Souza~Filho, Fisher, Fortin, Gale, Gallo, Ganoe, Garcia-Anleu, Gaynor, Gelmi-Candusso, Gichuru, Gomez, Green, Guimarães, Haight, Harris, Hawn, Heiman, Hoang, Huebner, Iannarilli, Iezzi, Ivan, Jaspers, Jordan, Kamilar, Kane, Karimi, Kelly, Kohl, Kuvlesky, Ladle, Larson, Le, Le, Le, Lehrer, Lendrum, Lewis, Link, Lizcano, Lombardi, Long, López-Tello, Lugarini, Lugo, MacKay, Madadi, Magalhães, Magle, Maia, Mandujano, Marchenkova, Marinho, Marker, Pardo, Martinoli, Massara, Masseloux, Matiukhina, Mayer, Mazariegos, McClung, McInturff, McPhail, Mertl, Middaugh, Miller, Mills, Miquelle, Miritis, Moll, Molnár, Montgomery, Morelli, Mortelliti, Mueller, Mukhacheva, Mullen, Murphy, Nepomuceno, Ngoprasert, Nguyen, Nguyen, Nguyen, Quang, Nipko, Nobre, Northrup, Owen, Paglia, Palmer, Palomo-Munoz, Pardo, Parks, de~Oliveira~Paschoal, Patterson, Paviolo, Pejchar, Pendergast, Perotto-Baldivieso, Petrov, Poisson, Polli, Pourmirzai, Reebin, Remine, Rich, Richardson, Robino, Rocha, Rocha, Rodrigues, Rohnke, Ryan, Salsbury, Sander, da~Cruz Santos-Cavalcante, Sekercioglu, Seryodkin, Setiawan, Shadloo, Shahhosseini, Shannon, Shier, Smith, Snyder, Sollmann, Sparks, Sribuarod, Clair, Stankowich, Steinmetz, Stevenson, Sunarto, Surasinghe, Sutyrina, Swaisgood, Taktehrani, Thapa, Thorton, Tilker, Tobler, Tran, Tucker, Horn, Vargas-Soto, Velásquez-C, Venter, Venticinque, Verschueren, Wampole, Watchorn, Wearn, Weiss, Welschen, Widodo, Williamson, Wilting, Wittemyer, Zavaleta, Zellmer, and Gerber]{Devarajan2025}
+Kadambari Devarajan, Mason Fidino, Zach~J. Farris, Solny~A. Adalsteinsson, Gabriel Andrade-Ponce, Julia~L. Angstmann, Whitney Anthonysamy, Jesica Aquino, Addisu Asefa, Belen Avila, Larissa~L. Bailey, Lyandra~Maria de~Sousa~Barbosa, Marcela de~Frias~Barreto, Owain Barton, Chloe~E. Bates, Mayara~Guimarães Beltrão, Tori Bird, Elizabeth~G. Biro, Francesco Bisi, Daniel Bohórquez, Mark Boyce, Justin~S. Brashares, Grace Bullington, Phoebe Burns, Jessica Burr, Andrew~R. Butler, Kendall~L. Calhoun, Tien~Trung Cao, Natalia Casado, Juan~Camilo Cepeda-Duque, Jonathon~D. Cepek, Adriano~Garcia Chiarello, Merri Collins, Pedro Cordeiro-Estrela, Sebastian Costa, Giacomo Cremonesi, Bogdan Cristescu, Paula Cruz, Anna Carolina~Figueiredo de~Albuquerque, Carlos~De Angelo, Cláudia~Bueno de~Campos, Liana Mara~Mendes de~Sena, Mario~Di Bitetti, Douglas de~Matos~Dias, Duane Diefenbach, Tim~S. Doherty, Thais~P. dos Santos, Gabriela~Teixeira Duarte, Timothy~M. Eppley, John Erb, Carolina~Franco Esteves, Bryn Evans, Maria L.~M. Falcão, Hugo Fernandes-Ferreira, John~R. Fieberg, Luiz Carlos~Firmino de~Souza~Filho, Jason Fisher, Marie-Josee Fortin, George~A. Gale, Travis Gallo, Laken~S. Ganoe, Rony Garcia-Anleu, Kaitlyn~M. Gaynor, Tiziana~A. Gelmi-Candusso, Phillys~N. Gichuru, Quimey Gomez, Austin~M. Green, Luiza~Neves Guimarães, Jeffrey~D. Haight, Lavendar~R. Harris, Zachary~D. Hawn, Jordan Heiman, Huy~Quoc Hoang, Sarah Huebner, Fabiola Iannarilli, María~Eugenia Iezzi, Jacob~S. Ivan, Kodi~J. Jaspers, Mark~J. Jordan, Jason Kamilar, Mamadou Kane, Mohammad~Hosein Karimi, Marcella Kelly, Michel~T. Kohl, William~P. Kuvlesky, Andrew Ladle, Rachel~N. Larson, Quy~Tan Le, Duy Le, Van~Son Le, Elizabeth~W. Lehrer, Patrick~E. Lendrum, Jesse Lewis, Andrés Link, Diego~J. Lizcano, Jason~V. Lombardi, Robert Long, Eva López-Tello, Camile Lugarini, David Lugo, Paula MacKay, Maria Madadi, Rodolfo~Assis Magalhães, Seth~B. Magle, Ludmila Hufnagel Regis~Diniz Maia, Salvador Mandujano, Taisiia Marchenkova, Paulo~Henrique Marinho, Laurie Marker, Julia~Martinez Pardo, Adriano Martinoli, Rodrigo~Lima Massara, Juliana Masseloux, Dina Matiukhina, Amy Mayer, Luis Mazariegos, Maureen~R. McClung, Alex McInturff, Darby McPhail, Amy Mertl, Christopher~R. Middaugh, David Miller, David Mills, Dale Miquelle, Vivianna Miritis, Remington~J. Moll, Péter Molnár, Robert~A. Montgomery, Toni~Lyn Morelli, Alessio Mortelliti, Rachael~I. Mueller, Anna~S. Mukhacheva, Kayleigh Mullen, Asia Murphy, Vance Nepomuceno, Dusit Ngoprasert, An~Nguyen, Thanh~Van Nguyen, Van~Thai Nguyen, Hoa Anh~Nguyen Quang, Rob Nipko, Ana Clarissa~Costa Nobre, Joseph Northrup, Megan~A. Owen, Adriano~Pereira Paglia, Meredith~S. Palmer, Gabriela Palomo-Munoz, Lain~E. Pardo, Chrystina Parks, Ana~Maria de~Oliveira~Paschoal, Brent Patterson, Agustin Paviolo, Liba Pejchar, Mary~E. Pendergast, Humberto~L. Perotto-Baldivieso, Timofei Petrov, Mairi K.~P. Poisson, Daiana~Jeronimo Polli, Morteza Pourmirzai, Alexander Reebin, Katie~R. Remine, Lindsey Rich, Christopher~S. Richardson, Facundo Robino, Daniel~G. Rocha, Fabiana~Lopes Rocha, Flávio Henrique~Guimarães Rodrigues, Adam~T. Rohnke, Travis~J. Ryan, Carmen~M. Salsbury, Heather~A. Sander, Nadia~Maria da~Cruz Santos-Cavalcante, Cagan~H. Sekercioglu, Ivan Seryodkin, Dede~Hendra Setiawan, Shabnam Shadloo, Mahsa Shahhosseini, Graeme Shannon, Catherine~J. Shier, G.~Bradley Smith, Tom Snyder, Rahel Sollmann, Kimberly~L. Sparks, Kriangsak Sribuarod, Colleen C.~St. Clair, Theodore Stankowich, Robert Steinmetz, Cassondra~J. Stevenson, Sunarto Sunarto, Thilina~D. Surasinghe, Svetlana~V. Sutyrina, Ronald~R. Swaisgood, Atie Taktehrani, Kanchan Thapa, Matthew Thorton, Andrew Tilker, Mathias~W. Tobler, Van~Bang Tran, Jody Tucker, Russell C.~Van Horn, Juan~S. Vargas-Soto, Karen~L. Velásquez-C, Jan Venter, Eduardo~M. Venticinque, Stijn Verschueren, Erin Wampole, Darcy~J Watchorn, Oliver~R. Wearn, Katherine~C.B. Weiss, Alejandro Welschen, Febri~Anggriawan Widodo, Jacque Williamson, Andreas Wilting, George Wittemyer, Arturo Zavaleta, Amanda~J. Zellmer, and Brian~D. Gerber.
+\newblock When the wild things are: Defining mammalian diel activity and plasticity.
 \newblock \emph{Science Advances}, 11, 2 2025.
 \newblock ISSN 2375-2548.
 \newblock \doi{10.1126/sciadv.ado3843}.
 
-\bibitem[Domisch et~al.(2025)Domisch, Schroer, Kimmig, Kiefer, Arlinghaus,
-  Meester, Dickerson, Eisenhauer, Govaert, Grigoropoulou, Grossart, He, Hilt,
-  Hölker, Jähnig, Kalinkat, Kolb, Leger, Mehner, Mietchen, Prochnow,
-  Scheunemann, Stoffers, Theuerl, Torres-Cambas, Flocco, and
-  Overmann]{Domisch2025}
-Sami Domisch, Sibylle Schroer, Sophia Kimmig, Sarah Kiefer, Robert Arlinghaus,
-  Luc~De Meester, Ashton~L Dickerson, Nico Eisenhauer, Lynn Govaert, Afroditi
-  Grigoropoulou, Hans-Peter Grossart, Fengzhi He, Sabine Hilt, Franz Hölker,
-  Sonja Jähnig, Gregor Kalinkat, Steffen Kolb, Theo Leger, Thomas Mehner,
-  Daniel Mietchen, Annette Prochnow, Nicole Scheunemann, Twan Stoffers, Susanne
-  Theuerl, Yusdiel Torres-Cambas, Cecilia Flocco, and Jörg Overmann.
+\bibitem[Domisch et~al.(2025)Domisch, Schroer, Kimmig, Kiefer, Arlinghaus, Meester, Dickerson, Eisenhauer, Govaert, Grigoropoulou, Grossart, He, Hilt, Hölker, Jähnig, Kalinkat, Kolb, Leger, Mehner, Mietchen, Prochnow, Scheunemann, Stoffers, Theuerl, Torres-Cambas, Flocco, and Overmann]{Domisch2025}
+Sami Domisch, Sibylle Schroer, Sophia Kimmig, Sarah Kiefer, Robert Arlinghaus, Luc~De Meester, Ashton~L Dickerson, Nico Eisenhauer, Lynn Govaert, Afroditi Grigoropoulou, Hans-Peter Grossart, Fengzhi He, Sabine Hilt, Franz Hölker, Sonja Jähnig, Gregor Kalinkat, Steffen Kolb, Theo Leger, Thomas Mehner, Daniel Mietchen, Annette Prochnow, Nicole Scheunemann, Twan Stoffers, Susanne Theuerl, Yusdiel Torres-Cambas, Cecilia Flocco, and Jörg Overmann.
 \newblock The hidden dimensions of biodiversity.
 \newblock \emph{EcoevoRvix}, 2025.
 
 \bibitem[Faith(1992)]{FAITH19921}
 Daniel~P. Faith.
 \newblock Conservation evaluation and phylogenetic diversity.
-\newblock \emph{Biological Conservation}, 61\penalty0 (1):\penalty0 1--10,
-  1992.
+\newblock \emph{Biological Conservation}, 61\penalty0 (1):\penalty0 1--10, 1992.
 \newblock ISSN 0006-3207.
 \newblock \doi{https://doi.org/10.1016/0006-3207(92)91201-3}.
-\newblock URL
-  \url{https://www.sciencedirect.com/science/article/pii/0006320792912013}.
+\newblock URL \url{https://www.sciencedirect.com/science/article/pii/0006320792912013}.
+
+\bibitem[Findlay-Robinson et~al.(2023)Findlay-Robinson, Deecke, Weatherall, and Hill]{https://doi.org/10.1111/mam.12308}
+Rachel Findlay-Robinson, Volker~B. Deecke, Andrew Weatherall, and Davina~L. Hill.
+\newblock Effects of climate change on life-history traits in hibernating mammals.
+\newblock \emph{Mammal Review}, 53\penalty0 (2):\penalty0 84--98, 2023.
+\newblock \doi{https://doi.org/10.1111/mam.12308}.
+\newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.12308}.
 
 \bibitem[Fischer and de~Bello(2023)]{Fischer2023}
 Felícia~M. Fischer and Francesco de~Bello.
@@ -213,60 +133,35 @@ Kevin~J. Gaston.
 \newblock ISSN 0003-0147.
 \newblock \doi{10.1086/702250}.
 
-\bibitem[Germain et~al.(2023)Germain, Feng, Buffan, Carmona, Chen, Graves,
-  Tobias, Rahbek, Lei, Fjeldså, Hosner, Gilbert, Zhang, and
-  Nogués-Bravo]{Germain2023}
-Ryan~R. Germain, Shaohong Feng, Lucas Buffan, Carlos~P. Carmona, Guangii Chen,
-  Gary~R. Graves, Joseph~A. Tobias, Carsten Rahbek, Fumin Lei, Jon Fjeldså,
-  Peter~A. Hosner, M.~Thomas~P. Gilbert, Guojie Zhang, and David Nogués-Bravo.
-\newblock Changes in the functional diversity of modern bird species over the
-  last million years.
+\bibitem[Germain et~al.(2023)Germain, Feng, Buffan, Carmona, Chen, Graves, Tobias, Rahbek, Lei, Fjeldså, Hosner, Gilbert, Zhang, and Nogués-Bravo]{Germain2023}
+Ryan~R. Germain, Shaohong Feng, Lucas Buffan, Carlos~P. Carmona, Guangii Chen, Gary~R. Graves, Joseph~A. Tobias, Carsten Rahbek, Fumin Lei, Jon Fjeldså, Peter~A. Hosner, M.~Thomas~P. Gilbert, Guojie Zhang, and David Nogués-Bravo.
+\newblock Changes in the functional diversity of modern bird species over the last million years.
 \newblock \emph{Proceedings of the National Academy of Sciences}, 120, 2 2023.
 \newblock ISSN 0027-8424.
 \newblock \doi{10.1073/pnas.2201945119}.
 
-\bibitem[Gillies et~al.(2026)Gillies, Descamps, Huffeldt, McKendrick,
-  Anker-Nilssen, Bogdanova, Bråthen, Chastel, Christensen-Dalsgaard, Daunt,
-  Dehnhard, Ezhov, Fayet, Frederiksen, Gavrilo, Hedd, Kolbeinsson, Krasnov,
-  Labansen, Linnebjerg, Lorentsen, Merkel, Moe, Newell, Newton, Olsen,
-  Reiertsen, Robertson, Strøm, Þorkell Lindberg~Þórarinsson, and
-  Patrick]{Gillies2026}
-Natasha Gillies, Sebastien Descamps, Nicholas~Per Huffeldt, Frederick
-  McKendrick, Tycho Anker-Nilssen, Maria Bogdanova, Vegard~Sandøy Bråthen,
-  Olivier Chastel, Signe Christensen-Dalsgaard, Francis Daunt, Nina Dehnhard,
-  Aleksey Ezhov, Annette~L. Fayet, Morten Frederiksen, Maria Gavrilo, April
-  Hedd, Yann Kolbeinsson, Yuri~V. Krasnov, Aili Labansen, Jannie Linnebjerg,
-  Svein-Håkon Lorentsen, Flemming Merkel, Børge Moe, Mark Newell, Stephen
-  Newton, Bergur Olsen, Tone Reiertsen, Gregory~J. Robertson, Hallvard Strøm,
-  Þorkell Lindberg~Þórarinsson, and Samantha~C. Patrick.
-\newblock Evidence for latitude-driven changes in diel rhythms in a
-  wide-ranging seabird.
-\newblock \emph{Proceedings of the Royal Society B: Biological Sciences}, 293,
-  3 2026.
+\bibitem[Gillies et~al.(2026)Gillies, Descamps, Huffeldt, McKendrick, Anker-Nilssen, Bogdanova, Bråthen, Chastel, Christensen-Dalsgaard, Daunt, Dehnhard, Ezhov, Fayet, Frederiksen, Gavrilo, Hedd, Kolbeinsson, Krasnov, Labansen, Linnebjerg, Lorentsen, Merkel, Moe, Newell, Newton, Olsen, Reiertsen, Robertson, Strøm, Þorkell Lindberg~Þórarinsson, and Patrick]{Gillies2026}
+Natasha Gillies, Sebastien Descamps, Nicholas~Per Huffeldt, Frederick McKendrick, Tycho Anker-Nilssen, Maria Bogdanova, Vegard~Sandøy Bråthen, Olivier Chastel, Signe Christensen-Dalsgaard, Francis Daunt, Nina Dehnhard, Aleksey Ezhov, Annette~L. Fayet, Morten Frederiksen, Maria Gavrilo, April Hedd, Yann Kolbeinsson, Yuri~V. Krasnov, Aili Labansen, Jannie Linnebjerg, Svein-Håkon Lorentsen, Flemming Merkel, Børge Moe, Mark Newell, Stephen Newton, Bergur Olsen, Tone Reiertsen, Gregory~J. Robertson, Hallvard Strøm, Þorkell Lindberg~Þórarinsson, and Samantha~C. Patrick.
+\newblock Evidence for latitude-driven changes in diel rhythms in a wide-ranging seabird.
+\newblock \emph{Proceedings of the Royal Society B: Biological Sciences}, 293, 3 2026.
 \newblock ISSN 1471-2954.
 \newblock \doi{10.1098/rspb.2025.2023}.
 
-\bibitem[Goswami et~al.(2016)Goswami, Bhattacharyya, Mukherjee, and
-  Tribedi]{article}
-Madhurankhi Goswami, Purnita Bhattacharyya, Indranil Mukherjee, and Prosun
-  Tribedi.
+\bibitem[Goswami et~al.(2016)Goswami, Bhattacharyya, Mukherjee, and Tribedi]{article}
+Madhurankhi Goswami, Purnita Bhattacharyya, Indranil Mukherjee, and Prosun Tribedi.
 \newblock Functional diversity: An important measure of ecosystem functioning.
 \newblock \emph{Advances in Microbiology}, 07:\penalty0 82--93, 10 2016.
 \newblock \doi{10.4236/aim.2017.71007}.
 
-\bibitem[Guillerme et~al.(2020)Guillerme, Puttick, Marcy, and
-  Weisbecker]{Guillerme2020}
+\bibitem[Guillerme et~al.(2020)Guillerme, Puttick, Marcy, and Weisbecker]{Guillerme2020}
 Thomas Guillerme, Mark~N. Puttick, Ariel~E. Marcy, and Vera Weisbecker.
-\newblock Shifting spaces: Which disparity or dissimilarity measurement best
-  summarize occupancy in multidimensional spaces?
+\newblock Shifting spaces: Which disparity or dissimilarity measurement best summarize occupancy in multidimensional spaces?
 \newblock \emph{Ecology and Evolution}, 10:\penalty0 7261--7275, 7 2020.
 \newblock ISSN 2045-7758.
 \newblock \doi{10.1002/ece3.6452}.
 
-\bibitem[Guillerme et~al.(2025)Guillerme, Cardoso, Jørgensen, Mammola, and
-  Matthews]{Guillerme2025}
-Thomas Guillerme, Pedro Cardoso, Maria~Wagner Jørgensen, Stefano Mammola, and
-  Thomas~J. Matthews.
+\bibitem[Guillerme et~al.(2025)Guillerme, Cardoso, Jørgensen, Mammola, and Matthews]{Guillerme2025}
+Thomas Guillerme, Pedro Cardoso, Maria~Wagner Jørgensen, Stefano Mammola, and Thomas~J. Matthews.
 \newblock The what, how, and why of trait‐based analyses in ecology.
 \newblock \emph{Ecography}, 2025, 7 2025.
 \newblock ISSN 0906-7590.
@@ -274,46 +169,34 @@ Thomas Guillerme, Pedro Cardoso, Maria~Wagner Jørgensen, Stefano Mammola, and
 
 \bibitem[Gómez et~al.(2016)Gómez, Tenorio, Montoya, and Cadena]{Gmez2016}
 Camila Gómez, Elkin~A. Tenorio, Paola Montoya, and Carlos~Daniel Cadena.
-\newblock Niche-tracking migrants and niche-switching residents: evolution of
-  climatic niches in new world warblers (parulidae).
-\newblock \emph{Proceedings of the Royal Society B: Biological Sciences},
-  283:\penalty0 20152458, 2 2016.
+\newblock Niche-tracking migrants and niche-switching residents: evolution of climatic niches in new world warblers (parulidae).
+\newblock \emph{Proceedings of the Royal Society B: Biological Sciences}, 283:\penalty0 20152458, 2 2016.
 \newblock ISSN 0962-8452.
 \newblock \doi{10.1098/rspb.2015.2458}.
 
-\bibitem[Hortal et~al.(2015)Hortal, de~Bello, Diniz-Filho, Lewinsohn, Lobo, and
-  Ladle]{Hortal2015}
-Joaquín Hortal, Francesco de~Bello, José Alexandre~F. Diniz-Filho, Thomas~M.
-  Lewinsohn, Jorge~M. Lobo, and Richard~J. Ladle.
+\bibitem[Hortal et~al.(2015)Hortal, de~Bello, Diniz-Filho, Lewinsohn, Lobo, and Ladle]{Hortal2015}
+Joaquín Hortal, Francesco de~Bello, José Alexandre~F. Diniz-Filho, Thomas~M. Lewinsohn, Jorge~M. Lobo, and Richard~J. Ladle.
 \newblock Seven shortfalls that beset large-scale knowledge of biodiversity.
-\newblock \emph{Annual Review of Ecology, Evolution, and Systematics},
-  46:\penalty0 523--549, 12 2015.
+\newblock \emph{Annual Review of Ecology, Evolution, and Systematics}, 46:\penalty0 523--549, 12 2015.
 \newblock ISSN 1543-592X.
 \newblock \doi{10.1146/annurev-ecolsys-112414-054400}.
 
-\bibitem[Houadria et~al.(2016)Houadria, Blüthgen, Salas‐Lopez, Schmitt,
-  Arndt, Schneider, Orivel, and Menzel]{Houadria2016}
-Mickal Houadria, Nico Blüthgen, Alex Salas‐Lopez, Mona‐Isabel Schmitt,
-  Johanna Arndt, Eric Schneider, Jérôme Orivel, and Florian Menzel.
-\newblock The relation between circadian asynchrony, functional redundancy, and
-  trophic performance in tropical ant communities.
+\bibitem[Houadria et~al.(2016)Houadria, Blüthgen, Salas‐Lopez, Schmitt, Arndt, Schneider, Orivel, and Menzel]{Houadria2016}
+Mickal Houadria, Nico Blüthgen, Alex Salas‐Lopez, Mona‐Isabel Schmitt, Johanna Arndt, Eric Schneider, Jérôme Orivel, and Florian Menzel.
+\newblock The relation between circadian asynchrony, functional redundancy, and trophic performance in tropical ant communities.
 \newblock \emph{Ecology}, 97:\penalty0 225--235, 1 2016.
 \newblock ISSN 0012-9658.
 \newblock \doi{10.1890/14-2466.1}.
 
 \bibitem[Huang et~al.(2023)Huang, Sun, Song, Yuan, and Zhou]{Huang2023}
 Na~Huang, Xinyuan Sun, Yanfang Song, Zhiyong Yuan, and Weiwei Zhou.
-\newblock Amphibian traits database: A global database on morphological traits
-  of amphibians.
-\newblock \emph{Global Ecology and Biogeography}, 32:\penalty0 633--641, 5
-  2023.
+\newblock Amphibian traits database: A global database on morphological traits of amphibians.
+\newblock \emph{Global Ecology and Biogeography}, 32:\penalty0 633--641, 5 2023.
 \newblock ISSN 1466-822X.
 \newblock \doi{10.1111/geb.13656}.
 
-\bibitem[Hughes et~al.(2022)Hughes, Edwards, Bright, Capp, Cooney, Varley, and
-  Thomas]{https://doi.org/10.1111/ele.13905}
-Emma~C. Hughes, David~P. Edwards, Jen~A. Bright, Elliot~J.R. Capp,
-  Christopher~R. Cooney, Zoë~K. Varley, and Gavin~H. Thomas.
+\bibitem[Hughes et~al.(2022)Hughes, Edwards, Bright, Capp, Cooney, Varley, and Thomas]{https://doi.org/10.1111/ele.13905}
+Emma~C. Hughes, David~P. Edwards, Jen~A. Bright, Elliot~J.R. Capp, Christopher~R. Cooney, Zoë~K. Varley, and Gavin~H. Thomas.
 \newblock Global biogeographic patterns of avian morphological diversity.
 \newblock \emph{Ecology Letters}, 25\penalty0 (3):\penalty0 598--610, 2022.
 \newblock \doi{https://doi.org/10.1111/ele.13905}.
@@ -322,95 +205,60 @@ Emma~C. Hughes, David~P. Edwards, Jen~A. Bright, Elliot~J.R. Capp,
 \bibitem[Hutchinson(1957)]{hutchinson1957population}
 G~Evelyn Hutchinson.
 \newblock Population studies-animal ecology and demography-concluding remarks.
-\newblock In \emph{Cold Spring Harbor symposia on quantitative biology},
-  volume~22, pages 415--427. Cold Spring Harbor Lab Press, Publications Dept, 1
-  BUNGTOWN RD, COLD SPRING~…, 1957.
+\newblock In \emph{Cold Spring Harbor symposia on quantitative biology}, volume~22, pages 415--427. Cold Spring Harbor Lab Press, Publications Dept, 1 BUNGTOWN RD, COLD SPRING~…, 1957.
 
-\bibitem[Hähn et~al.(2024)Hähn, Damasceno, Alvarez-Davila, Aubin, Bauters,
-  Bergmeier, Biurrun, Bjorkman, Bonari, Botta-Dukát, Campos, Čarni, Chytrý,
-  Ćušterevska, de~Gasper, Sanctis, Dengler, Dolezal, El-Sheikh, Finckh,
-  de~Mera, Garbolino, Gholizadeh, Golub, Haider, Hatim, Hérault, Homeier,
-  Jandt, Jansen, Jentsch, Kattge, Kessler, Khanina, Kreft, Küzmič, Lenoir,
-  Moeslund, Mucina, Naqinezhad, Noroozi, Pérez-Haase, Phillips, Pillar,
-  Rivas-Torres, Ruprecht, Sandel, Schmidt, Schmiedel, Schnitzer, Schrodt,
-  Šilc, Sparrow, Sporbert, Stančić, Strohbach, Svenning, Tang, Tang,
-  Vibrans, Violle, Waller, Wana, Wang, Whitfeld, Zizka, Sabatini, and
-  Bruelheide]{Hhn2024}
-Georg J.~A. Hähn, Gabriella Damasceno, Esteban Alvarez-Davila, Isabelle Aubin,
-  Marijn Bauters, Erwin Bergmeier, Idoia Biurrun, Anne~D. Bjorkman, Gianmaria
-  Bonari, Zoltán Botta-Dukát, Juan~A. Campos, Andraž Čarni, Milan Chytrý,
-  Renata Ćušterevska, André~Luís de~Gasper, Michele~De Sanctis, Jürgen
-  Dengler, Jiri Dolezal, Mohamed~A. El-Sheikh, Manfred Finckh, Antonio~Galán
-  de~Mera, Emmanuel Garbolino, Hamid Gholizadeh, Valentin Golub, Sylvia Haider,
-  Mohamed~Z. Hatim, Bruno Hérault, Jürgen Homeier, Ute Jandt, Florian Jansen,
-  Anke Jentsch, Jens Kattge, Michael Kessler, Larisa Khanina, Holger Kreft,
-  Filip Küzmič, Jonathan Lenoir, Jesper~Erenskjold Moeslund, Ladislav Mucina,
-  Alireza Naqinezhad, Jalil Noroozi, Aaron Pérez-Haase, Oliver~L. Phillips,
-  Valério~D. Pillar, Gonzalo Rivas-Torres, Eszter Ruprecht, Brody Sandel,
-  Marco Schmidt, Ute Schmiedel, Stefan Schnitzer, Franziska Schrodt, Urban
-  Šilc, Ben Sparrow, Maria Sporbert, Zvjezdana Stančić, Ben Strohbach,
-  Jens-Christian Svenning, Cindy~Q. Tang, Zhiyao Tang, Alexander~Christian
-  Vibrans, Cyrille Violle, Donald Waller, Desalegn Wana, Hua-Feng Wang, Timothy
-  Whitfeld, Georg Zizka, Francesco~Maria Sabatini, and Helge Bruelheide.
-\newblock Global decoupling of functional and phylogenetic diversity in plant
-  communities.
+\bibitem[Hähn et~al.(2024)Hähn, Damasceno, Alvarez-Davila, Aubin, Bauters, Bergmeier, Biurrun, Bjorkman, Bonari, Botta-Dukát, Campos, Čarni, Chytrý, Ćušterevska, de~Gasper, Sanctis, Dengler, Dolezal, El-Sheikh, Finckh, de~Mera, Garbolino, Gholizadeh, Golub, Haider, Hatim, Hérault, Homeier, Jandt, Jansen, Jentsch, Kattge, Kessler, Khanina, Kreft, Küzmič, Lenoir, Moeslund, Mucina, Naqinezhad, Noroozi, Pérez-Haase, Phillips, Pillar, Rivas-Torres, Ruprecht, Sandel, Schmidt, Schmiedel, Schnitzer, Schrodt, Šilc, Sparrow, Sporbert, Stančić, Strohbach, Svenning, Tang, Tang, Vibrans, Violle, Waller, Wana, Wang, Whitfeld, Zizka, Sabatini, and Bruelheide]{Hhn2024}
+Georg J.~A. Hähn, Gabriella Damasceno, Esteban Alvarez-Davila, Isabelle Aubin, Marijn Bauters, Erwin Bergmeier, Idoia Biurrun, Anne~D. Bjorkman, Gianmaria Bonari, Zoltán Botta-Dukát, Juan~A. Campos, Andraž Čarni, Milan Chytrý, Renata Ćušterevska, André~Luís de~Gasper, Michele~De Sanctis, Jürgen Dengler, Jiri Dolezal, Mohamed~A. El-Sheikh, Manfred Finckh, Antonio~Galán de~Mera, Emmanuel Garbolino, Hamid Gholizadeh, Valentin Golub, Sylvia Haider, Mohamed~Z. Hatim, Bruno Hérault, Jürgen Homeier, Ute Jandt, Florian Jansen, Anke Jentsch, Jens Kattge, Michael Kessler, Larisa Khanina, Holger Kreft, Filip Küzmič, Jonathan Lenoir, Jesper~Erenskjold Moeslund, Ladislav Mucina, Alireza Naqinezhad, Jalil Noroozi, Aaron Pérez-Haase, Oliver~L. Phillips, Valério~D. Pillar, Gonzalo Rivas-Torres, Eszter Ruprecht, Brody Sandel, Marco Schmidt, Ute Schmiedel, Stefan Schnitzer, Franziska Schrodt, Urban Šilc, Ben Sparrow, Maria Sporbert, Zvjezdana Stančić, Ben Strohbach, Jens-Christian Svenning, Cindy~Q. Tang, Zhiyao Tang, Alexander~Christian Vibrans, Cyrille Violle, Donald Waller, Desalegn Wana, Hua-Feng Wang, Timothy Whitfeld, Georg Zizka, Francesco~Maria Sabatini, and Helge Bruelheide.
+\newblock Global decoupling of functional and phylogenetic diversity in plant communities.
 \newblock \emph{Nature Ecology \& Evolution}, 9:\penalty0 237--248, 12 2024.
 \newblock ISSN 2397-334X.
 \newblock \doi{10.1038/s41559-024-02589-0}.
 
 \bibitem[Jarzyna and Stagge(2023)]{JARZYNA20231153}
 Marta~A. Jarzyna and James~H. Stagge.
-\newblock Decoupled spatiotemporal patterns of avian taxonomic and functional
-  diversity.
-\newblock \emph{Current Biology}, 33\penalty0 (6):\penalty0 1153--1161.e4,
-  2023.
+\newblock Decoupled spatiotemporal patterns of avian taxonomic and functional diversity.
+\newblock \emph{Current Biology}, 33\penalty0 (6):\penalty0 1153--1161.e4, 2023.
 \newblock ISSN 0960-9822.
 \newblock \doi{https://doi.org/10.1016/j.cub.2023.01.066}.
-\newblock URL
-  \url{https://www.sciencedirect.com/science/article/pii/S0960982223001355}.
+\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0960982223001355}.
 
-\bibitem[Keyser et~al.(2024)Keyser, Pauli, Fink, Radeloff, Pigot, and
-  Zuckerberg]{Keyser2024}
-Spencer R. Keyser, Jonathan N. Pauli, Daniel Fink, Volker C. Radeloff,
-  Alex L. Pigot, and Benjamin Zuckerberg.
-\newblock Seasonality structures avian functional diversity and niche packing
-  across north america.
+\bibitem[Keyser et~al.(2024)Keyser, Pauli, Fink, Radeloff, Pigot, and Zuckerberg]{Keyser2024}
+Spencer R. Keyser, Jonathan N. Pauli, Daniel Fink, Volker C. Radeloff, Alex L. Pigot, and Benjamin Zuckerberg.
+\newblock Seasonality structures avian functional diversity and niche packing across north america.
 \newblock \emph{Ecology Letters}, 27, 10 2024.
 \newblock ISSN 1461-023X.
 \newblock \doi{10.1111/ele.14521}.
 
 \bibitem[Laureto et~al.(2015)Laureto, Cianciaruso, and Samia]{LAURETO2015112}
-Livia Maira~Orlandi Laureto, Marcus~Vinicius Cianciaruso, and Diogo
-  Soares~Menezes Samia.
+Livia Maira~Orlandi Laureto, Marcus~Vinicius Cianciaruso, and Diogo Soares~Menezes Samia.
 \newblock Functional diversity: an overview of its history and applicability.
-\newblock \emph{Natureza \& Conservação}, 13\penalty0 (2):\penalty0 112--116,
-  2015.
+\newblock \emph{Natureza \& Conservação}, 13\penalty0 (2):\penalty0 112--116, 2015.
 \newblock ISSN 1679-0073.
 \newblock \doi{https://doi.org/10.1016/j.ncon.2015.11.001}.
-\newblock URL
-  \url{https://www.sciencedirect.com/science/article/pii/S1679007315000390}.
+\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S1679007315000390}.
 
 \bibitem[Li et~al.(2025)Li, Zhou, Luo, Dong, Lv, Ling, Yao, and He]{Li2025}
-Yixiao Li, Lei Zhou, Renhui Luo, Zhiling Dong, Hongsen Lv, Jingning Ling,
-  Weizhi Yao, and Wenping He.
-\newblock Seasonal differences in fish community structure in the upper yangtze
-  river based on edna metabarcoding: A multi‐dimensional analysis.
+Yixiao Li, Lei Zhou, Renhui Luo, Zhiling Dong, Hongsen Lv, Jingning Ling, Weizhi Yao, and Wenping He.
+\newblock Seasonal differences in fish community structure in the upper yangtze river based on edna metabarcoding: A multi‐dimensional analysis.
 \newblock \emph{Ecology and Evolution}, 15, 10 2025.
 \newblock ISSN 2045-7758.
 \newblock \doi{10.1002/ece3.72215}.
 
-\bibitem[Loft et~al.(2026)Loft, Menor, Stevens, Beyer, Clements, Santini,
-  Thomas, Tobias, and Malhi]{Loft2026}
-Ty~Loft, Imma~Oliveras Menor, Nicola Stevens, Robert Beyer, Hayley~S. Clements,
-  Luca Santini, Seth Thomas, Joseph~A. Tobias, and Yadvinder Malhi.
-\newblock Energy flows reveal declining ecosystem functions by animals across
-  africa.
+\bibitem[Loft et~al.(2026)Loft, Menor, Stevens, Beyer, Clements, Santini, Thomas, Tobias, and Malhi]{Loft2026}
+Ty~Loft, Imma~Oliveras Menor, Nicola Stevens, Robert Beyer, Hayley~S. Clements, Luca Santini, Seth Thomas, Joseph~A. Tobias, and Yadvinder Malhi.
+\newblock Energy flows reveal declining ecosystem functions by animals across africa.
 \newblock \emph{Nature}, 649:\penalty0 104--112, 1 2026.
 \newblock ISSN 0028-0836.
 \newblock \doi{10.1038/s41586-025-09660-1}.
 
-\bibitem[Mammola et~al.(2021)Mammola, Carmona, Guillerme, and
-  Cardoso]{Mammola2021}
+\bibitem[López-Segoviano et~al.(2025)López-Segoviano, Nuñez-Rosas, Arenas-Navarro, Huerta-Ramos, and del Coro~Arizmendi]{Lpez-Segoviano2025}
+Gabriel López-Segoviano, Laura~E. Nuñez-Rosas, Maribel Arenas-Navarro, Guillermo Huerta-Ramos, and María del Coro~Arizmendi.
+\newblock Flowering seasonality drives taxonomic, functional, and phylogenetic diversity of hummingbirds along an altitudinal gradient in northwestern mexico.
+\newblock \emph{PLOS One}, 20:\penalty0 e0324881, 6 2025.
+\newblock ISSN 1932-6203.
+\newblock \doi{10.1371/journal.pone.0324881}.
+
+\bibitem[Mammola et~al.(2021)Mammola, Carmona, Guillerme, and Cardoso]{Mammola2021}
 Stefano Mammola, Carlos~P. Carmona, Thomas Guillerme, and Pedro Cardoso.
 \newblock Concepts and applications in functional diversity.
 \newblock \emph{Functional Ecology}, 35:\penalty0 1869--1885, 9 2021.
@@ -419,50 +267,46 @@ Stefano Mammola, Carlos~P. Carmona, Thomas Guillerme, and Pedro Cardoso.
 
 \bibitem[Maor et~al.(2017)Maor, Dayan, Ferguson-Gow, and Jones]{Maor2017}
 Roi Maor, Tamar Dayan, Henry Ferguson-Gow, and Kate~E. Jones.
-\newblock Temporal niche expansion in mammals from a nocturnal ancestor after
-  dinosaur extinction.
+\newblock Temporal niche expansion in mammals from a nocturnal ancestor after dinosaur extinction.
 \newblock \emph{Nature Ecology \& Evolution}, 1:\penalty0 1889--1895, 11 2017.
 \newblock ISSN 2397-334X.
 \newblock \doi{10.1038/s41559-017-0366-5}.
 
 \bibitem[Marino et~al.(2025)Marino, Soares, and Bellard]{Marino2025}
 Clara Marino, Filipa~Coutinho Soares, and Céline Bellard.
-\newblock Conservation priorities for functionally unique and specialized
-  terrestrial vertebrates threatened by biological invasions.
+\newblock Conservation priorities for functionally unique and specialized terrestrial vertebrates threatened by biological invasions.
 \newblock \emph{Conservation Biology}, 39, 4 2025.
 \newblock ISSN 0888-8892.
 \newblock \doi{10.1111/cobi.14401}.
 
-\bibitem[McGill et~al.(2015)McGill, Dornelas, Gotelli, and
-  Magurran]{MCGILL2015104}
+\bibitem[McGill et~al.(2015)McGill, Dornelas, Gotelli, and Magurran]{MCGILL2015104}
 Brian~J. McGill, Maria Dornelas, Nicholas~J. Gotelli, and Anne~E. Magurran.
 \newblock Fifteen forms of biodiversity trend in the anthropocene.
-\newblock \emph{Trends in Ecology \& Evolution}, 30\penalty0 (2):\penalty0
-  104--113, 2015.
+\newblock \emph{Trends in Ecology \& Evolution}, 30\penalty0 (2):\penalty0 104--113, 2015.
 \newblock ISSN 0169-5347.
 \newblock \doi{https://doi.org/10.1016/j.tree.2014.11.006}.
-\newblock URL
-  \url{https://www.sciencedirect.com/science/article/pii/S0169534714002456}.
+\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0169534714002456}.
 
-\bibitem[Neumann et~al.(2022)Neumann, Davis, Fuhlendorf, Andersson, Elmore, and
-  Goodman]{Neumann2022}
-L.~K. Neumann, C.~A. Davis, S.~D. Fuhlendorf, K.~Andersson, R.~D. Elmore, and
-  L.~E. Goodman.
-\newblock Understanding how diel and seasonal rhythms affect the movements of a
-  small non‐migratory bird.
+\bibitem[Neumann et~al.(2022)Neumann, Davis, Fuhlendorf, Andersson, Elmore, and Goodman]{Neumann2022}
+L.~K. Neumann, C.~A. Davis, S.~D. Fuhlendorf, K.~Andersson, R.~D. Elmore, and L.~E. Goodman.
+\newblock Understanding how diel and seasonal rhythms affect the movements of a small non‐migratory bird.
 \newblock \emph{Ecosphere}, 13, 7 2022.
 \newblock ISSN 2150-8925.
 \newblock \doi{10.1002/ecs2.4149}.
 
-\bibitem[Oliveira et~al.(2016)Oliveira, Machac, Costa, Brooks, Davidson,
-  Rondinini, and Graham]{Oliveira2016}
-Brunno~F. Oliveira, Antonin Machac, Gabriel~C. Costa, Thomas~M. Brooks, Ana~D.
-  Davidson, Carlo Rondinini, and Catherine~H. Graham.
+\bibitem[Oliveira et~al.(2016)Oliveira, Machac, Costa, Brooks, Davidson, Rondinini, and Graham]{Oliveira2016}
+Brunno~F. Oliveira, Antonin Machac, Gabriel~C. Costa, Thomas~M. Brooks, Ana~D. Davidson, Carlo Rondinini, and Catherine~H. Graham.
 \newblock Species and functional diversity accumulate differently in mammals.
-\newblock \emph{Global Ecology and Biogeography}, 25:\penalty0 1119--1130, 9
-  2016.
+\newblock \emph{Global Ecology and Biogeography}, 25:\penalty0 1119--1130, 9 2016.
 \newblock ISSN 1466-822X.
 \newblock \doi{10.1111/geb.12471}.
+
+\bibitem[Oliveira et~al.(2023)Oliveira, Posso, and dos Anjos]{Oliveira2023}
+Helon~Simões Oliveira, Sérgio~Roberto Posso, and Luiz dos Anjos.
+\newblock Effects of migratory bird species on functional diversity in mato grosso do sul, center-western brazil.
+\newblock \emph{Ornithology Research}, 32:\penalty0 85--93, 11 2023.
+\newblock ISSN 2662-673X.
+\newblock \doi{10.1007/s43388-023-00157-x}.
 
 \bibitem[Oskyrko et~al.(2024)Oskyrko, Mi, Meiri, and Du]{Oskyrko2024}
 Oleksandra Oskyrko, Chunrong Mi, Shai Meiri, and Weiguo Du.
@@ -471,20 +315,16 @@ Oleksandra Oskyrko, Chunrong Mi, Shai Meiri, and Weiguo Du.
 \newblock ISSN 2052-4463.
 \newblock \doi{10.1038/s41597-024-03079-5}.
 
-\bibitem[Parker et~al.(2026)Parker, Pettorelli, Lobora, Msuha, Tobias, Foley,
-  and Durant]{Parker2026}
-Ben~G. Parker, Nathalie Pettorelli, Alex Lobora, Maurus~J. Msuha, Joseph~A.
-  Tobias, Charles Foley, and Sarah~M. Durant.
-\newblock Taxonomic, phylogenetic and functional diversity of mammals across a
-  nationwide protected area network.
+\bibitem[Parker et~al.(2026)Parker, Pettorelli, Lobora, Msuha, Tobias, Foley, and Durant]{Parker2026}
+Ben~G. Parker, Nathalie Pettorelli, Alex Lobora, Maurus~J. Msuha, Joseph~A. Tobias, Charles Foley, and Sarah~M. Durant.
+\newblock Taxonomic, phylogenetic and functional diversity of mammals across a nationwide protected area network.
 \newblock \emph{Animal Conservation}, 7 2026.
 \newblock ISSN 1367-9430.
 \newblock \doi{10.1111/acv.70083}.
 
 \bibitem[Pavoine and Bonsall(2011)]{Pavoine2011}
 S.~Pavoine and M.~B. Bonsall.
-\newblock Measuring biodiversity to explain community assembly: a unified
-  approach.
+\newblock Measuring biodiversity to explain community assembly: a unified approach.
 \newblock \emph{Biological Reviews}, 86:\penalty0 792--812, 11 2011.
 \newblock ISSN 14647931.
 \newblock \doi{10.1111/j.1469-185X.2010.00171.x}.
@@ -498,203 +338,157 @@ Owen~L. Petchey and Kevin~J. Gaston.
 
 \bibitem[Pigot et~al.(2016)Pigot, Trisos, and Tobias]{10.1098/rspb.2015.2013}
 Alex~L. Pigot, Christopher~H. Trisos, and Joseph~A. Tobias.
-\newblock Functional traits reveal the expansion and packing of ecological
-  niche space underlying an elevational diversity gradient in passerine birds.
-\newblock \emph{Proceedings of the Royal Society B: Biological Sciences},
-  283\penalty0 (1822):\penalty0 20152013, 01 2016.
+\newblock Functional traits reveal the expansion and packing of ecological niche space underlying an elevational diversity gradient in passerine birds.
+\newblock \emph{Proceedings of the Royal Society B: Biological Sciences}, 283\penalty0 (1822):\penalty0 20152013, 01 2016.
 \newblock ISSN 0962-8452.
 \newblock \doi{10.1098/rspb.2015.2013}.
 \newblock URL \url{https://doi.org/10.1098/rspb.2015.2013}.
 
-\bibitem[Pigot et~al.(2020)Pigot, Sheard, Miller, Bregman, Freeman, Roll,
-  Seddon, Trisos, Weeks, and Tobias]{Pigot2020}
-Alex~L. Pigot, Catherine Sheard, Eliot~T. Miller, Tom~P. Bregman, Benjamin~G.
-  Freeman, Uri Roll, Nathalie Seddon, Christopher~H. Trisos, Brian~C. Weeks,
-  and Joseph~A. Tobias.
-\newblock Macroevolutionary convergence connects morphological form to
-  ecological function in birds.
+\bibitem[Pigot et~al.(2020)Pigot, Sheard, Miller, Bregman, Freeman, Roll, Seddon, Trisos, Weeks, and Tobias]{Pigot2020}
+Alex~L. Pigot, Catherine Sheard, Eliot~T. Miller, Tom~P. Bregman, Benjamin~G. Freeman, Uri Roll, Nathalie Seddon, Christopher~H. Trisos, Brian~C. Weeks, and Joseph~A. Tobias.
+\newblock Macroevolutionary convergence connects morphological form to ecological function in birds.
 \newblock \emph{Nature Ecology \& Evolution}, 4:\penalty0 230--239, 1 2020.
 \newblock ISSN 2397-334X.
 \newblock \doi{10.1038/s41559-019-1070-4}.
 
-\bibitem[Purvis et~al.(2019)Purvis, Moln{\'a}r, Obura, Ichii, Willis, Chettri,
-  Dulloo, Hendry, Gabrielyan, Gutt, et~al.]{purvis2019global}
-A~Purvis, Z~Moln{\'a}r, D~Obura, K~Ichii, K~Willis, N~Chettri, M~Dulloo,
-  A~Hendry, B~Gabrielyan, J~Gutt, et~al.
-\newblock Global assessment report of the intergovernmental science-policy
-  platform on biodiversity and ecosystem services.
+\bibitem[Purvis et~al.(2019)Purvis, Moln{\'a}r, Obura, Ichii, Willis, Chettri, Dulloo, Hendry, Gabrielyan, Gutt, et~al.]{purvis2019global}
+A~Purvis, Z~Moln{\'a}r, D~Obura, K~Ichii, K~Willis, N~Chettri, M~Dulloo, A~Hendry, B~Gabrielyan, J~Gutt, et~al.
+\newblock Global assessment report of the intergovernmental science-policy platform on biodiversity and ecosystem services.
 \newblock \emph{IPBES Secretariat}, 2019.
 
+\bibitem[Rebollo et~al.(2026)Rebollo, Mateus-Aguilar, Jahn, Tuero, Cadena, and Gómez-Bahamón]{Rebollo2026}
+M~Emilia Rebollo, Bryam Mateus-Aguilar, Alex~E Jahn, Diego~T Tuero, Carlos~Daniel Cadena, and Valentina Gómez-Bahamón.
+\newblock Evolutionary associations of bill morphology, migration, and feeding ecology in tyrant flycatchers (tyrannidae).
+\newblock \emph{Evolution}, 80:\penalty0 2469--2480, 11 2026.
+\newblock ISSN 0014-3820.
+\newblock \doi{10.1093/evolut/qpag163}.
+
+\bibitem[Reif et~al.(2016)Reif, Hořák, Krištín, Kopsová, and Devictor]{https://doi.org/10.1111/oik.02276}
+Jiří Reif, David Hořák, Anton Krištín, Lenka Kopsová, and Vincent Devictor.
+\newblock Linking habitat specialization with species' traits in european birds.
+\newblock \emph{Oikos}, 125\penalty0 (3):\penalty0 405--413, 2016.
+\newblock \doi{https://doi.org/10.1111/oik.02276}.
+\newblock URL \url{https://nsojournals.onlinelibrary.wiley.com/doi/abs/10.1111/oik.02276}.
+
 \bibitem[Santana et~al.(2016)Santana, Baccaro, and Costa]{Santana2016}
-Flávia~Delgado Santana, Fabricio~Beggiato Baccaro, and Flávia
-  Regina~Capellotto Costa.
+Flávia~Delgado Santana, Fabricio~Beggiato Baccaro, and Flávia Regina~Capellotto Costa.
 \newblock Busy nights: High seed dispersal by crickets in a neotropical forest.
 \newblock \emph{The American Naturalist}, 188:\penalty0 E126--E133, 11 2016.
 \newblock ISSN 0003-0147.
 \newblock \doi{10.1086/688676}.
 
-\bibitem[Song et~al.(2025)Song, Liu, Liu, Li, Li, Lu, Zhou, and
-  Yuan]{doi:10.1073/pnas.2507870122}
-Yan-Fang Song, Xiao-Long Liu, Jia-Jia Liu, Qing-Qing Li, Xian-Qi Li, Wen-Zhu
-  Lu, Wei-Wei Zhou, and Zhi-Yong Yuan.
-\newblock Biodiversity conservation requires consideration of different life
-  history stages.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 122\penalty0
-  (47):\penalty0 e2507870122, 2025.
+\bibitem[Sheard et~al.(2020)Sheard, Neate-Clegg, Alioravainen, Jones, Vincent, MacGregor, Bregman, Claramunt, and Tobias]{Sheard2020}
+Catherine Sheard, Montague H.~C. Neate-Clegg, Nico Alioravainen, Samuel E.~I. Jones, Claire Vincent, Hannah E.~A. MacGregor, Tom~P. Bregman, Santiago Claramunt, and Joseph~A. Tobias.
+\newblock Ecological drivers of global gradients in avian dispersal inferred from wing morphology.
+\newblock \emph{Nature Communications}, 11:\penalty0 2463, 5 2020.
+\newblock ISSN 2041-1723.
+\newblock \doi{10.1038/s41467-020-16313-6}.
+
+\bibitem[Song et~al.(2025)Song, Liu, Liu, Li, Li, Lu, Zhou, and Yuan]{doi:10.1073/pnas.2507870122}
+Yan-Fang Song, Xiao-Long Liu, Jia-Jia Liu, Qing-Qing Li, Xian-Qi Li, Wen-Zhu Lu, Wei-Wei Zhou, and Zhi-Yong Yuan.
+\newblock Biodiversity conservation requires consideration of different life history stages.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 122\penalty0 (47):\penalty0 e2507870122, 2025.
 \newblock \doi{10.1073/pnas.2507870122}.
 \newblock URL \url{https://www.pnas.org/doi/abs/10.1073/pnas.2507870122}.
 
-\bibitem[Stewart et~al.(2022)Stewart, Voskamp, Santini, Biber, Devenish, Hof,
-  Willis, and Tobias]{https://doi.org/10.1111/ele.13830}
-Peter~S. Stewart, Alke Voskamp, Luca Santini, Matthias~F. Biber, Adam J.~M.
-  Devenish, Christian Hof, Stephen~G. Willis, and Joseph~A. Tobias.
+\bibitem[Stewart et~al.(2022)Stewart, Voskamp, Santini, Biber, Devenish, Hof, Willis, and Tobias]{https://doi.org/10.1111/ele.13830}
+Peter~S. Stewart, Alke Voskamp, Luca Santini, Matthias~F. Biber, Adam J.~M. Devenish, Christian Hof, Stephen~G. Willis, and Joseph~A. Tobias.
 \newblock Global impacts of climate change on avian functional diversity.
 \newblock \emph{Ecology Letters}, 25\penalty0 (3):\penalty0 673--685, 2022.
 \newblock \doi{https://doi.org/10.1111/ele.13830}.
 \newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/ele.13830}.
 
-\bibitem[Tilman et~al.(1997)Tilman, Knops, Wedin, Reich, Ritchie, and
-  Siemann]{doi:10.1126/science.277.5330.1300}
-David Tilman, Johannes Knops, David Wedin, Peter Reich, Mark Ritchie, and Evan
-  Siemann.
-\newblock The influence of functional diversity and composition on ecosystem
-  processes.
+\bibitem[Tamekloe et~al.(2026)Tamekloe, Daniels, Monney, and Deikumah]{Tamekloe2026}
+Samuel~E. Tamekloe, Joseph~K. Daniels, Kweku~A. Monney, and Justus~P. Deikumah.
+\newblock Season, microclimate and shoreline disturbance interactively shape bird functional diversity.
+\newblock \emph{Ecology and Evolution}, 16, 1 2026.
+\newblock ISSN 2045-7758.
+\newblock \doi{10.1002/ece3.72901}.
+
+\bibitem[Tilman et~al.(1997)Tilman, Knops, Wedin, Reich, Ritchie, and Siemann]{doi:10.1126/science.277.5330.1300}
+David Tilman, Johannes Knops, David Wedin, Peter Reich, Mark Ritchie, and Evan Siemann.
+\newblock The influence of functional diversity and composition on ecosystem processes.
 \newblock \emph{Science}, 277\penalty0 (5330):\penalty0 1300--1302, 1997.
 \newblock \doi{10.1126/science.277.5330.1300}.
-\newblock URL
-  \url{https://www.science.org/doi/abs/10.1126/science.277.5330.1300}.
+\newblock URL \url{https://www.science.org/doi/abs/10.1126/science.277.5330.1300}.
 
-\bibitem[Tilman et~al.(2001)Tilman, Reich, Knops, Wedin, Mielke, and
-  Lehman]{doi:10.1126/science.1060391}
-David Tilman, Peter~B. Reich, Johannes Knops, David Wedin, Troy Mielke, and
-  Clarence Lehman.
+\bibitem[Tilman et~al.(2001)Tilman, Reich, Knops, Wedin, Mielke, and Lehman]{doi:10.1126/science.1060391}
+David Tilman, Peter~B. Reich, Johannes Knops, David Wedin, Troy Mielke, and Clarence Lehman.
 \newblock Diversity and productivity in a long-term grassland experiment.
 \newblock \emph{Science}, 294\penalty0 (5543):\penalty0 843--845, 2001.
 \newblock \doi{10.1126/science.1060391}.
 \newblock URL \url{https://www.science.org/doi/abs/10.1126/science.1060391}.
 
-\bibitem[Tobias et~al.(2022)Tobias, Sheard, Pigot, Devenish, Yang, Sayol,
-  Neate‐Clegg, Alioravainen, Weeks, Barber, Walkden, MacGregor, Jones,
-  Vincent, Phillips, Marples, Montaño‐Centellas, Leandro‐Silva, Claramunt,
-  Darski, Freeman, Bregman, Cooney, Hughes, Capp, Varley, Friedman, Korntheuer,
-  Corrales‐Vargas, Trisos, Weeks, Hanz, Töpfer, Bravo, Remeš, Nowak,
-  Carneiro, R., Matysioková, Baldassarre, Martínez‐Salinas, Wolfe, Chapman,
-  Daly, Sorensen, Neu, Ford, Mayhew, Silveira, Kelly, Annorbah, Pollock,
-  Grabowska‐Zhang, McEntee, Gonzalez, Meneses, Muñoz, Powell, Jamie,
-  Matthews, Johnson, Brito, Zyskowski, Crates, Harvey, Zevallos, Hosner,
-  Bradfer‐Lawrence, Maley, Stiles, Lima, Provost, Chibesa, Mashao, Howard,
-  Mlamba, Chua, Li, Gómez, García, Päckert, Fuchs, Ali, Derryberry, Carlson,
-  Urriza, Brzeski, Prawiradilaga, Rayner, Miller, Bowie, Lafontaine, Scofield,
-  Lou, Somarathna, Lepage, Illif, Neuschulz, Templin, Dehling, Cooper, Pauwels,
-  Analuddin, Fjeldså, Seddon, Sweet, DeClerck, Naka, Brawn, Aleixo,
-  Böhning‐Gaese, Rahbek, Fritz, Thomas, and Schleuning]{Tobias2022}
-Joseph~A. Tobias, Catherine Sheard, Alex~L. Pigot, Adam J.~M. Devenish, Jingyi
-  Yang, Ferran Sayol, Montague H.~C. Neate‐Clegg, Nico Alioravainen,
-  Thomas~L. Weeks, Robert~A. Barber, Patrick~A. Walkden, Hannah E.~A.
-  MacGregor, Samuel E.~I. Jones, Claire Vincent, Anna~G. Phillips, Nicola~M.
-  Marples, Flavia~A. Montaño‐Centellas, Victor Leandro‐Silva, Santiago
-  Claramunt, Bianca Darski, Benjamin~G. Freeman, Tom~P. Bregman, Christopher~R.
-  Cooney, Emma~C. Hughes, Elliot J.~R. Capp, Zoë~K. Varley, Nicholas~R.
-  Friedman, Heiko Korntheuer, Andrea Corrales‐Vargas, Christopher~H. Trisos,
-  Brian~C. Weeks, Dagmar~M. Hanz, Till Töpfer, Gustavo~A. Bravo, Vladimír
-  Remeš, Larissa Nowak, Lincoln~S. Carneiro, Amilkar J.~Moncada R., Beata
-  Matysioková, Daniel~T. Baldassarre, Alejandra Martínez‐Salinas, Jared~D.
-  Wolfe, Philip~M. Chapman, Benjamin~G. Daly, Marjorie~C. Sorensen, Alexander
-  Neu, Michael~A. Ford, Rebekah~J. Mayhew, Luis~Fabio Silveira, David~J. Kelly,
-  Nathaniel N.~D. Annorbah, Henry~S. Pollock, Ada~M. Grabowska‐Zhang, Jay~P.
-  McEntee, Juan Carlos~T. Gonzalez, Camila~G. Meneses, Marcia~C. Muñoz,
-  Luke~L. Powell, Gabriel~A. Jamie, Thomas~J. Matthews, Oscar Johnson,
-  Guilherme R.~R. Brito, Kristof Zyskowski, Ross Crates, Michael~G. Harvey,
-  Maura~Jurado Zevallos, Peter~A. Hosner, Tom Bradfer‐Lawrence, James~M.
-  Maley, F.~Gary Stiles, Hevana~S. Lima, Kaiya~L. Provost, Moses Chibesa,
-  Mmatjie Mashao, Jeffrey~T. Howard, Edson Mlamba, Marcus A.~H. Chua, Bicheng
-  Li, M.~Isabel Gómez, Natalia~C. García, Martin Päckert, Jérôme Fuchs,
-  Jarome~R. Ali, Elizabeth~P. Derryberry, Monica~L. Carlson, Rolly~C. Urriza,
-  Kristin~E. Brzeski, Dewi~M. Prawiradilaga, Matt~J. Rayner, Eliot~T. Miller,
-  Rauri C.~K. Bowie, René‐Marie Lafontaine, R.~Paul Scofield, Yingqiang Lou,
-  Lankani Somarathna, Denis Lepage, Marshall Illif, Eike~Lena Neuschulz,
-  Mathias Templin, D.~Matthias Dehling, Jacob~C. Cooper, Olivier S.~G. Pauwels,
-  Kangkuso Analuddin, Jon Fjeldså, Nathalie Seddon, Paul~R. Sweet, Fabrice
-  A.~J. DeClerck, Luciano~N. Naka, Jeffrey~D. Brawn, Alexandre Aleixo, Katrin
-  Böhning‐Gaese, Carsten Rahbek, Susanne~A. Fritz, Gavin~H. Thomas, and
-  Matthias Schleuning.
-\newblock Avonet: morphological, ecological and geographical data for all
-  birds.
+\bibitem[Tobias et~al.(2022)Tobias, Sheard, Pigot, Devenish, Yang, Sayol, Neate‐Clegg, Alioravainen, Weeks, Barber, Walkden, MacGregor, Jones, Vincent, Phillips, Marples, Montaño‐Centellas, Leandro‐Silva, Claramunt, Darski, Freeman, Bregman, Cooney, Hughes, Capp, Varley, Friedman, Korntheuer, Corrales‐Vargas, Trisos, Weeks, Hanz, Töpfer, Bravo, Remeš, Nowak, Carneiro, R., Matysioková, Baldassarre, Martínez‐Salinas, Wolfe, Chapman, Daly, Sorensen, Neu, Ford, Mayhew, Silveira, Kelly, Annorbah, Pollock, Grabowska‐Zhang, McEntee, Gonzalez, Meneses, Muñoz, Powell, Jamie, Matthews, Johnson, Brito, Zyskowski, Crates, Harvey, Zevallos, Hosner, Bradfer‐Lawrence, Maley, Stiles, Lima, Provost, Chibesa, Mashao, Howard, Mlamba, Chua, Li, Gómez, García, Päckert, Fuchs, Ali, Derryberry, Carlson, Urriza, Brzeski, Prawiradilaga, Rayner, Miller, Bowie, Lafontaine, Scofield, Lou, Somarathna, Lepage, Illif, Neuschulz, Templin, Dehling, Cooper, Pauwels, Analuddin, Fjeldså, Seddon, Sweet, DeClerck, Naka, Brawn, Aleixo, Böhning‐Gaese, Rahbek, Fritz, Thomas, and Schleuning]{Tobias2022}
+Joseph~A. Tobias, Catherine Sheard, Alex~L. Pigot, Adam J.~M. Devenish, Jingyi Yang, Ferran Sayol, Montague H.~C. Neate‐Clegg, Nico Alioravainen, Thomas~L. Weeks, Robert~A. Barber, Patrick~A. Walkden, Hannah E.~A. MacGregor, Samuel E.~I. Jones, Claire Vincent, Anna~G. Phillips, Nicola~M. Marples, Flavia~A. Montaño‐Centellas, Victor Leandro‐Silva, Santiago Claramunt, Bianca Darski, Benjamin~G. Freeman, Tom~P. Bregman, Christopher~R. Cooney, Emma~C. Hughes, Elliot J.~R. Capp, Zoë~K. Varley, Nicholas~R. Friedman, Heiko Korntheuer, Andrea Corrales‐Vargas, Christopher~H. Trisos, Brian~C. Weeks, Dagmar~M. Hanz, Till Töpfer, Gustavo~A. Bravo, Vladimír Remeš, Larissa Nowak, Lincoln~S. Carneiro, Amilkar J.~Moncada R., Beata Matysioková, Daniel~T. Baldassarre, Alejandra Martínez‐Salinas, Jared~D. Wolfe, Philip~M. Chapman, Benjamin~G. Daly, Marjorie~C. Sorensen, Alexander Neu, Michael~A. Ford, Rebekah~J. Mayhew, Luis~Fabio Silveira, David~J. Kelly, Nathaniel N.~D. Annorbah, Henry~S. Pollock, Ada~M. Grabowska‐Zhang, Jay~P. McEntee, Juan Carlos~T. Gonzalez, Camila~G. Meneses, Marcia~C. Muñoz, Luke~L. Powell, Gabriel~A. Jamie, Thomas~J. Matthews, Oscar Johnson, Guilherme R.~R. Brito, Kristof Zyskowski, Ross Crates, Michael~G. Harvey, Maura~Jurado Zevallos, Peter~A. Hosner, Tom Bradfer‐Lawrence, James~M. Maley, F.~Gary Stiles, Hevana~S. Lima, Kaiya~L. Provost, Moses Chibesa, Mmatjie Mashao, Jeffrey~T. Howard, Edson Mlamba, Marcus A.~H. Chua, Bicheng Li, M.~Isabel Gómez, Natalia~C. García, Martin Päckert, Jérôme Fuchs, Jarome~R. Ali, Elizabeth~P. Derryberry, Monica~L. Carlson, Rolly~C. Urriza, Kristin~E. Brzeski, Dewi~M. Prawiradilaga, Matt~J. Rayner, Eliot~T. Miller, Rauri C.~K. Bowie, René‐Marie Lafontaine, R.~Paul Scofield, Yingqiang Lou, Lankani Somarathna, Denis Lepage, Marshall Illif, Eike~Lena Neuschulz, Mathias Templin, D.~Matthias Dehling, Jacob~C. Cooper, Olivier S.~G. Pauwels, Kangkuso Analuddin, Jon Fjeldså, Nathalie Seddon, Paul~R. Sweet, Fabrice A.~J. DeClerck, Luciano~N. Naka, Jeffrey~D. Brawn, Alexandre Aleixo, Katrin Böhning‐Gaese, Carsten Rahbek, Susanne~A. Fritz, Gavin~H. Thomas, and Matthias Schleuning.
+\newblock Avonet: morphological, ecological and geographical data for all birds.
 \newblock \emph{Ecology Letters}, 25:\penalty0 581--597, 3 2022.
 \newblock ISSN 1461-023X.
 \newblock \doi{10.1111/ele.13898}.
 
-\bibitem[Toussaint et~al.(2021)Toussaint, Brosse, Bueno, Pärtel, Tamme, and
-  Carmona]{Toussaint2021}
-Aurele Toussaint, Sébastien Brosse, C.~Guillermo Bueno, Meelis Pärtel, Riin
-  Tamme, and Carlos~P. Carmona.
-\newblock Extinction of threatened vertebrates will lead to idiosyncratic
-  changes in functional diversity across the world.
+\bibitem[Toussaint et~al.(2021)Toussaint, Brosse, Bueno, Pärtel, Tamme, and Carmona]{Toussaint2021}
+Aurele Toussaint, Sébastien Brosse, C.~Guillermo Bueno, Meelis Pärtel, Riin Tamme, and Carlos~P. Carmona.
+\newblock Extinction of threatened vertebrates will lead to idiosyncratic changes in functional diversity across the world.
 \newblock \emph{Nature Communications}, 12:\penalty0 5162, 8 2021.
 \newblock ISSN 2041-1723.
 \newblock \doi{10.1038/s41467-021-25293-0}.
 
-\bibitem[{Vigués Jorba} et~al.(2025){Vigués Jorba}, Scherrer, Duchenne,
-  Zellweger, Gossner, and Bollmann]{VIGUESJORBA2025113855}
-Jan {Vigués Jorba}, Daniel Scherrer, François Duchenne, Florian Zellweger,
-  Martin~M. Gossner, and Kurt Bollmann.
-\newblock Differential responses of taxonomic, functional and phylogenetic
-  multi-taxa diversity to environmental factors in temperate forest ecosystems.
+\bibitem[{Vigués Jorba} et~al.(2025){Vigués Jorba}, Scherrer, Duchenne, Zellweger, Gossner, and Bollmann]{VIGUESJORBA2025113855}
+Jan {Vigués Jorba}, Daniel Scherrer, François Duchenne, Florian Zellweger, Martin~M. Gossner, and Kurt Bollmann.
+\newblock Differential responses of taxonomic, functional and phylogenetic multi-taxa diversity to environmental factors in temperate forest ecosystems.
 \newblock \emph{Ecological Indicators}, 178:\penalty0 113855, 2025.
 \newblock ISSN 1470-160X.
 \newblock \doi{https://doi.org/10.1016/j.ecolind.2025.113855}.
-\newblock URL
-  \url{https://www.sciencedirect.com/science/article/pii/S1470160X2500785X}.
+\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S1470160X2500785X}.
 
-\bibitem[Violle et~al.(2007)Violle, Navas, Vile, Kazakou, Fortunel, Hummel, and
-  Garnier]{Violle2007}
-Cyrille Violle, Marie‐Laure Navas, Denis Vile, Elena Kazakou, Claire
-  Fortunel, Irène Hummel, and Eric Garnier.
+\bibitem[Violle et~al.(2007)Violle, Navas, Vile, Kazakou, Fortunel, Hummel, and Garnier]{Violle2007}
+Cyrille Violle, Marie‐Laure Navas, Denis Vile, Elena Kazakou, Claire Fortunel, Irène Hummel, and Eric Garnier.
 \newblock Let the concept of trait be functional!
 \newblock \emph{Oikos}, 116:\penalty0 882--892, 5 2007.
 \newblock ISSN 0030-1299.
 \newblock \doi{10.1111/j.0030-1299.2007.15559.x}.
 
+\bibitem[Weeks et~al.(2022)Weeks, O'Brien, Chu, Claramunt, Sheard, and Tobias]{Weeks2022}
+Brian~C. Weeks, Bruce~K. O'Brien, Jonathan~J. Chu, Santiago Claramunt, Catherine Sheard, and Joseph~A. Tobias.
+\newblock Morphological adaptations linked to flight efficiency and aerial lifestyle determine natal dispersal distance in birds.
+\newblock \emph{Functional Ecology}, 36:\penalty0 1681--1689, 7 2022.
+\newblock ISSN 0269-8463.
+\newblock \doi{10.1111/1365-2435.14056}.
+
+\bibitem[Weeks et~al.(2026)Weeks, Walkden, Edwards, Lees, Pigot, Purvis, and Tobias]{Weeks2026}
+Thomas~L. Weeks, Patrick~A. Walkden, David~P. Edwards, Alexander~C. Lees, Alexander~L. Pigot, Andy Purvis, and Joseph~A. Tobias.
+\newblock Land-use change undermines the stability of avian functional diversity.
+\newblock \emph{Nature}, 649:\penalty0 381--387, 1 2026.
+\newblock ISSN 0028-0836.
+\newblock \doi{10.1038/s41586-025-09788-0}.
+
 \bibitem[Williams and Curley(2025)]{https://doi.org/10.1002/ecog.07717}
 Peter~J. Williams and Shannon~R. Curley.
-\newblock Functional and phylogenetic convergence of winter and breeding bird
-  communities in the northeastern us.
+\newblock Functional and phylogenetic convergence of winter and breeding bird communities in the northeastern us.
 \newblock \emph{Ecography}, 2025\penalty0 (10):\penalty0 e07717, 2025.
 \newblock \doi{https://doi.org/10.1002/ecog.07717}.
-\newblock URL
-  \url{https://nsojournals.onlinelibrary.wiley.com/doi/abs/10.1002/ecog.07717}.
+\newblock URL \url{https://nsojournals.onlinelibrary.wiley.com/doi/abs/10.1002/ecog.07717}.
 
-\bibitem[Wilman et~al.(2014)Wilman, Belmaker, Simpson, de~la Rosa, Rivadeneira,
-  and Jetz]{Wilman2014}
-Hamish Wilman, Jonathan Belmaker, Jennifer Simpson, Carolina de~la Rosa,
-  Marcelo~M. Rivadeneira, and Walter Jetz.
-\newblock Eltontraits 1.0: Species‐level foraging attributes of the world's
-  birds and mammals.
+\bibitem[Wilman et~al.(2014)Wilman, Belmaker, Simpson, de~la Rosa, Rivadeneira, and Jetz]{Wilman2014}
+Hamish Wilman, Jonathan Belmaker, Jennifer Simpson, Carolina de~la Rosa, Marcelo~M. Rivadeneira, and Walter Jetz.
+\newblock Eltontraits 1.0: Species‐level foraging attributes of the world's birds and mammals.
 \newblock \emph{Ecology}, 95:\penalty0 2027--2027, 7 2014.
 \newblock ISSN 0012-9658.
 \newblock \doi{10.1890/13-1917.1}.
 
 \bibitem[Yaxley et~al.(2023)Yaxley, Skeels, and Foley]{Yaxley2023}
 Keaghan~J. Yaxley, Alexander Skeels, and Robert~A. Foley.
-\newblock Global variation in the relationship between avian phylogenetic
-  diversity and functional distance is driven by environmental context and
-  constraints.
+\newblock Global variation in the relationship between avian phylogenetic diversity and functional distance is driven by environmental context and constraints.
 \newblock \emph{Global Ecology and Biogeography}, 32, 2023.
 \newblock ISSN 14668238.
 \newblock \doi{10.1111/geb.13762}.
 
-\bibitem[Zamora-López et~al.(2026)Zamora-López, Guerrero-Gómez, Torralva,
-  Zamora-Marín, Herrero-Reyes, Guerreiro, and
-  Oliva-Paterna]{ZAMORALOPEZ2026119617}
-Antonio Zamora-López, Adrián Guerrero-Gómez, Mar Torralva, José~Manuel
-  Zamora-Marín, Antonio~Andrés Herrero-Reyes, Pedro~Miguel Guerreiro, and
-  Francisco~José Oliva-Paterna.
-\newblock Fish functional responses to eutrophication and mass mortality events
-  in a mediterranean coastal lagoon.
+\bibitem[Zamora-López et~al.(2026)Zamora-López, Guerrero-Gómez, Torralva, Zamora-Marín, Herrero-Reyes, Guerreiro, and Oliva-Paterna]{ZAMORALOPEZ2026119617}
+Antonio Zamora-López, Adrián Guerrero-Gómez, Mar Torralva, José~Manuel Zamora-Marín, Antonio~Andrés Herrero-Reyes, Pedro~Miguel Guerreiro, and Francisco~José Oliva-Paterna.
+\newblock Fish functional responses to eutrophication and mass mortality events in a mediterranean coastal lagoon.
 \newblock \emph{Marine Pollution Bulletin}, 228:\penalty0 119617, 2026.
 \newblock ISSN 0025-326X.
 \newblock \doi{https://doi.org/10.1016/j.marpolbul.2026.119617}.
-\newblock URL
-  \url{https://www.sciencedirect.com/science/article/pii/S0025326X26004042}.
+\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0025326X26004042}.
 
 \end{thebibliography}

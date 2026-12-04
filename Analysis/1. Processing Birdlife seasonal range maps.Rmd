@@ -25,8 +25,7 @@ library(kableExtra)
 ```{r}
 my_path <- "Data/Raw/"
 out_dir <- "Data/Processed/"
-eco_path <- paste0(my_path, "Ecoregions2017.shp")
-eco_col <- "ECO_NAME"
+
 
 target_crs <- "EPSG:3035" # for area projections
 
@@ -34,11 +33,18 @@ presence_keep <- c(1, 2) # extant and probably extant species are retained in li
 origin_keep <- c(1, 2, 6) # native, reintroduced and assisted colonisation ranges are retained, introduced (will add fall back if decide to comapre later), vagrant and uncertain origin ranges are removed  in line with aoh maps
 seasonal_keep <- 1:4 # resident, breeding and non-breeding and passage range is kept, vagrant range where or range of uncertain seasonal presence is removed (n.b. aoh map makers include uncertain presence).
 
-
 # Tried to be as consistent with seasonality of BTO BBS and WBS breeding vs non-breeding timings as possible, whilst accounting for passage periods and late/early migrations. Seems like a lot of species may be exclusive to winter/summer season and not to passage season from preliminary analysis but will see.
 
 # note that in each continent, seasons will change.
+
+
+using ecoregions
+eco_path <- paste0(my_path, "Ecoregions2017.shp")
+eco_col <- "ECO_NAME"
+
+
 ```
+
 
 Get Britain and Ireland bounding box and ecoregions
 -----------
@@ -56,6 +62,7 @@ land <- c("gadm41_GBR_0_pk", "gadm41_IRL_0_pk", "gadm41_IMN_0_pk", "gadm41_GGY_0
   st_union() # project to WGS84 lon/lat
 
 bbox_wkt <- st_as_text(st_as_sfc(st_bbox(land)))
+
 
 # overwrite RDS if change the GADM files or ecoregion shapefile- i.e. when analysing other continents
 eco_cache <- paste0(out_dir, "eco_land.rds")
@@ -118,6 +125,7 @@ range_type_by_season_and_origin %>%
   cat(., file = "range_type_by_season_and_origin.tex")
 
 
+
 # get area of each species' range type intersecting each ecoregion
 range_cache <- paste0(out_dir, "range_ecoregions_km2.rds")
 if (file.exists(range_cache)) {
@@ -159,5 +167,6 @@ length(unique(range_bi$species)) # 279 species with generous gadm boundaries
 
 length(unique(range_all$species)) # 250 species once clipped Britain and Ireland Birdlife ranges to ecoregions
 ```
+
 
 

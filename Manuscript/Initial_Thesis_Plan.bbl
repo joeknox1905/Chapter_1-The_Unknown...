@@ -1,4 +1,4 @@
-\begin{thebibliography}{69}
+\begin{thebibliography}{71}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -103,6 +103,13 @@ Kadambari Devarajan, Mason Fidino, Zach~J. Farris, Solny~A. Adalsteinsson, Gabri
 Sami Domisch, Sibylle Schroer, Sophia Kimmig, Sarah Kiefer, Robert Arlinghaus, Luc~De Meester, Ashton~L Dickerson, Nico Eisenhauer, Lynn Govaert, Afroditi Grigoropoulou, Hans-Peter Grossart, Fengzhi He, Sabine Hilt, Franz Hölker, Sonja Jähnig, Gregor Kalinkat, Steffen Kolb, Theo Leger, Thomas Mehner, Daniel Mietchen, Annette Prochnow, Nicole Scheunemann, Twan Stoffers, Susanne Theuerl, Yusdiel Torres-Cambas, Cecilia Flocco, and Jörg Overmann.
 \newblock The hidden dimensions of biodiversity.
 \newblock \emph{EcoevoRvix}, 2025.
+
+\bibitem[Dufour et~al.(2020)Dufour, Descamps, Chantepie, Renaud, Guéguen, Schiffers, Thuiller, and Lavergne]{https://doi.org/10.1111/jbi.13700}
+Paul Dufour, Sébastien Descamps, Stéphane Chantepie, Julien Renaud, Maya Guéguen, Katja Schiffers, Wilfried Thuiller, and Sébastien Lavergne.
+\newblock Reconstructing the geographic and climatic origins of long-distance bird migrations.
+\newblock \emph{Journal of Biogeography}, 47\penalty0 (1):\penalty0 155--166, 2020.
+\newblock \doi{https://doi.org/10.1111/jbi.13700}.
+\newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/jbi.13700}.
 
 \bibitem[Faith(1992)]{FAITH19921}
 Daniel~P. Faith.
@@ -278,6 +285,13 @@ Clara Marino, Filipa~Coutinho Soares, and Céline Bellard.
 \newblock \emph{Conservation Biology}, 39, 4 2025.
 \newblock ISSN 0888-8892.
 \newblock \doi{10.1111/cobi.14401}.
+
+\bibitem[Mccain and King(2014)]{Mccain2014}
+Christy~M. Mccain and Sarah~R.B. King.
+\newblock Body size and activity times mediate mammalian responses to climate change.
+\newblock \emph{Global Change Biology}, 20, 2014.
+\newblock ISSN 13652486.
+\newblock \doi{10.1111/gcb.12499}.
 
 \bibitem[McGill et~al.(2015)McGill, Dornelas, Gotelli, and Magurran]{MCGILL2015104}
 Brian~J. McGill, Maria Dornelas, Nicholas~J. Gotelli, and Anne~E. Magurran.

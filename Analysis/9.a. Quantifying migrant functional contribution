@@ -1,0 +1,14 @@
+# This script calculates the functional contribution of migrants and residents by:
+
+# 1. Calculating the dispersion of Britain and Ireland migrants and residents
+## distribution of migrants and residents from the centroid of the other group
+
+
+# 2. calculating the nestedness vs turnover of migrants and residents
+## quantile nestedness/turnover
+
+# 3. calculating the uniqueness of migrants and residents in functional trait space
+## sum of distances to five nearest neighbours
+
+# 4. calculating the distribution of migrants and residents from a few niches of interest (using Gavin Thomas's new dataset)
+## distribution from adaptive peak of niche (middle of distrubution along line), species diverging from line/middle of line are less adapted to niche

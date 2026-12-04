@@ -1,7 +1,7 @@
 #This script: yearly analysis:
 
 # 1.a Calculates the quantile overlap 
-## plot overlap of migrants and residents as bootstrapped box plot/violin plots with mean overlap per ecoregion
+## plot overlap of migrants and residents as bootstrapped box plot/violin plots/histograms with mean overlap per ecoregion
 
 # 1.b. calculates the nestedness vs turnover of migrant vs resident groups to ask how much redundancy there in trait space occupancy between migrants and residents and to identify cases where migrant groups are simply complete subsets of the residents
 

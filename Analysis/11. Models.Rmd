@@ -1,0 +1,20 @@
+# This script performs GLMs with PGLS to model the functional contribution of migrants whilst accounting for phylogenetic non-independence of species in trait space
+
+# 1. the effect of migratory status on dispersion from other group
+
+## migratory status ~ distribution from centroid + (1|phylogeny)
+## if greater distance from centroid, migratory species are further distributed than non-migratory species from the resident centroid than resident species are from the migrant centroid
+## so suggests migrants are more unique compared to residents than residents are compared to migrants
+
+# 2. the effect of migratory status on functional uniqueness
+
+## migratory status ~ five nearest neighbour distances  + (1|phylogeny)
+
+## if greater distance suggests more unique
+
+# 3. the effect of migratory status on specialisation  + (1|phylogeny)
+
+## migratory status ~ distance to niche1, distance to niche 2 etc  + (1|phylogeny)
+
+# 4. the effect of biome will then be added i.e. ecoregion and the analysis re run
+

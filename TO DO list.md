@@ -14,11 +14,13 @@ Chapter 1:
 
 To do:
 
+[] run assemblage pipeline without ecoregions
+[] run pca without ecoregions
+[] complete thesis plan- will need to create some figures
+[] run disprity metrics
 [] taxonomic mismatching- birdlife v8 to v10 using mctavish from Rob, use sisid from birdlife metadata to identify which species the birdlife names refer to in cases of many birdlife to one taxonomy matches- also then plot PCAs by phylogeny?
 [] thesis plan figure
-[] unit test specialisation function- distance from ecoregional centroid
 [] Work on report- need to cite second paragraph (stewart et al etc) and make sure that it reads ok and that you have cites actual studies and what they have found so far.
-[] decide on which PCA to use
 [] help caleb with workshop
 [] get raw traits and then plot correlations of each trait (extract family if want to do PGLS for raw trait correlations, but can also do after have got result from first anlysis about distributions to look at trait correlations once find distribuiton from reisdent/migrant centroid)- or can do after and get from literature when have disprity as a distribution e.g. subsets of each quantile of the distribution against traits (histograms or as violin plots)
 [] start analyses

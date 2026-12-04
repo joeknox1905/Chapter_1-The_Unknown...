@@ -53,7 +53,6 @@ land <- c("gadm41_GBR_0_pk", "gadm41_IRL_0_pk", "gadm41_IMN_0_pk", "gadm41_GGY_0
   st_union() # project to WGS84 lon/lat
 
 bbox_wkt <- st_as_text(st_as_sfc(st_bbox(land)))
-
 ```
 
 
@@ -103,31 +102,26 @@ range_type_by_season_and_origin %>%
   cat(., file = "range_type_by_season_and_origin.tex")
 
 
-# get area of each species' range type intersecting each ecoregion
-range_cache <- paste0(out_dir, "range_ecoregions_km2.rds")
-if (file.exists(range_cache)) {
-  range_all <- readRDS(range_cache) # overwrite file if re-running on another continent
-} else {
-  eco_3035 <- st_transform(eco_land, target_crs) # project ecoregions in WGS84 to ESRI 3035 for area calculation.
 
-  bb <- st_bbox(land) 
-  sf_use_s2(FALSE) # working on flat earth to avoid make_valid issues later on with birdlife range polygons
+bb <- st_bbox(land)
 
-  # crop birdlife ranges to Britain and Ireland bounding box
-  range_all <- range_sf %>%
-    mutate(
-      species = str_replace_all(sci_name, " ", "_"),
-      sisid = as.numeric(sisid)
-    ) %>%
-    select(sisid, species, seasonal) %>%
-    st_make_valid() %>%
-    st_crop(bb) # crop to more generous bounding box
-  sf_use_s2(TRUE) # reproject to non-planar
+sf_use_s2(FALSE) # working on flat earth to avoid make_valid issues later on with birdlife range polygons
+
+# crop birdlife ranges to Britain and Ireland bounding box
+range_all <- range_sf %>%
+  mutate(
+    species = str_replace_all(sci_name, " ", "_"),
+    sisid = as.numeric(sisid)
+  ) %>%
+  select(sisid, species, seasonal) %>%
+  st_make_valid() %>%
+  st_crop(bb) # crop to more generous bounding box
+sf_use_s2(TRUE) # reproject to non-planar
 
 
 length(unique(range_all$species)) # 279 species with generous gadm boundaries
 
-
+saveRDS(range_all, "range_all.RDS")
 ```
 
 

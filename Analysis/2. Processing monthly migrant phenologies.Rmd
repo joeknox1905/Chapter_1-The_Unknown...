@@ -5,6 +5,7 @@
 # Load packages
 
 library(tidyr)
+library(dplyr)
 ```
 
 
@@ -32,6 +33,8 @@ range_all <- readRDS("range_all.rds")
 
 # read in monthly phenology data from Bellve et al. (2026)
 pheno_df <- read.csv("./Data/Raw/bird_season_by_month.csv")
+
+filter(any_of(month_cols == "Breeding") && any_of(!month_cols == "resident"))
 ```
 
 ## Get monthly presence of species in each ecoregion using the Bellve et al. (2026) phenology for migratory species

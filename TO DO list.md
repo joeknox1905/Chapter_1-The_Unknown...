@@ -14,7 +14,7 @@ Chapter 1:
 
 To do:
 
-[] run assemblage pipeline without ecoregions
+[] run assemblage pipeline without ecoregions, or just take all species from the ecoregional pipeline
 [] run pca without ecoregions
 [] complete thesis plan- will need to create some figures
 [] run disprity metrics

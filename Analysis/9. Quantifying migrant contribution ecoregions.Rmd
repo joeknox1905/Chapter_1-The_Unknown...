@@ -21,7 +21,7 @@
 ## model migratory status ~ distance to niche 1, 2 etc + phylogenetic, geogrpahic and species error
 ## check assumptions of test- may need to transform reponse variable for modelling
 
-#same for seasonal analysis with each ecoregional seasonal migrant and resident group compared 
+#same for seasonal analysis with seasonal migrant and resident groups compared 
 #same for monthly (short stay vs long stay species) analysis with each ecoregional monthly migrant and resident group compared (potentially yearly and then seasonally)
 
 

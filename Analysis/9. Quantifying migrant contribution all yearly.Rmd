@@ -1,0 +1,132 @@
+# This script calculates the functional contribution of migrants and residents by:
+
+# 1. Calculating the dispersion of Britain and Ireland migrants and residents
+## distribution of migrants and residents (and partial migrants) from the centroid of the other group- need to create list from seasonal pool with distinct row per species, i.e. inner join migratory to status to species in pc scores (1 row per species)
+
+
+# 2. calculating the nestedness vs turnover of migrants and residents
+## quantile nestedness/turnover
+
+# 3. calculating the uniqueness of migrants and residents in functional trait space
+## sum of distances to five nearest neighbours
+
+# 4. calculating the distribution of migrants and residents from a few niches of interest (using Gavin Thomas's new dataset)
+## niche is quanitifed as the regression line of all species in the niche category on PC1/2? with adaptive peak as the centre of the distribution?
+## distribution from adaptive peak of niche (middle of distrubution along line), species diverging from line/middle of line are less adapted to niche
+
+# 5. the effect of migration distance on functional unqiueness is then also included as a more granular definition of migratory status
+ # i.e. migrants split by distance in groups-level metrics (mig_long, mig_short, mig_variable, partial_variable, partial_long, resident, variable) or distance
+# added as a predictor in models for species level metrics- will need to add another column for this
+
+```{r}
+## load packages
+library(dispRity)
+```
+
+## load functions---------
+
+```{r}
+# making groups function
+make.migrant.groups <- function(traitspace_df, by) {
+    lapply(split(traitspace_df$species, traitspace_df[by], drop = TRUE), unique) # get list of species per migratory status group by splitting dataframe
+}
+
+# calcualting distance between centroids function
+pairwise.distance.between.centroids <- function(matrix, matrix2) {
+    ## calculate the centroid of the matrices of n-dimensional traitspace
+    sqrt(sum((colMeans(matrix) - colMeans(matrix2))^2))
+}
+
+# calculating quantile overlap function (proportional overlap, does not identify nestedness only how much of traitspace is common to BOTH groups) so a good start- i.e. can answer, are groups occupying different or common areas of trait space?
+quantile.overlap <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+    q1 <- apply(matrix, 2, quantile, probs = probs)
+    q2 <- apply(matrix2, 2, quantile, probs = probs)
+    intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ]))
+    span <- pmax(q1[2, ], q2[2, ]) - pmin(q1[1, ], q2[1, ])
+    intersect / span
+}
+
+# calculating turnover of a group relative to the other group: i.e. what proportion of traits are unique to the group? comparisons are pairwise
+quantile.uniqueness <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+    q1 <- apply(matrix, 2, quantile, probs = probs)
+    q2 <- apply(matrix2, 2, quantile, probs = probs)
+    intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ])) # if no intersect, defualts to 0
+    span <- q1[2, ] - q1[1, ]
+    turnover <- span - intersect
+
+    return(turnover / span)
+}
+
+# calculating nestedness of a group relative to the other group: i.e. what proportion of traits are simply a subset of the other group? comparisons are pairwise
+quantile.nestedness <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+    q1 <- apply(matrix, 2, quantile, probs = probs)
+    q2 <- apply(matrix2, 2, quantile, probs = probs)
+    intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ]))
+    span <- q1[2, ] - q1[1, ]
+
+    return(intersect / span)
+}
+
+# calculating distribution of species' distances from the other groups centroid
+distribution.of.species.from.other.group.centroid <- function(matrix, matrix2) {
+    ## calculate the centroid of the matrices of n-dimensional traitspace
+    dist <- point.dist(matrix, matrix2) # euclidean distance from each species in group1 to the centroid of group2
+} # returns 1 distance value for each element (species)
+
+
+# calculating uniqueness- as distance from five nearest neighbours
+
+species.five.nearest.neighbour.distance <- function(matrix) {
+    dist_mat <- as.matrix(dist(matrix)) # generate a distance matrix
+    apply(dist_mat, 1, function(d) sum(sort(d)[2:6])) # get smallest 5 distances for each row (species) and sum the distances across all dimensions. exclude self distance ([1])
+}
+
+# returns one value per species
+```
+
+
+# Analysis 1
+
+# How unique are migrants and residents from each other
+# i.e. do they occupy unique parts of trait space away from the average trait combinations of the other group?
+
+```{r}
+
+groups<- make.migrant.groups(traitspace_df, by = "mig_status")
+
+disp_result<- dispRity(groups, metric = distribution.of.species.from.other.group.centroid, between.groups = c("migrant", "resident"), c("resident", "migrant")) 
+
+
+summary(disp_result)
+
+get.disparity(disp_result)
+
+# boxplot
+
+plot(disp_result)
+
+# create function for ggplot histogram 
+
+make.ggplot<- function(disp_result)
+gd1<- unlist(get.disparity(disp_result[1,]))
+gd2<- unlist(get.disparity(disp_result[2,]))
+plot1<- ggplot(gd1, aes(x= obs) +
+geom_hist()
+plot2<- ggplot(gd2, aes(x= obs)) +
+geom_hist()
+plot1 + plot2 # would need patchwork
+
+#or use facet wrap
+e.g. 
+make.ggplot<- function(disp_result)
+gd1<- unlist(get.disparity(disp_result))
+plot<- ggplot(gd1, aes(x= obs)) +
+facet(~ subsets)
+geom_hist() +
+
+#repeat for mig_dist
+
+groups<- make.migrant.groups(traitspace_df, by = "mig_status", "mig_dist")
+
+
+```

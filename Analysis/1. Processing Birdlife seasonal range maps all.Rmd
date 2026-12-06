@@ -121,7 +121,7 @@ sf_use_s2(TRUE) # reproject to non-planar
 
 length(unique(range_all$species)) # 279 species with generous gadm boundaries
 
-saveRDS(range_all, "range_all.RDS")
+saveRDS(range_all, range_all.RDS)
 ```
 
 

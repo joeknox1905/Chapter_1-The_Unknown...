@@ -102,41 +102,39 @@ if (file.exists(aoh_cache)) {
 } else {
     r1 <- rast(aoh_maps$path[1]) # load first raster for each species to get projection
     print(crs(r1, describe = TRUE)) # expect ESRI:54017 (Behrmann equal-area)
-    eco_r <- st_transform(range_all crs(r1)) # project ecoregional sf to the same projection as aoh maps i.e. (ESRI:54017; Behrmann equal-area)
+    range_poly <- st_transform(range_all crs(r1)) # project ecoregional sf to the same projection as aoh maps i.e. (ESRI:54017; Behrmann equal-area)
     stopifnot(!is.lonlat(r1)) # stop if not equal area projection (needed to avoid area distortion)
-
-    eco_r <- st_transform(eco_land, crs(r1)) # project ecoregions to ESRI:54017
-    e_vec <- as.vector(ext(vect(eco_r))) # get outer rectangular coordinates of ecoregion bounding box to crop aoh rasters as a vector (for transferring across cores)
+    range_vec <- as.vector(ext(vect(range_poly))) # get outer rectangular coordinates of ecoregion bounding box to crop aoh rasters as a vector (for transferring across cores)
 
     # get area of intersection of aoh map with birdlife range and drop species with no map or range that intersects the ecoregion
     aoh_km2 <- future_pmap_dfr(aoh_maps, function(path, sisid, layer) { # run across multiple cores using future_pmap_dfr()
-        e <- ext(e_vec)
+        e <- ext(range_vec)
         r <- rast(path) # rasterise aoh maps
 
         if (is.null(terra::intersect(ext(r), e))) {
             return(NULL)
-        } # for each species' aoh raster, if does not intersect Britain and Ireland ecoregions then skip, if it does then extract aoh
-        r <- crop(r, e) # and then crop aoh to ecoregions
+        } # for each species' aoh raster, if does not intersect Britain and Ireland range maps then skip, if it does then extract aoh
+        r <- crop(r, e) # and then crop to birdlife range
 
         # create dataframe of area of intersection of habitat maps with ecoregions
         tibble(
-            ecoregion = eco_r$ecoregion, sisid = sisid, layer = layer,
-            km2 = exact_extract(r, eco_r, "sum", progress = FALSE) * prod(res(r)) / 1e6 # extract area of raster covered by ecoregion polygon
+            range = range_poly, sisid = sisid, layer = layer,
+            km2 = exact_extract(r, range_poly, "sum", progress = FALSE) * prod(res(r)) / 1e6 # extract area of raster covered by ecoregion polygon
         )
     },
     .options = furrr_options(
         seed = TRUE,
         # specificy packages and objects needed for processing function with cores
-        globals = list(e_vec = e_vec, eco_r = eco_r),
+        globals = list(range_vec = range_vec, range_poly = range_poly),
         packages = c("terra", "exactextractr", "tibble")
     ),
     .progress = TRUE # set up progress bar
     ) %>%
-        group_by(ecoregion, sisid, layer) %>%
-        summarise(km2 = sum(km2, na.rm = TRUE), .groups = "drop") %>% # for each species, get total area of all cells (1km resolution) intersecting each ecoregion for each aoh map (resident or non-breeding and/or breeding).
+        group_by(sisid, layer) %>%
+        summarise(km2 = sum(km2, na.rm = TRUE), .groups = "drop") %>% # for each species, get total area of all cells (1km resolution) intersecting birdlife range for each aoh map (resident or non-breeding and/or breeding).
         # check resolution
-        filter(km2 > 0) # for each species, drop aoh layers that do not intersect an ecoregion
-    saveRDS(aoh_km2, aoh_cache) # save species x ecoregion x layer (aoh map type) x aoh area coverage
+        filter(km2 > 0) # for each species, drop aoh layers that do not intersect birdlife range
+    saveRDS(aoh_km2, aoh_cache) # save species x layer (aoh map type) of range x aoh area coverage
 }
 
 # shutoff background workers to free RAM
@@ -162,84 +160,117 @@ range_comps <- tribble(
     "resident", 4
 )
 
-# check if any resident species have non-resident birdlife range
+# check if any species with a resident aoh map have non-resident birdlife range
 range_all %>%
     filter(seasonal != 1, sisid %in% aoh_maps$sisid[aoh_maps$layer == "resident"]) %>%
-    distinct(sisid, species, seasonal) # coal tit has a resident aoh map but also a non-breeding polygon
+    distinct(sisid, species, seasonal) # coal tit has a resident aoh map but also a non-breeding polygon so will be a partial migrant
 
 range_all %>%
-    filter(species == "Periparus_ater") # non-breeding polygons are present alongside resident polygons in celtic forest and as only polygon in european atlantic forests, proobaly due to european migrants
+    filter(species == "Periparus_ater") 
 
 pheno_long %>%
-    filter(species == "Periparus_ater") # will be treated as resident and in celtic forests and a migrant in european atlantic forests, highlights importance of status being ecoregion specific to account for differences in migratory strategies across ecoregional populations
+    filter(species == "Periparus_ater") 
 
 aoh_ok <- aoh_km2 %>%
-    filter(km2 >= aoh_min_km2) %>% # aoh map must intersect at least 1km2 of ecoregion (equal to one grid cell)
     inner_join(range_comps, by = "layer", relationship = "many-to-many") %>% # range must be verified by aoh map
-    group_by(ecoregion, sisid, seasonal) %>%
-    filter(seasonal != 1 | any(layer == "resident") | all(c("breeding", "nonbreeding") %in% layer)) %>% # if species is a partial migrant (i.e. has a resident layer in birdlife, but a non-breeding and breeding aoh map) its breeding and non-breeding aoh map must overlap to confirm its year-round resident presence in the ecoregion, as it will have no resident aoh map to confirm it, probably not strictly necessary as non-breeding/breeding range built from resident range also but a safety net). If not will be dropped.
-    # on the other hand, if a species is a partial migrant and has breeding and non-breeding birdlife range but no resident range (for whatever reason) it will be treated as resident/migrant in that ecoregion depending on its breeding phenology
+    group_by(sisid, seasonal) %>%
     ungroup() %>%
-    distinct(ecoregion, sisid, seasonal) %>%
+    distinct(sisid, seasonal) %>%
     mutate(ok = TRUE) # any species that passes the aoh map filter gets labelled ok=TRUE, if not ok=NA
 ```
 
 
-# make Ecoregional assemblages by month, season and migratory status using make.pools function------
+# make assemblages by month, season and migratory status using make.pools function------
 
 ```{r}
 make.pools <- function(use_aoh = FALSE) { # adding so can use un-refined birdlife range if needed
-    range_eco <- filter(range_all, km2 >= min_km2) # get all species with more than 1km2 of a birdlife range intersecting an ecoregion, regardless of whether have an aoh map to avoid edge cases
-    pass_sp <- unique(range_eco$species[range_eco$seasonal == 4]) # get list of species with any passage range in Britain and Ireland
+    pass_sp <- unique(range_all$species[range_all$seasonal == 4]) # get list of species with any passage range in Britain and Ireland
 
     # filter species with birdlife ranges to those that pass aoh-map verification checks:
     # a species' birdlife range type is kept in an ecoregion if it has an aoh_map and this can be verified by the aoh map. For species with passage birdlife range in an ecoregion and an aoh map, their unrefined passage birdlife range is kept as no aoh range can verify it.
-    range_tagged <- range_eco %>%
-        left_join(aoh_ok, by = c("ecoregion", "sisid", "seasonal")) %>%
+    range_tagged <- range_all %>%
+        left_join(aoh_ok, by = c("sisid", "seasonal")) %>%
         mutate(keep = ok %in% TRUE | (seasonal == 4 & sisid %in% has_map)) # species with ok =TRUE or passage species with map get keep = TRUE, if ok= NA get keep = FALSE
 
     # check which species' ranges were dropped due having no suitable habitat (aoh map does not verify birdlife range) in an ecoregion or no aoh map at all.
     aoh_dropped <- range_tagged %>%
         filter(!keep) %>%
-        select(ecoregion, sisid, species, seasonal, km2)
+        select(sisid, species, seasonal, km2)
 
     # keep all aoh-verified birdlife ranges (+ passage species)
-    range_eco <- range_tagged %>%
+    range_all <- range_tagged %>%
         filter(keep) %>%
         select(-ok, -keep)
 
     # Rows per ecoregion x species x monthly presence
-    eco_month <- range_eco %>%
+    month_pres <- range_all %>%
         cross_join(tibble(month = month_cols)) %>%
         left_join(pheno_long, by = c("species", "month")) %>%
         mutate(code = if_else(code == 4 & !species %in% pass_sp, 3, code)) %>%
         # if species have passage phenology in Bellve et al (2026) but no passage range in birdlife, use non-breeding range for those months (estimates distribution for these months)
         filter(seasonal == 1 | seasonal == code) %>% # resident polygons count in every month, non-resident polygons only count in a month if they match the phenology from Bellve et al (2026).
-        distinct(ecoregion, sisid, species, month) %>% # ensures one row per species, else partial migrants may be duplicated if they have breeding and non-breeding layers overlapping the same ecoregion.
         mutate(season = unname(season_lookup[month])) # assign each month to the seasons specified above.
 
 
     # Check species omitted due to no phenology (or birdlife range matching phenology)
 
-    lost <- range_eco %>%
-        distinct(ecoregion, sisid, species) %>%
-        anti_join(eco_month, by = c("ecoregion", "species"))
+    lost <- range_all %>%
+        distinct(sisid, species) %>%
+        anti_join(month_pres, by = c("species"))
 
 
-    # Get migratory status based on months present to see if migrant contribution differs between passage/short-stay species and longer-stay species-----
+    # Get migratory status based on months present to see if migrant contribution differs between passage/short-stay species and longer-stay species-----, maybe could also include altitudinal migrants later?
 
-    eco_year <- eco_month %>%
-        count(ecoregion, sisid, species, name = "n_month_year") %>% # get number of month columns for each species (i.e. yearly presence) and assign to column
-        mutate(status = if_else(n_month_year == length(month_cols), "resident", "migrant")) # species present year-round are classed as residents, all other other species are classed as migrants
+year_pres <- month_pres %>%
+count(sisid, species, name = "n_month_year") %>% # get number of month columns for each species (i.e. yearly presence) and assign to column
+mutate(status = (if_else(n_month_year == length(month_cols), "resident", "migrant"))) %>% # species present year-round are classed as residents,  migrant are not present year round
+group_by("ssid", "species") %>%
+mutate(if_else(partial = n >1 && status == "migrant" && "resident", "TRUE", "FALSE")) # partial migrants (will have duplicate rows) get labelled as partial if have both resident and migrant status-
+mutate(status = case_when(status = "migrant" | "resident" && partial = "TRUE", "partial_migrant",
+status = "migrant" && partial = "FALSE", "strict_migrant", 
+"strict_resident"
+ ) #factoring in partial migrants to yearly analysis according to Dufour (2020) definition or strict vs partial migrants
+)
 
-    # get seasonal presence
-    eco_season <- eco_month %>%
-        count(ecoregion, sisid, species, season, name = "n_month_season") %>% # number of months present in season
-        complete(nesting(ecoregion, sisid, species), season = unique(season_lookup), fill = list(n_month_season = 0)) %>% # if a species is present in at least 1 month, it is counted as present in that season, with NA species x season combos filled in as 0
-        left_join(eco_year, by = c("ecoregion", "sisid", "species")) # join to annual presence
 
-    list(season = eco_season, lost = lost, aoh_dropped = aoh_dropped)
+
+# get seasonal presence- partial migrants will have duplicate rows with different seasonal presence so can either exclude them for seasonal and monthly analysis and only carry out with strict migrants/residents or run analysis treating partial migrants as residents and then as migrants
+#same for monthly analysis
+
+
+  season_pres <- month_pres %>%
+        count(sisid, species, season, name = "n_month_season") %>% # number of months present in season
+        complete(nesting(sisid, species), season = unique(season_lookup), fill = list(n_month_season = 0)) %>% # if a species is present in at least 1 month, it is counted as present in that season, with NA species x season combos filled in as 0
+        left_join(year_pres, by = c("sisid", "species")) # join to annual presence
+
+    list(season = season_pres, lost = lost, aoh_dropped = aoh_dropped) 
 }
+
+
+
+
+#add Dufour migratory distance based migration data for each species- this will work well once we extend globally
+#they define strict migrant as species with disjunct breeding and non breeding ranges, residents as all populations having a year-round breeding range, and partial migrants as having a strict migrant and resident fraction 
+#distance is based on short (travelling <2000km to wintering range), long (travelling >2000km to wintering range), and variable as species with both long and short-distance migrant populations
+# highlight that tropical migrant species or faculative migrants may not be well represented, as not often long distance (also see tropical migrant paper)
+#could change to better definition to capture these species
+
+dufour<- read_xlsx("Data/Raw/jbi13700-sup-0002-datas1.xlsx", sheet = "Data_2017")
+
+dufour %>%
+filter(n>1 %in% Sp.Scien.hbw)
+
+season_status <- season_pres %>%
+left_join(dufour, by = "Sp.Scien.hbw" = "species") %>%
+rename(c(distance_4 = mig_dist, status = mig_status)) %>%
+
+#make sure Dufour migratory status categories match seasonal presence data
+setNames(c('strict_migrant', 'partial_migrant', 'strict_resident'), c('strict_mig', 'mixed', 'resident'))[dufour$status]
+
+#check matches, if not probably ok as some partial migrants may have only resident range in UK for example but both resident and non-resident range types globally (i.e. disjunct so more important to check match in the global analysis)
+match(season_status$mig_status, season_status$strategy_3)
+
+
 
 
 # call function
@@ -249,7 +280,7 @@ length(unique(pools_aoh$season$species)) # 219 species retained after aoh refine
 
 length(unique(pools_aoh$aoh_dropped$species)) # range rows removed after aoh verification (40 range polygons lost)
 
-setdiff(range_all$species[range_all$km2 >= min_km2], pools_aoh$season$species) # 31 distinct species lost after aoh refinement, most marine species apart from Lagopus muta and Apus apus
+setdiff(range_all$species, pools_aoh$season$species) # 31 distinct species lost after aoh refinement, most marine species apart from Lagopus muta and Apus apus
 
 range_all %>% filter(species %in% c("Lagopus_muta", "Apus_apus"))
 pheno_long %>% filter(species %in% c("Lagopus_muta", "Apus_apus")) # maybe due aoh maps representing them poorly.
@@ -258,6 +289,7 @@ pheno_long %>% filter(species %in% c("Lagopus_muta", "Apus_apus")) # maybe due a
 
 length(unique(pools_aoh$lost$species)) # range rows removed by phenology matching (0)
 
-saveRDS(pools_aoh$season, paste0(out_dir, "seasonal_ecoregion_pools_aoh.rds")) # seasonal
+saveRDS(pools_aoh$season, paste0(out_dir, "seasonal_pools_all_aoh.rds")) #
+
 ```
 

@@ -14,7 +14,14 @@
 ## niche is quanitifed as the regression line of all species in the niche category on PC1/2? with adaptive peak as the centre of the distribution?
 ## distribution from adaptive peak of niche (middle of distrubution along line), species diverging from line/middle of line are less adapted to niche
 
-# 5. the effect of migration distance on functional unqiueness is then also included as a more granular definition of migratory status
+#5.
+## other definitions of migration - i.e. + them as predictors in models or split by group- more granualr spatial definition
+a) dufour dist, would expect longer distance migrant to maybe be more generalist as stop-over in a wider breadth of places and must maximise resources 
+b) eyres- disruptive, directional, nomadic- i.e. this is important for global change as no matter whether seasonal ranges are distinct or together, may expect migrant species to be more at risk under global change as likely more susceptible to seasonal change (in the case of disruptive and directional migrants) or competition (in the case of nomadic and disruptive migrants)- disruptive migrants could be more susceptible to both- so either way would expect migrants maybe to be more specialist?- at what spatial defintion of migrant can we see change?
+c) temperate/tropical migrants- temperate migrants may be more specialist as track seasonal resources/ climatic niche (also more at risk under global change) but also tropical species may be more susceptible to competition so may need to diverisfy into divergent niches from resident species (Eyres et al 2020)
+
+
+# 6. the effect of migration distance on functional unqiueness is then also included as a more granular temporal definition of migratory status- passage analysis
  # i.e. migrants split by distance in groups-level metrics (mig_long, mig_short, mig_variable, partial_variable, partial_long, resident, variable) or distance
 # added as a predictor in models for species level metrics- will need to add another column for this
 

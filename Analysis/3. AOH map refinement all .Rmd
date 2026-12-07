@@ -332,6 +332,8 @@ eyres <- eyres %>%
 transmute(species = str_replace_all(IOC3_1_Binomial, " ", "_")) %>% #check is in snake case or not
   transmute(species = IOC3_1_Binomial, eyres_status = Migratory_status)
 
+  #could use as filtering step here to only pick out spatially disjunct, seasonal species (directional migrants)- but will liekly just include in factor in model/trait space split later
+
 
 #join dufour and eyres categories to seasonal presence df
 add.status <- function(pres_df) {

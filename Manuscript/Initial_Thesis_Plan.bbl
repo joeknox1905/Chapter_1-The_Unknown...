@@ -1,4 +1,4 @@
-\begin{thebibliography}{72}
+\begin{thebibliography}{74}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -117,6 +117,20 @@ Paul Dufour, Sébastien Descamps, Stéphane Chantepie, Julien Renaud, Maya Guég
 \newblock \emph{Journal of Biogeography}, 47\penalty0 (1):\penalty0 155--166, 2020.
 \newblock \doi{https://doi.org/10.1111/jbi.13700}.
 \newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/jbi.13700}.
+
+\bibitem[Dufour et~al.(2026)Dufour, Nussbaumer, Doniol-Valcroze, Rime, Adamík, Åkesson, Arlettaz, Barras, Batbayar, Beggs, Bell, Ruiz, Bensch, Bocher, Boves, Brodersen, Burgess, Burnus, Caballero-Lopez, Capilla-Lasheras, Champagnon, Contina, Conway, Cooper, Davaasuren, Donahue, Dossman, Duriez, Evens, Fossøy, Galletta, Günther, Hedenström, Heim, Hewson, Illa, Jackson, Jiguet, Johnson, Johnson, Klement, Kulkarni, Lathouwers, Liechti, Liedvogel, Lutgen, Macías-Torres, Meier, Nergui, Osinubi, de~Santayana, Procházka, Reif, Rhyne, Rushing, Sjöberg, Stokke, Szarmach, Thorup, Toews, Tonra, Tøttrup, Tyrrell, Wong, Worm, Wynn, Yohannes, Zhao, Helm, and Briedis]{Dufour2026}
+Paul Dufour, Raphaël Nussbaumer, Paul Doniol-Valcroze, Yann Rime, Peter Adamík, Susanne Åkesson, Raphaël Arlettaz, Arnaud~G. Barras, Nyambayar Batbayar, Ian Beggs, Fraser Bell, Alberto~Benito Ruiz, Staffan Bensch, Pierrick Bocher, Than Boves, Jesper Brodersen, Malcolm Burgess, Lars Burnus, Violeta Caballero-Lopez, Pablo Capilla-Lasheras, Jocelyn Champagnon, Andrea Contina, Greg Conway, Nathan~W. Cooper, Batmunkh Davaasuren, Emily~R. Donahue, Bryant~C. Dossman, Olivier Duriez, Ruben Evens, Frode Fossøy, Katie~J. Galletta, Astrid Günther, Anders Hedenström, Wieland Heim, Chris Hewson, Marc Illa, Colin Jackson, Frédéric Jiguet, Erik~I. Johnson, Matthew Johnson, Diane Klement, Sonam Kulkarni, Michiel Lathouwers, Felix Liechti, Miriam Liedvogel, Dave Lutgen, Pablo Macías-Torres, Christoph~M. Meier, Jugdernamjil Nergui, Samuel~Temidayo Osinubi, Gonzalo~Pardo de~Santayana, Petr Procházka, Jiří Reif, Garrett Rhyne, Clark Rushing, Sissel Sjöberg, Bård~G. Stokke, Stephanie Szarmach, Kasper Thorup, David Toews, Christopher~M. Tonra, Anders~P. Tøttrup, Jennifer Tyrrell, Joanna~B. Wong, Alexander Worm, Joe Wynn, Elizabeth Yohannes, Tianhao Zhao, Barbara Helm, and Martins Briedis.
+\newblock Multi-sensor tracking reveals the extent of nocturnal migration in landbirds.
+\newblock \emph{Current Biology}, 36, 2026.
+\newblock ISSN 18790445.
+\newblock \doi{10.1016/j.cub.2026.06.030}.
+
+\bibitem[Eyres et~al.(2020)Eyres, Böhning-Gaese, Orme, Rahbek, and Fritz]{Eyres2020}
+Alison Eyres, Katrin Böhning-Gaese, C.~David~L. Orme, Carsten Rahbek, and Susanne~A. Fritz.
+\newblock A tale of two seasons: The link between seasonal migration and climatic niches in passerine birds.
+\newblock \emph{Ecology and Evolution}, 10, 2020.
+\newblock ISSN 20457758.
+\newblock \doi{10.1002/ece3.6729}.
 
 \bibitem[Faith(1992)]{FAITH19921}
 Daniel~P. Faith.

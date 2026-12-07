@@ -4,45 +4,45 @@ The top-level auxiliary file: Initial_Thesis_Plan.aux
 The style file: plainnat.bst
 Database file #1: References/bibliography_chap1.bib
 Warning--I didn't find a database entry for "CHENG2022100066"
-You've used 72 entries,
+You've used 74 entries,
             2773 wiz_defined-function locations,
-            1153 strings with 33704 characters,
-and the built_in function-call counts, 65103 in all, are:
-= -- 5132
-> -- 7306
+            1165 strings with 35475 characters,
+and the built_in function-call counts, 69441 in all, are:
+= -- 5421
+> -- 7987
 < -- 15
-+ -- 2439
-- -- 2367
-* -- 6784
-:= -- 10965
-add.period$ -- 364
-call.type$ -- 72
-change.case$ -- 1004
-chr.to.int$ -- 72
-cite$ -- 144
-duplicate$ -- 1495
-empty$ -- 2763
-format.name$ -- 2455
-if$ -- 12753
++ -- 2666
+- -- 2592
+* -- 7274
+:= -- 11734
+add.period$ -- 374
+call.type$ -- 74
+change.case$ -- 1085
+chr.to.int$ -- 74
+cite$ -- 148
+duplicate$ -- 1535
+empty$ -- 2825
+format.name$ -- 2682
+if$ -- 13556
 int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 72
-newline$ -- 515
-num.names$ -- 288
-pop$ -- 1732
+missing$ -- 74
+newline$ -- 529
+num.names$ -- 296
+pop$ -- 1886
 preamble$ -- 1
-purify$ -- 932
+purify$ -- 1011
 quote$ -- 0
-skip$ -- 1648
+skip$ -- 1749
 stack$ -- 0
-substring$ -- 1349
-swap$ -- 130
+substring$ -- 1353
+swap$ -- 132
 text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 792
+type$ -- 814
 warning$ -- 0
-while$ -- 274
+while$ -- 280
 width$ -- 0
-write$ -- 1236
+write$ -- 1270
 (There was 1 warning)

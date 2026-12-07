@@ -2,7 +2,7 @@
 
 - This script clips range maps from Birdlife International, which stand accurate at coarse scales (>=200km) (Hulbert and Jetz, 2007).
 - Thus pelagic species exclusive to marine habitats are excluded, and are also exlcuded from area of habitat maps which are based on terrestrial ranges only (Lumbierres et al., 2026).
-
+- note range maps do not account for cases where residents are augmented by migratory populations during breeding season i.e. cases where species are partial migrants with resdient and migrant populations in the same locations (as opposed to different locations, same issue as eyres et al)
 
 ## Load packages
 
@@ -25,7 +25,6 @@ library(kableExtra)
 my_path <- "Data/Raw/"
 out_dir <- "Data/Processed/"
 
-target_crs <- "EPSG:3035" # for area projections
 
 presence_keep <- c(1, 2) # extant and probably extant species are retained in line with aoh maps
 origin_keep <- c(1, 2, 6) # native, reintroduced and assisted colonisation ranges are retained, introduced (will add fall back if decide to comapre later), vagrant and uncertain origin ranges are removed  in line with aoh maps
@@ -49,17 +48,28 @@ land <- c("gadm41_GBR_0_pk", "gadm41_IRL_0_pk", "gadm41_IMN_0_pk", "gadm41_GGY_0
     st_as_sf(obj)
   }) %>%
   bind_rows() %>%
-  st_transform(4326) %>%
-  st_union() # project to WGS84 lon/lat
+  st_transform(4326) %>% # project to WGS84 lon/lat
+  st_union()
 
 bbox_wkt <- st_as_text(st_as_sfc(st_bbox(land)))
 ```
 
+#follow this if global then feed into birdlife chunk below
+
+```{r, eval=FALSE}
+land <- st_read(paste0(my_path("gadm_410_gpkg"))) %>%
+  if (inherits(land, "PackedSpatVector")) {
+    land <- terra::unwrap(land) %>%
+      st_transform(4326)
+  } # project to WGS84 lon/lat
+
+bbox_wkt <- st_as_text(st_as_sfc(st_bbox(land)))
+```
 
 # Read in Birdlife range maps
 
 ```{r}
-# read in seasonal and resident range maps touching bounding box
+# read in seasonal and resident range maps touching bounding box and retain lon/lat for tropical vs temperature categorisation for global analysis
 range_raw <- st_read(paste0(my_path, "BOTW_2025.gpkg"),
   query = "SELECT sisid, sci_name, presence, origin, seasonal, geom
 FROM \"all_species\"",
@@ -113,15 +123,17 @@ range_all <- range_sf %>%
     species = str_replace_all(sci_name, " ", "_"),
     sisid = as.numeric(sisid)
   ) %>%
-  select(sisid, species, seasonal) %>%
+  select(sisid, species, geom, seasonal) %>%
   st_make_valid() %>%
   st_crop(bb) # crop to more generous bounding box
 sf_use_s2(TRUE) # reproject to non-planar
 
 
+
 length(unique(range_all$species)) # 279 species with generous gadm boundaries
 
-saveRDS(range_all, range_all.RDS)
+saveRDS(range_all, paste0(out_dir("range_all.rds")))
 ```
 
-
+# note will need to clip to ecosystems: e.g. global ecosystem atlas- 77% of coverage to get biome assemblages so can add an effect later on or just use ecoregions as many at the global scale
+# or use landcover or biome- but would prefer poygons rather than grid cells

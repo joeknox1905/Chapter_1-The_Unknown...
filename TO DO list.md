@@ -14,8 +14,8 @@ Chapter 1:
 
 To do:
 
-[] run assemblage pipeline without ecoregions, or just take all species from the ecoregional pipeline
-[] run pca without ecoregions
+[] run assemblage pipeline without ecoregions, make sure all is correct
+[] run pca without ecoregions on final number (will join biomes later on when go global) - taxonomy matching with mctavish- will need to change eyres ioc names to birdlife so can run against mctavish to retain birdlife 10 to clements mismatch
 [] complete thesis plan- will need to create some figures
 [] run disprity metrics
 [] taxonomic mismatching- birdlife v8 to v10 using mctavish from Rob, use sisid from birdlife metadata to identify which species the birdlife names refer to in cases of many birdlife to one taxonomy matches- also then plot PCAs by phylogeny?

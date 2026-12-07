@@ -1,4 +1,4 @@
-\begin{thebibliography}{74}
+\begin{thebibliography}{76}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -124,6 +124,13 @@ Paul Dufour, Raphaël Nussbaumer, Paul Doniol-Valcroze, Yann Rime, Peter Adamík
 \newblock \emph{Current Biology}, 36, 2026.
 \newblock ISSN 18790445.
 \newblock \doi{10.1016/j.cub.2026.06.030}.
+
+\bibitem[Eyres et~al.(2017)Eyres, Böhning‐Gaese, and Fritz]{Eyres2017}
+Alison Eyres, Katrin Böhning‐Gaese, and Susanne~A. Fritz.
+\newblock Quantification of climatic niches in birds: adding the temporal dimension.
+\newblock \emph{Journal of Avian Biology}, 48:\penalty0 1517--1531, 12 2017.
+\newblock ISSN 0908-8857.
+\newblock \doi{10.1111/jav.01308}.
 
 \bibitem[Eyres et~al.(2020)Eyres, Böhning-Gaese, Orme, Rahbek, and Fritz]{Eyres2020}
 Alison Eyres, Katrin Böhning-Gaese, C.~David~L. Orme, Carsten Rahbek, and Susanne~A. Fritz.
@@ -525,5 +532,12 @@ Antonio Zamora-López, Adrián Guerrero-Gómez, Mar Torralva, José~Manuel Zamor
 \newblock ISSN 0025-326X.
 \newblock \doi{https://doi.org/10.1016/j.marpolbul.2026.119617}.
 \newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0025326X26004042}.
+
+\bibitem[Zurell et~al.(2018)Zurell, Gallien, Graham, and Zimmermann]{Zurell2018}
+Damaris Zurell, Laure Gallien, Catherine~H. Graham, and Niklaus~E. Zimmermann.
+\newblock Do long‐distance migratory birds track their niche through seasons?
+\newblock \emph{Journal of Biogeography}, 45:\penalty0 1459--1468, 7 2018.
+\newblock ISSN 0305-0270.
+\newblock \doi{10.1111/jbi.13351}.
 
 \end{thebibliography}

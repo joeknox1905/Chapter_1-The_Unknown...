@@ -15,7 +15,7 @@
 %cover page
 \title{Initial Thesis Plan: How does Cyclical Change Impact Functional Diversity, Ecosystem Response and Resilience across Ecoregions?} 
 \author{Joe knox}
-\date{\ 26/10/2026}
+\date{26/10/2026}
 
 \begin{document}
 
@@ -28,7 +28,8 @@
 
 \pagenumbering{arabic}
 
-\abstract
+\begin{abstract}
+
 
 \begin{itemize}
 \item 300 words
@@ -36,7 +37,8 @@
 \item explain research, working hypothesis and main knowledge gap
 \item summarize work programme (methods) without extensive details
 \end{itemize}
- 
+
+\end{abstract}
 
 \section{Introduction}\label{sec1}
 
@@ -65,34 +67,48 @@
 Biodiversity is a multi-dimensional and contextually-specific concept \citep{MCGILL2015104, Domisch2025}. 
 It's multiple facets can show similar or divergent patterns across spatio-temporal gradients, in response to environmental change and to protection measures \citep[e.g.,][]{Oliveira2016, Hhn2024, JARZYNA20231153, Parker2026, VIGUESJORBA2025113855}
 Despite this, biodiversity studies have historically been limited to taxonomic diversity (species richness) \citep{purvis2019global}.
-Taxonomic diversity is often decoupled from other dimensions of biodiversity, such as functional diveristy (the range and distribution of ecological roles represented by organisms within an ecosystem \citep{doi:10.1126/science.1060391, Petchey2006}) and phylogenetic diversity (the sum of the branches of the terminal nodes of a phylogenetic tree as a measure of the depth of evolutionary history within an assemblage \citep{FAITH19921}) \citep{article, VIGUESJORBA2025113855, Hhn2024, Yaxley2023}. 
+Taxonomic diversity is often decoupled from other dimensions of biodiversity, such as functional diveristy (the range and distribution of ecological roles represented by organisms within an ecosystem \citep{doi:10.1126/science.1060391, Petchey2006}) and phylogenetic diversity (the sum of the branches of the terminal nodes of a phylogenetic tree as a measure of the depth of evolutionary history within an assemblage \citep{FAITH19921}) \citep{article, VIGUESJORBA2025113855, Hhn2024, Yaxley2023, https://doi.org/10.1111/2041-210X.12735}. 
 Further, failing to consider dimensions of biodiversity beyond species richness biases and limits our understanding of biodiversity to a superficial level that disregards the interconnections of organisms and their interactions with the environment in a dynamic network \citep{LAURETO2015112}.
 Functional diversity is particularly useful for addressing ecological questions, because it scales to the broader ecosystem level \citep{article, Pavoine2011, Cooke2019}.
 By characterising the variety of functional groups within an ecosystem (functional richness), we can understand how species might contribute to ecosystem productivity and resilience \citep{doi:10.1126/science.277.5330.1300, GOMESGONCALVES2024108818, LAURETO2015112}.
-Additionally, understanding the spread and regularity (the evenness vs clumping of species) of functions within an ecosystem enables us to infer how species are paritioning resources, identify dominance effects, and pinpoint which species are functionally redundant versus keystone \citep{10.1098/rspb.2015.2013, Marino2025, https://doi.org/10.1002/ecog.07717}
-This is particularly important in this anthropogenic era, since niche structure may buffer or amplify ecosystem disturbances, depending on the environmental and geographic context, scale and level of observation \citep{doi:10.1073/pnas.2507870122, Germain2023, Mammola2021, Fischer2023}.
+Additionally, understanding the spread, regularity and clustering of functions within an ecosystem enables us to infer how species are paritioning resources, identify dominance effects, and pinpoint which species are functionally redundant versus keystone \citep{10.1098/rspb.2015.2013, Marino2025, https://doi.org/10.1002/ecog.07717}
+This is particularly important in this anthropogenic era, since ecological niche structure may buffer or amplify ecosystem disturbances, depending on the environmental and geographic context, scale and level of observation \citep{doi:10.1073/pnas.2507870122, Germain2023, Mammola2021, Fischer2023, https://doi.org/10.1111/2041-210X.70179}.
 The versatility of functional diversity has been accelerated by the trait-based approach which, based on Hutchinson's n-dimensional hypervolume \citep{hutchinson1957population}, involves the approximation of ecological niche space through the ordination of intrinsic or extrinsic traits correlated with an organism's growth, reproduction and survival \citep{Violle2007, Blonder2018}.
 Such a framework has expanded the scale of functional diversity studies through the collation of near-global trait databases for most vertebrate taxa \citep[e.g.,][]{Tobias2022, Wilman2014, Oskyrko2024, Huang2023, Brosse2021}, paired with contextually specific metrics that characterise the size, density and position of species or groups in trait space \citep{Guillerme2020, Guillerme2025}.
-Providing semantics, uncertainty, incompleteness and bias in trait data is aqequately managed  \citep{Hortal2015,Dawson2021}, this has enabled comparisons of functional diversity across global environmental and latitudinal gradients \citep[e.g.,][]{https://doi.org/10.1111/ele.13905, Yaxley2023, Bellv2026}, and under projections of long-term anthropgenic change \citep[E.g.,][]{https://doi.org/10.1111/ele.13830, Loft2026}. 
+Providing semantics, uncertainty, incompleteness and bias in trait data is aqequately managed  \citep{Hortal2015,Dawson2021}, this enables comparisons of functional diversity across global environmental and latitudinal gradients \citep[e.g.,][]{https://doi.org/10.1111/ele.13905, Yaxley2023, Bellv2026}, and under projections of long-term anthropgenic change \citep[E.g.,][]{https://doi.org/10.1111/ele.13830, Loft2026}. 
 Thus, the trait-based approach has been be applied to address interdiscplinary research questions across macroecology, biogeography and conservation, at relatively low computational burden \citep[e.g.,][]{Pigot2020, Toussaint2021, https://doi.org/10.1111/ele.13905, Marino2025}.
 
 However a significant shortfall is that most studies focus on functional diversity as a static, rather than dynamic concept.
 Disregarding the 'spatio-temporal dimension', the variance in bioidiversity across space and time, is reductive and deviates from biological realism \citep{MCGILL2015104, Domisch2025}.
-It constrains our understanding of how species interactions and niche paritioning are altered by abundance and richness changes at the community level \citep{Bauer2014}.
-Further, compared to the spatial dimension (functional change due to shifts in species' distributions), the temporal dimension (functional change due to phenological shifts) of funcitonal diversity has recieved relatively little attention in the literature, particuarly at finer scales \citep{Domisch2025,Gaston2019}.
+It constrains our understanding of how species interactions and niche paritioning are altered by abundance and richness changes at fine scales \citep{Bauer2014}.
+Further, compared to the spatial dimension (functional change due to shifts in species' distributions), the temporal dimension (functional change due to phenological shifts) of functional diversity has recieved relatively little attention in the literature \citep{Domisch2025,Gaston2019}.
 Specifically, despite the predictibility of cyclical changes such as seasonal migration, hibernation and day-night shifts, the impact of these changes on ecosystem functioning remains underexplored beyond coarse seasonal shifts \citep{Gaston2019, Keyser2024, https://doi.org/10.1111/mam.12308, https://doi.org/10.1111/gcb.70659}.
-This is concerning, as cyclical species (species with shifting presence or periods of activity across temporal cycles), make up a large proportion of species worldwide \cite{Bauer2014, Eyres2017}. 
-Thus, their contribution to ecosystem functioning, stability and resilience is likely to be substantial, particularly at high latitudes and in the Northern hemisphere, where seasonal migration and hibernation are common modes of life history \citep{https://doi.org/10.1111/gcb.70659}.
+This is concerning, as cyclical species (here defined as species with shifting presence or periods of activity across temporal cycles), consitute up to 20\% of species worldwide \cite{Bauer2014, Eyres2017}. 
+Thus, their contribution to ecosystem functioning, stability and resilience is likely to be substantial, particularly at high latitudes and in the Northern hemisphere, where seasonal migration and hibernation are common modes of life history \citep{https://doi.org/10.1111/gcb.70659, 10.1098/rspb.2022.1105}.
+
+Nevertheless, recent studies, primarily focused on birds, have begun to address seasonal cyclical change, and how seasonality and latitude may drive functional richness gradients and niche partioning at coarse scales \citep[e.g.,][]{Keyser2024,JARZYNA20231153,Oliveira2023}. 
 For example, \citet{Keyser2024} found that although seasonal species turnover tends to result in the denser packing of avian niche space, at high latitudes species may accumulate in new areas of niche space. 
-This suggests, that where migration is widely prevalent, migratory birds may be contributing unique functions to ecosystems, aligning with the finding that migrants are largely dietary specialists in the Northern hemisphere \citep{Bellv2026}.
-Moreover, in long-distance migrants, the need for increased flight efficiency or the need to track and interact with specialist resources at fine-scales may constrain specific morphological traits such as hand wing index, beak morphology and body mass \cite{Zurell2018, Sheard2020, Weeks2022, Rebollo2026}.
+Similar findings have been described in Yangtze river fish communities, whereby migratory species may expand ecological niche space in spring and summer but not autumn and winter \citep{Li2025}.
+This suggests, that where and when migration is widely prevalent, migrants may be contributing unique functions to resident communities, representing novel ecosystem services or ecological interactions.
+Moreover, some evidence suggests that migrants can be ecological specialists \citep{JARZYNA20231153,Bellv2026}, with implications for migrants as keystone species or niche optimalists \citep[see][]{Pollock2025} due to finely-tuned morphological traits that have co-evolved to link form to function \citep{Rebollo2026}.
+This may be especially true for temperate and boreal species with more specialist diet types or narrower climatic tolerances \citep[but see][]{Gmez2016} that track seasonal resource peaks \citep{Zurell2018, Eyres2020, Bellv2026, https://doi.org/10.1111/1365-2435.14097}, or aquatic and wetland birds with probing or diving foraging modes, necessitating speficic morphologies \citep{Oliveira2023, PAN2026115347}.
+In contrast to migrants as a functional specialists, residents may exhibit more generalist traits, and a wider niche breadth or, they may show greater niche plasticity, for example, by switching their dietary preferences between seasons according to abundance \cite{Bellv2026, https://doi.org/10.1111/ibi.13189}.
+Alternatively, residents may simply feed on less seasonal resource types than migrants such as insects, compared to fruits and seeds, which may reflect the lower abundance of frugivores compared to insectivores in colder winter habitats, where temperature limits the growing season of seasonal fruits but not insect prey abundance \cite{https://doi.org/10.1111/ibi.13189}.
+Furthermore, the degree to which migrant functional traits reflect individual adaptions to resource types or broad-scale phylogenetic convergence across migrant birds on morphotypes optimised for long-distance flight is unknown \citep{Yaxley2023}.
+For example, large hand wing indexes, body mass and, more tenuously, beak shape have been found to correlate with flight effiency and dispersal ability in birds \citep{Sheard2020,Weeks2022, Rebollo2026}.
+Similarly, functional specialisation may differ by migratory distance, with long-distance and dispersive migrants with disjunct non-breeding and breeding ranges \cite[see][]{Eyres2017} potentially exhibiting more generalist traits than short distance migrants, allowing them to tolerate wider climatic ranges, and exploit a greater variety of habitats and resource types across their range \citep{JARZYNA20231153, https://doi.org/10.1111/oik.02276, https://doi.org/10.1111/jbi.13700,https://doi.org/10.1111/jbi.13700, https://doi.org/10.1111/ibi.12784}, but see \citep{https://doi.org/10.1002/ecy.2428}.
+Despite this, generalist trait contributions have also been documented for altitudinally migrating Mexican hummingbirds in response to seasonal flower abundance \citep{Lpez-Segoviano2025}.
+Where migrants are more generalist, temporal partioning or temporary stop-overs may enable co-existence with residents for a short duration despite niche overlap \citep{https://doi.org/10.1002/ecog.07717}.
+Furthermore, this does not diminish the significance of cyclical species' contribution to ecosystem functioning, since such redundancy may stabilise or increase the resilience of ecosystems under disturbance \citep{Fischer2023, Weeks2026}.
 Nevertheless, these studies do not explore whether cyclical species are truly redundant or exhibiting fine-scale specialisation \citep{Keyser2024}, and migratory assemblages may contribute both redundant and complementary functions to resident communities simultaneously, or across seasons \citep{Lpez-Segoviano2025, https://doi.org/10.1002/ecog.07717, JARZYNA20231153, https://doi.org/10.1111/ibi.13189, Tamekloe2026}.
-Thus, the contribution of migrants to ecological niche space is likely dependent on the scale of the study, the traits studied, latitude, habitat and the assemblage composition \citep{Zurell2018, Yaxley2023, Keyser2024, Lpez-Segoviano2025, Oliveira2023, Bellv2026,Eyres2020}.
-Furthermore, such studies tend to be biased towards long-distance latitudinal migrants, ignoring partial, altitudinal, nomadic and passage migrants, despite potential differences in ecological specialisation, climatic tolerance and niche tracking between migratory types \citep{Lpez-Segoviano2025, https://doi.org/10.1111/oik.02276, https://doi.org/10.1111/jbi.13700, Eyres2020, Zurell2018}.
-This disregards the functional contributions of a substantial proportion of cyclical species and intraspecific variability in migratory status, limiting our understanding of the temporal granularity at which functional turnover can discernibly impact ecosystem functioning \citep{Eyres2017, 10.1642/AUK-16-228.1, CHENG2022100066}.
-For example, whether a passage migrant present in a single week of the year at their stopover site, can make a significant contribution to ecosystem services is not understood.
-Thus, there remains considerable question marks over how seasonal cyclical change impacts ecosystem functioning, a knowledge gap that is widened by a lack of studies that adequately translate trait composition to niche filling and ecosystem processes \citep{Tamekloe2026},  but see \citep{Loft2026, Weeks2026}.
-This is compounded by taxonomic biases in cyclical change studies, with research into seasonal functional shifts in non-avian taxa that undergo migration (e.g. mammals, amphibians and fish) or hibernation, torpor or aestivation (e.g., mammals and insects) either non-existent or limited to small-scale field studies [E.g.][]\citep{ZAMORALOPEZ2026119617, Li2025}.
+Thus, there is wide uncertainty in how seasonal migrants shape ecological niche space, with the contribution of migrants likely dependent on the scale of the study, the traits studied, the defintion of migratory status, latitude, habitat and the assemblage composition \citep{Zurell2018, Yaxley2023, Keyser2024, Lpez-Segoviano2025, Oliveira2023, Bellv2026}.
+
+A further complication is that studies of seasonal cyclical change tend to be biased towards long-distance latitudinal migrants, ignoring partial, altitudinal, nomadic and passage migrants, despite potential differences in ecological specialisation, climatic tolerance and niche tracking between migratory types \citep{Lpez-Segoviano2025, https://doi.org/10.1111/oik.02276, https://doi.org/10.1111/jbi.13700, Eyres2020, Zurell2018}.
+This disregards the functional contributions of a substantial proportion of cyclical species and intraspecific variability in migratory status, limiting our understanding of the temporal granularity at which functional turnover can discernibly impact ecosystem functioning \citep{Eyres2017, 10.1642/AUK-16-228.1, https://doi.org/10.1111/geb.70104}.
+For example, how a passage migrant present in a single week of the year at their stopover site, a nomadic migrant with overlapping seasonal ranges but irregular local-scale presence \citep[see][]{Eyres2017} impacts functional diversity is not understood.
+Furthermore, there are no studies relating to how seasonal cyclical changes beyond migration such as hibernation, brumation and aestivation impact functional diversity, despite evidence of differing habitat preferences and climatic tolerances among these cyclical species and compared to non-cyclical species \citep{10.3389/fevo.2019.00055, https://doi.org/10.1111/mam.12308, https://doi.org/10.1111/gcb.70659, https://doi.org/10.1111/mam.12346}.
+This temporal and spatial granularity knowledge gap of cyclical change and its impact on ecocsystem functioning is widened by a lack of studies that adequately translate trait composition to niche filling and ecosystem processes \citep{Tamekloe2026},  but see \citep{Loft2026, Weeks2026}.
+Moreover, this problem is compounded by taxonomic biases in cyclical change studies, with research into seasonal functional shifts in non-avian taxa that undergo migration (e.g. mammals, amphibians and fish) or hibernation, torpor or aestivation (e.g., mammals and insects) either non-existent or limited to small-scale field studies \citep[e.g.][]{ZAMORALOPEZ2026119617, Li2025}.
 For taxa with significant ontogenetic shifts such as arthropods and amphibians, a further confounding factor is that trait spaces are not comparable across life stages, neccessitating differing sets of traits and functional measurements for each developmental stage \citep{doi:10.1073/pnas.2507870122}.
 
 In contrast, to the strong focus on birds in functional diversity studies investigating seasonal cyclical change, studies seeking to understand how daily cyclical change impacts functional diversity tend to be skewed towards mammals, \citep{Cox2021, doi:10.1126/sciadv.abn6008} fish and insects \citep{Gaston2019, Houadria2016, Santana2016}.
@@ -101,14 +117,31 @@ For, example, global studies have found nocturnal mammals to occupy distinct are
 Thus, the loss of nocturnal species may have significant consequences for ecosystem functioning, and this is of significant concern since nocturnal species may be especially vulnerable to anthropogenic change, facing additional pressures compared to diurnal species such as night-time artificial lighting \citep{Gaston2019, https://doi.org/10.1111/gcb.15336}.
 This has sparked an additional field of interest, addressing the capacity of species to switch their activity period in reponse to global change \citep{Mccain2014}.
 Such plasticity could enable species to persist under harsh or changeable conditions, reshuffling the distribution of ecological niches, with consequences for species interactions and ecosystem functioning \citep{Mccain2014,Cox2021}.
-A similar process has been assessed for seasonal functional turnover in birds, with residents potentially showing a greater capacity to switch their niche than migrants, resulting in more generalist 'ecomorphs' or wider niche breadths and a reduced vulnerability to resource fluctuations \citep{Gmez2016, Bellv2026} 
 However, for birds, daily functional turnover is not represented in the literature, whilst activity period is not well characterised beyond single-species field experiments or coarse-grain categories \citep{Neumann2022, Wilman2014, Gillies2026}.
-A lack of consensus in activity period typologies is not limited to birds, with crepuscularity in mammals, for example also up for debate \citep{Devarajan2025}.
+A lack of consensus in activity period typologies is not limited to birds, with crepuscularity in mammals, for example also debated \citep{Devarajan2025}.
 Moreover, research on nocturnal species ecology may be constrained by practicality, introducing bias in functional diveristy studies, a dilemma coined 'the nocturnal problem' \citep{Gaston2019}.
-For birds, this is especially pronounced, despite recent evidence that avian species demonstrating multiple levels of cyclicality e.g. nocturnal migrants, may constitute a significant proportion of landbirds \citep{Dufour2026}.
+For birds, this is especially pronounced, despite recent evidence that species demonstrating multiple levels of cyclicality e.g. nocturnal migrants, may constitute a significant proportion of birds \citep{https://doi.org/10.1111/geb.70104, Dufour2026}.
 Thus, bridging taxonomic biases and understanding the impacts of fine-scale functional turnover requires a more detailed approach which compares multiple cycles of cyclical change across several taxa.
 
-climate change
+Lastly, in the age of the Anthropocene, there is an increasing push towards global change-centred functional diversity studies \citep[e.g.][]{Weeks2026,https://doi.org/10.1111/ele.13830,Mccain2014,Loft2026}
+However, there has been little progress towards encompassing cyclical change into projections of functional gains and losses and the impact of such changes on ecosystem resilience is vital.
+This is because cyclical species have been identified as particularly at risk of distributional shifts and extinction under anthropogenic pressures which in turn is likely to dramatically shift ecosystem service provisioning in regions where species constitute a large or unique proportion of funcitonal diversity  \citep{Gaston2019, Marra2026}.
+Over half of the migratory birds globally are facing population declines \citep{Wilcove2008, Marra2026}, whilst \citet{Zurell2018} found that disregarding the movements of Holartic seasonal migratory birds from IUCN extinction predictions could underestimate the number of threatened species by up to 49\%.
+Threats to migratory species include collison risk, habitat degradation, climate change and over-exploitation \citep{Marra2026}.
+However, threat status of migratory species likely depends on factors such as flyway route, stop-over site, primarily lifestyle, climatic niche breadth and intrinsic adaptive capacity \citep{10.1098/rspb.2026.0161, Eyres2020, https://doi.org/10.1002/ece3.71745}
+In terms of climate change, temperate-breeding migrants are likely to expand their breeding ranges northwards in response to warming temperatures and advancing springs, which may result in a potential reshuffling of latitiudinal species richness gradients.
+Thus, phenological mismatch and increased resource competition with resident species may impact niche partioning and ecosystem functioning at high latitudes, a pattern which may increase short distance migrations in temperate species, emulating energy-availability driven intra-tropical migrations.
+Under warming temperatures, altitudinal migrants at the upper edge of their altitudinal range may face dispersal bottlenecks as they are geographically constrained by the ability to expand their range upslope, thus resulting in local population extirpations \citep{HAASE2023100114}.
+Similarly, hibernators in warm climates, already at their thermal limits \citep{https://doi.org/10.1111/gcb.70659}, may face similar physiological constraints under climate change, resulting in population declines and this may compounded by a lower dispersal ablity, in comparison to migratory species.
+This is particularly a concern where, species are unable to adapt their immergence and emergence timing or torpor with shifts in resource peaks or seasonal temperature shifts, which may result in phenological mismatches or high thermoregulatory and metabolic costs respectively \citep{https://doi.org/10.1111/gcb.70659, https://doi.org/10.1111/mam.12346}
+Nevertheless, there is some evidence of plasicity in mammalian hibernation timing, suggesting this taxon may show high adaptive capacity to climate change \citep[e.g.][]{https://doi.org/10.1111/mam.12346, CRAWFORD2025104186}.
+Moreover, for daily cyclical species, it has been demonstrated that \citet{Mccain2014} obligate nocturnal or diurnal mammals are over twice as likely to respond to climate change than mammals with plastic activity periods. 
+However, proportionally higher functional redundancy in nocturnal threatened compared to diurnal threatened mammals may result in greater impacts for day-time ecosystem functioning than night-time ecosystem functioning \citep{Cox2021}.
+Thus, the impact of global change is likely to be profound for cyclical species, neccessitating the integration of cyclical patterns of change into projections of functional diversity changes, ecosystem resilience and service provisioning, and conservation planning.
+
+
+
+- get into aims and hypotheses.
 
 Methodologically, a broader issue in understanding the impact of cyclical change on ecosystems relates to the 'fluffing' of terms used to describe functional diversity metrics.
 For example, the euclidean distance between the centroids of two groups in trait space is a common measure of functional turnover, but is often described as turnover, overlap or something more ambiguous.
@@ -125,7 +158,7 @@ Finally, by projecting the functional composition of assemblages to future scena
 
 
 
-discussion- related ecological shortfalls, coined by \citet{Hortal2015}: the "Raunkiæran shortfall"- a lack of ecologically meaningful trait data (and consensus on what this is \citep[see][]{Dawson2021}), the "Hutchonsonian shortfall" - a lack of empirical data on the abiotic conditions that constitute a species' ecological niche, and the "Eltonian shortfall" - a lack of understanding of biotic interactions that may shape the structure of ecological niche space.
+discussion- related ecological shortfalls, coined by \citet{Hortal2015}: the "Raunki\ae ran shortfall"- a lack of ecologically meaningful trait data (and consensus on what this is \citep[see][]{Dawson2021}), the "Hutchonsonian shortfall" - a lack of empirical data on the abiotic conditions that constitute a species' ecological niche, and the "Eltonian shortfall" - a lack of understanding of biotic interactions that may shape the structure of ecological niche space.
 
 
 

@@ -3,46 +3,53 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: Initial_Thesis_Plan.aux
 The style file: plainnat.bst
 Database file #1: References/bibliography_chap1.bib
-Warning--I didn't find a database entry for "CHENG2022100066"
-You've used 76 entries,
+Repeated entry---line 1406 of file References/bibliography_chap1.bib
+ : @article{PAN2026115347
+ :                       ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 1572 of file References/bibliography_chap1.bib
+ : @article{https://doi.org/10.1002/ece3.71745
+ :                                            ,
+I'm skipping whatever remains of this entry
+You've used 93 entries,
             2773 wiz_defined-function locations,
-            1182 strings with 35896 characters,
-and the built_in function-call counts, 70567 in all, are:
-= -- 5526
-> -- 8056
-< -- 15
-+ -- 2689
-- -- 2613
-* -- 7382
-:= -- 11911
-add.period$ -- 384
-call.type$ -- 76
-change.case$ -- 1098
-chr.to.int$ -- 76
-cite$ -- 152
-duplicate$ -- 1577
-empty$ -- 2909
-format.name$ -- 2705
-if$ -- 13791
+            1298 strings with 41506 characters,
+and the built_in function-call counts, 82019 in all, are:
+= -- 6508
+> -- 9070
+< -- 18
++ -- 3027
+- -- 2934
+* -- 8519
+:= -- 13790
+add.period$ -- 474
+call.type$ -- 93
+change.case$ -- 1256
+chr.to.int$ -- 93
+cite$ -- 186
+duplicate$ -- 1923
+empty$ -- 3567
+format.name$ -- 3049
+if$ -- 16099
 int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 76
-newline$ -- 543
-num.names$ -- 304
-pop$ -- 1904
+missing$ -- 92
+newline$ -- 667
+num.names$ -- 372
+pop$ -- 2152
 preamble$ -- 1
-purify$ -- 1022
+purify$ -- 1163
 quote$ -- 0
-skip$ -- 1778
+skip$ -- 2097
 stack$ -- 0
-substring$ -- 1411
-swap$ -- 136
+substring$ -- 1733
+swap$ -- 155
 text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 836
+type$ -- 1023
 warning$ -- 0
-while$ -- 288
+while$ -- 352
 width$ -- 0
-write$ -- 1304
-(There was 1 warning)
+write$ -- 1602
+(There were 2 error messages)

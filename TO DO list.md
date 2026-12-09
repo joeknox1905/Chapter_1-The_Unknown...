@@ -14,7 +14,8 @@ Chapter 1:
 
 To do:
 
-[] run assemblage pipeline without ecoregions, make sure all is correct
+[] r stats
+[] run assemblage pipeline- need to do phenology and aoh maps
 [] run pca without ecoregions on final number (will join biomes later on when go global) - taxonomy matching with mctavish- will need to change eyres ioc names to birdlife so can run against mctavish to retain birdlife 10 to clements mismatch
 [] complete thesis plan- will need to create some figures
 [] run disprity metrics

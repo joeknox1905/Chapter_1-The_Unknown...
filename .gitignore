@@ -23,3 +23,4 @@ Data/Raw/
 *.out
 *.synctex.gz
 *.toc
+Data/Processed/range_all.rds

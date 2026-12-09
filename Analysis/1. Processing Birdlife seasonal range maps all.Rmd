@@ -16,6 +16,7 @@ library(rappdirs)
 library(sf)
 library(tibble)
 library(kableExtra)
+library(ggplot2)
 ```
 
 
@@ -51,17 +52,27 @@ land <- c("gadm41_GBR_0_pk", "gadm41_IRL_0_pk", "gadm41_IMN_0_pk", "gadm41_GGY_0
   st_transform(4326) %>% # project to WGS84 lon/lat
   st_union()
 
+# plot extent
+ggplot() +
+  geom_sf(data = land, fill = "grey90", color = "black") +
+  theme_minimal()
+
+# make string of britain and ireland polygon bounding box extent for initial range filtering
 bbox_wkt <- st_as_text(st_as_sfc(st_bbox(land)))
 ```
 
 #follow this if global then feed into birdlife chunk below
 
 ```{r, eval=FALSE}
-land <- st_read(paste0(my_path("gadm_410_gpkg"))) %>%
-  if (inherits(land, "PackedSpatVector")) {
-    land <- terra::unwrap(land) %>%
-      st_transform(4326)
-  } # project to WGS84 lon/lat
+# st_read returns an sf object
+land <- st_read(paste0(my_path, "gadm_410.gpkg"), quiet = TRUE) %>%
+  st_transform(4326) %>%
+  st_union() %>% # project to WGS84 lon/lat
+  # st_make_valid() # avoids edge crossings (loop 661), checkggplot() +
+  geom_sf(data = land, fill = "grey90", color = "black") +
+  geom_sf(data = range_all, aes(fill = factor(seasonal)), alpha = 0.4, color = NA) +
+  scale_fill_viridis_d(name = "Seasonality") +
+  theme_minimal()
 
 bbox_wkt <- st_as_text(st_as_sfc(st_bbox(land)))
 ```
@@ -73,7 +84,7 @@ bbox_wkt <- st_as_text(st_as_sfc(st_bbox(land)))
 range_raw <- st_read(paste0(my_path, "BOTW_2025.gpkg"),
   query = "SELECT sisid, sci_name, presence, origin, seasonal, geom
 FROM \"all_species\"",
-  wkt_filter = bbox_wkt, quiet = TRUE
+  wkt_filter = bbox_wkt, quiet = TRUE # filter to preliminary bounding box to avoid loading all species
 ) # This follows the Birdlife taxonomy (HBW and Birdlife International, 2025; from del Hoyo and Collar 2014 & 2016)
 
 # filter to keep only the ranges for species with the presences, origins and seasons specified earlier
@@ -111,28 +122,35 @@ range_type_by_season_and_origin %>%
   ) %>%
   cat(., file = "range_type_by_season_and_origin.tex")
 
+# use paralell processing here
 
-
-bb <- st_bbox(land)
-
-sf_use_s2(FALSE) # working on flat earth to avoid make_valid issues later on with birdlife range polygons
+sf_use_s2(FALSE) # working on flat earth to avoid cases where range edges of a single multipolygon (disjunct/touching populations of the same range type) intersect itself
 
 # crop birdlife ranges to Britain and Ireland bounding box
+
+
 range_all <- range_sf %>%
   mutate(
     species = str_replace_all(sci_name, " ", "_"),
     sisid = as.numeric(sisid)
   ) %>%
-  select(sisid, species, geom, seasonal) %>%
+  select(sisid, species, seasonal) %>%
   st_make_valid() %>%
-  st_crop(bb) # crop to more generous bounding box
-sf_use_s2(TRUE) # reproject to non-planar
+  st_intersection(land) # crop to GADM Britain and Ireland land polygon
+
+sf_use_s2(TRUE) # enable non-planar (spherical geometry) again
+
+
+# plot seasonal range polygons onto britian and ireland land polygon extent, summarising species richness by range type
+# will later plot overlap of aoh range with each range type (not passage range) in script 3, summarising species richness in aoh range (or simply plot aoh range type extent next to each unrefined birdlife range type extent)
+# to better visualise refinement
 
 
 
-length(unique(range_all$species)) # 279 species with generous gadm boundaries
+length(unique(range_all$species)) # 251 species
 
-saveRDS(range_all, paste0(out_dir("range_all.rds")))
+
+saveRDS(range_all, paste0(out_dir, "range_all.rds"))
 ```
 
 # note will need to clip to ecosystems: e.g. global ecosystem atlas- 77% of coverage to get biome assemblages so can add an effect later on or just use ecoregions as many at the global scale

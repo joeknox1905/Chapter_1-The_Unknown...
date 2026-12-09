@@ -14,10 +14,6 @@ library(stringr)
 
 ```{r}
 month_cols <- month.abb
-season_lookup <- c(
-    Apr = "Spring Mig", May = "Summer", Jun = "Summer", Jul = "Summer",
-    Aug = "Autumn Mig", Sep = "Autumn Mig", Oct = "Autumn Mig", Nov = "Winter", Dec = "Winter", Jan = "Winter", Feb = "Winter", Mar = "Spring Mig"
-)
 
 out_dir <- "Data/Processed/"
 
@@ -28,11 +24,8 @@ out_dir <- "Data/Processed/"
 ## load necessary files
 
 ```{r}
-range_all <- readRDS("./Data/Processed/range_all.rds")
+land <- st_read(paste0(my_path, "range_all.gpkg"), quiet = TRUE)
 
-
-# seasonal range for all species in Britain and Ireland ecoregions for biome analysis
-# range_all <- readRDS("./Data/Processed/range_ecosystems_km2.rds")
 
 # read in monthly phenology data from Bellve et al. (2026)
 pheno_df <- read.csv("./Data/Raw/bird_season_by_month.csv")
@@ -57,6 +50,8 @@ pheno_long <- pheno_df %>%
     ungroup() %>% # species with different northern and southern hemisphere ranges will use northern phenology- for global will change to use northern in northern hemisphere and southern in southern hemisphere
     pivot_longer(all_of(month_cols), names_to = "month", values_to = "code") %>% # match phenology to month names and range type codes in Birdlife
     select(species = species_rast, month, code)
+
+# for global analysis, monthly analysis will be split by biome and month presence so these species will use northern hemisphere phenology if biome/ecoregion is in northern hemisphere and southern hemisphere phenology (row 2) if biome/ecoregion is in southern hemisphere.
 
 # check which migrants (with non-seasonal range maps in birdlife) have no phenology Bellve et al. (2026) so will be dropped from analysis
 no_pheno <- range_all %>%

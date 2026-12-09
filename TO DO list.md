@@ -15,13 +15,11 @@ Chapter 1:
 To do:
 
 [] r stats
-[] run assemblage pipeline- need to do phenology and aoh maps
-[] run pca without ecoregions on final number (will join biomes later on when go global) - taxonomy matching with mctavish- will need to change eyres ioc names to birdlife so can run against mctavish to retain birdlife 10 to clements mismatch
+[] run assemblage pipeline- need to finish writing aoh map refinement and checks
+[] taxonomy names with mctavish
+[] run pca without ecoregions on final number (will join biomes later on when go global)
 [] complete thesis plan- will need to create some figures
-[] run disprity metrics
-[] taxonomic mismatching- birdlife v8 to v10 using mctavish from Rob, use sisid from birdlife metadata to identify which species the birdlife names refer to in cases of many birdlife to one taxonomy matches- also then plot PCAs by phylogeny?
-[] thesis plan figure
-[] Work on report- need to cite second paragraph (stewart et al etc) and make sure that it reads ok and that you have cites actual studies and what they have found so far.
+[] run disprity metrics for non-biome analysis
 [] help caleb with workshop
 [] get raw traits and then plot correlations of each trait (extract family if want to do PGLS for raw trait correlations, but can also do after have got result from first anlysis about distributions to look at trait correlations once find distribuiton from reisdent/migrant centroid)- or can do after and get from literature when have disprity as a distribution e.g. subsets of each quantile of the distribution against traits (histograms or as violin plots)
 [] start analyses
@@ -43,18 +41,74 @@ To do:
 
 # later down the line will need to control for pseudoreplication- i.e. spatial autocorrelation if using modelling e.g. species from ecoregions that are more close together (1|ecoregion) for this, may be more similar in their functional uniqueness due to more similar cliamtic, habitat, soil conditions etc...
 
-#general pipeline:
 
-#run aoh maps
-#get assemblages
-#plot preliminary trait correlations- migratory status vs each trait- PGLS?- ask Thomas
-#run PCA with HWI and without, assess differences- but likely leave in HWI as highly predictice of migratory status (i.e. dispersal ability). If not need to leave wing length and body mass as central to variance in many niches.- i.e. wing length verty important for terrestrial birds.
-#plot ordi plots and ellipse plots to assess general overlap
-#run yearly disprity analysis
-#get preliminary results (centroid dists, nestedness vs turnover, plot box plots)
-#get disprity as a distribution with bootstrapping (plotting each analysis)- look at which species occupy extremes away from centroid of residents and which are fucntionally unique - what traits/diet types/foraging niches do they tend to represent- gives a more focused idea
-#run models of migratory status against functional irreplaceability (specialization x uniqueness)
-#repeat for seasonal and monthly analyses
-#repeat for other regions
 
+general pipeline and scripts with modularity:
+
+# pre-processing
+
+script 1. processing aoh-verified birdlife ranges for seasonal, monthly and yearly analysis (britain and ireland as sensitivity check with reproducible pipeline for global analysis). 
+- For britain and ireland, all of yearly, monthly and sesonal analysis will first be carried out on full britain and ireland assemblage- i.e. models in later analysis will be migratory status + dufour_dist_ + eyres_status + season + range_size + (1|phylogeny) ~ species-level disprity metric (distance to other group centroid, five nearest neighbour distance or distance to niche), group level metrics will be performed as initial runs). + checks
+- should create 3 files
+- 1 for yearly analysis: sisid x species x range size x migratory status x eyres_status x dufour_status
+- 1 for seasonal analysis: sisid x species x season x range size 
+- 1 for monthly presence analysis: sisid x species x n_month_year 
+
+script 2. defining migratory status + taxonomic mismatching from mctavish
+
+- should create 3 files
+- 1 for yearly analysis: sisid x species x range size x migratory status x eyres_status x dufour_status x phylogeny
+- 1 for seasonal analysis: sisid x species x season x range size x migratory status x eyres_status x dufour_status x phylogeny
+- 1 for monthly presence analysis: sisid x species x n_month_year x range size x migratory status x eyres_status x dufour_status x phylogeny
+
+
+script 3. repeat processing as above for ecosystems split by biome, here the files will need to include a biome/functional group column and some sort of spatial autocorrelation reference
+
+models will be the same as above but no group level metrics will be run probably and spatial autocorrelation will be addded as a random effect + species and biome will be added in the core realms of: 
+
+- terrestrial: T1 Tropical-subtropical forests biome, T2 Temperate-boreal forests and woodlands biome, T3 Shrublands and shrubby woodlands biome, T4 Savannas and grasslands biome, T5 Deserts and semi-deserts biome, T6 Polar/alpine (cryogenic) biome, T7 Intensive land-use biome.
+- freshwater
+ and all transition zone realms that these encompass
+- marine-freshwater: F1 Rivers and streams biome, F2 Lakes biome, F3 Artificial wetlands biome (good as histroically bias towards no freshwater species and wetlands highly at risk)
+- terrestrial-marine: MT1 Shorelines biome, Supralittoral coastal biome, MT3 Anthropogenic shorelines biome (highlights need for important GADM coastlines)
+- terrestrial-freshwater: TF1 Palustrine wetlands biome
+- marine-freshwater-terrestrial: FM1 Semi-confined transitional waters biome- this may not be that relevant as maybe cut off slightly from coastline
+
+ relevant to terrestrial birds (will need to highlight limitation of pelagic species (those breeding on no land) in future, although island stopover sites will be included in global analysis). 
+
+(will be extended to mammals later on, ecosystem functional groups a bit too many but could repeat on these later on).
+
+i.e. models will be migratory status + dufour_dist_ + eyres_status + season + range_size + (1|phylogeny) + (1|species) + spatial autocorrelation + biome ~ species-level disprity metric (distance to other group centroid, five nearest neighbour distance or distance to niche)
+
+- this should be made easy to extend to global analysis later
+
+i.e. with eval = FALSE blocks for example processing aoh-verified ranges for seasonal, monthly and yearly analysis split by biome for the global analysis
+
+For global analysis, yearly, seasonal, and monthly will be split by biome (21 biomes) (ecosystem functional groups could be used in a later iteration) from the global ecossytem typology (download all maps as rasters (geotiffs)). (Keith et al., 2020)
+will generate the same files as above but this time for seasonal file, 8 seasons will be generated based on austral/boreal summer and winter etc (species that cross both latitudes will be included in all 8 seasons) and effect of temperate vs tropical will be added based on 10% of range in tropical threshold. 
+
+i.e. models will be something like
+migratory status + dufour_dist_ + eyres_status + season + range_size + (1|phylogeny) + (1|species) + spatial autocorrelation + biome + latitudinal_status  ~ species-level disprity metric (distance to other group centroid, five nearest neighbour distance or distance to niche)
+
+here for global analysis (assuming dufour and my defintions of partial/strict/resident broadly align): 
+
+eventually could collapse migratory status definition to: 
+
+status_distance_type
+
+where status is one of partial, strict migrant, strict resident
+distance is one of short, long or variable (dufour, 2020)
+type is one of directional, dispersive (encompasses seabird or altitudinal migration) or nomadic (eyres, 2017, although some residents may locally migratory or altitudinal, highlight in discussion)
+
+
+
+# analyses
+
+script 4. pca + plotting 
+
+script 5. dispRity analysis- Britain and Ireland (yearly, seasonal and monthly) + preliminary group level metrics
+
+script 6. disprity analysis- Britain and ireland by biome (yearly, seasonal and monthly)
+
+script 7. disprity analysis- global by biome (yearly, seasonal and monthly)
 

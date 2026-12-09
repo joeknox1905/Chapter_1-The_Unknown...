@@ -126,17 +126,32 @@ range_type_by_season_and_origin %>%
 
 sf_use_s2(FALSE) # working on flat earth to avoid cases where range edges of a single multipolygon (disjunct/touching populations of the same range type) intersect itself
 
-# crop birdlife ranges to Britain and Ireland bounding box
+#engage parallel processing
+plan(multisession, workers = 4)
 
 
-range_all <- range_sf %>%
+# filter birdlife ranges not touching land polygon
+
+
+range_filter <- range_sf %>%
   mutate(
     species = str_replace_all(sci_name, " ", "_"),
-    sisid = as.numeric(sisid)
-  ) %>%
+    sisid = as.numeric(sisid)) %>%
   select(sisid, species, seasonal) %>%
-  st_make_valid() %>%
-  st_intersection(land) # crop to GADM Britain and Ireland land polygon
+  st_filter(land) %>%
+  st_make_valid() 
+# crop to GADM Britain and Ireland land polygon
+
+split into 16 chunks to run st_intersection in parallel
+range_all <- chunks <- split(range_clean, rep(1:16, length.out = nrow(range_filter))
+
+range_all <- future_lapply(chunks, function(chunk) {
+  sf_use_s2(FALSE)
+  st_intersection(chunk, land) # get all chunks intersecting land polygon
+}, future.seed = TRUE) %>%
+  bind_rows() #bind chunks together
+
+plan(sequential) #unengage parallel processing
 
 sf_use_s2(TRUE) # enable non-planar (spherical geometry) again
 
@@ -149,8 +164,9 @@ sf_use_s2(TRUE) # enable non-planar (spherical geometry) again
 
 length(unique(range_all$species)) # 251 species
 
+ 
 
-saveRDS(range_all, paste0(out_dir, "range_all.rds"))
+st_save(range_all, paste0(out_dir, "range_all.gpkg")) # save as gpkg for better storage
 ```
 
 # note will need to clip to ecosystems: e.g. global ecosystem atlas- 77% of coverage to get biome assemblages so can add an effect later on or just use ecoregions as many at the global scale

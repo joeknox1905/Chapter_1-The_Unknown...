@@ -251,7 +251,7 @@ write.csv(pheno_bi, paste0(out_dir, "seasonal_range_codes_by_month_n_hemisphere.
 
 
 -------------------------------------------------------------------------------------------
-# generate yearly, seasonal and monthly presence tables with range-defined migratory status 
+#3. generate yearly, seasonal and monthly presence tables with range-defined migratory status 
 ---------------------------------------------------------------------------------------------
 
 ```{r}
@@ -281,7 +281,7 @@ year_pres <- mig_range %>%
 
 month_pres <- assemblage %>%
   distinct(sisid, species, seasonal) %>%
-  cross_join(tibble(month = month_cols)) %>%
+  cross_join(tibble(month = month_cols)) %>% # create a row for each species x month
   left_join(pheno_bi, by = c("species", "month")) %>%
   mutate(code = if_else(code == 4 & !species %in% pass_sp, 3, code)) %>% # for species with passage phenology but no passage range in birdlife, use non-breeding range for those months
   filter(seasonal == 1 | seasonal == code) %>% # residents get labelled as present year round, strict migrants are included in the month if their phenology matches their birdlife range type
@@ -316,4 +316,129 @@ saveRDS(season_pres, paste0(out_dir, "01_BI_seasonal_presence.rds"))
 
 # monthly presence (with transience) (no biomes)
 saveRDS(monthly_pres, paste0(out_dir, "01_BI_monthly_presence.rds"))
+```
+
+-------------------------------------------------------------------------------------------------------------------------
+#4. perform area of habitat map (AOH) sensitivity analysis by plotting overlap of suitable range onto birdlife seasonal ranges
+-------------------------------------------------------------------------------------------------------------------------
+
+# note that passage range cannot be verified by any non-resident range is unlikely to have much coverage by birdlife ranges
+
+```{r}
+# Find all AOH .tif maps matching our Britain & Ireland species
+aoh_maps <- tibble(path = list.files(aoh_dir, pattern = "\\.tif$", recursive = TRUE, full.names = TRUE)) %>%
+  mutate(
+    m = str_match(
+      tools::file_path_sans_ext(basename(path)),
+      regex("^FRC_(\\d+)_(Breeding|Nonbreeding|Resident)$", ignore_case = TRUE)
+    ),
+    sisid = as.numeric(m[, 2]),
+    layer = tolower(m[, 3])
+  ) %>%
+  filter(!is.na(sisid), sisid %in% assemblage$sisid) %>%
+  select(path, sisid, layer)
+
+# Save table of species without AOH maps (e.g. coastal/marine birds)
+no_map <- assemblage %>%
+  filter(!sisid %in% unique(aoh_maps$sisid)) %>%
+  distinct(sisid, species)
+
+save_tex(no_map, "Species with no Area of Habitat Map", "tab:no_aoh_map", "no_map.tex")
+
+# Which AOH layers can verify each BirdLife seasonal range type
+range_comps <- tribble(
+  ~layer, ~seasonal,
+  "resident", 1, "resident", 2, "resident", 3, "resident", 4,
+  "breeding", 1, "breeding", 2,
+  "nonbreeding", 1, "nonbreeding", 3
+)
+
+# Create a 5 km x 5 km grid matched to the AOH map projection
+grid <- rast(vect(st_transform(land_raw, crs(rast(aoh_maps$path[1])))), resolution = 5000)
+land_proj <- st_transform(land_raw, crs(grid))
+land_simple_proj <- st_transform(land_simple, crs(grid))
+
+season_names <- c("1" = "resident", "2" = "breeding", "3" = "non-breeding", "4" = "passage")
+
+overlap_df <- lapply(names(season_names), function(s) {
+  s_num <- as.numeric(s)
+
+  # 1. Paint full-resolution BirdLife ranges onto the 5 km grid and mask to full-res land
+  sub_v <- vect(st_transform(filter(ranges_land, seasonal == s_num), crs(grid)))
+  r_bl <- rasterize(sub_v, grid, field = 1, background = NA) %>%
+    mask(vect(land_proj))
+
+  # 2. Paint AOH-verified habitat onto the 5 km grid
+  if (s_num == 4) {
+    # Passage ranges can only be verified by a resident AOH layer
+    pass_verified_ids <- aoh_maps %>%
+      filter(layer == "resident") %>%
+      pull(sisid) %>%
+      unique()
+
+    pass_with_aoh <- vect(st_transform(
+      filter(ranges_land, seasonal == 4, sisid %in% pass_verified_ids),
+      crs(grid)
+    ))
+    r_aoh <- rasterize(pass_with_aoh, grid, field = 1, background = NA) %>%
+      mask(vect(land_proj))
+  } else {
+    valid_maps <- aoh_maps %>%
+      inner_join(filter(range_comps, seasonal == s_num), by = "layer") %>%
+      semi_join(filter(assemblage, seasonal == s_num), by = "sisid")
+
+    acc <- rast(grid, vals = 0)
+    for (i in seq_len(nrow(valid_maps))) {
+      sp_poly <- vect(st_transform(
+        filter(ranges_land, sisid == valid_maps$sisid[i], seasonal == s_num),
+        crs(grid)
+      ))
+      r_sp <- rast(valid_maps$path[i]) %>%
+        crop(ext(sp_poly)) %>%
+        mask(sp_poly) %>%
+        resample(grid, method = "max")
+      acc <- max(acc, subst(r_sp, NA, 0), na.rm = TRUE)
+    }
+    acc[acc == 0] <- NA
+    r_aoh <- mask(acc, vect(land_proj))
+  }
+
+  # 3. Combine into 2 classes: 1 = BirdLife only, 2 = AOH-verified overlap
+  r_comb <- classify(r_bl, cbind(1, 1))
+  r_comb[!is.na(r_aoh)] <- 2
+
+  as.data.frame(r_comb, xy = TRUE, na.rm = TRUE) %>%
+    rename(status_code = layer) %>%
+    mutate(
+      season_label = factor(season_names[[s]], levels = season_names),
+      coverage = factor(status_code,
+        levels = c(1, 2),
+        labels = c("BirdLife only (outside AOH)", "AOH-verified habitat overlap")
+      )
+    )
+}) %>%
+  bind_rows()
+
+ggplot() +
+  geom_sf(data = land_simple_proj, fill = "grey92", color = "grey35", linewidth = 0.2) +
+  geom_raster(data = overlap_df, aes(x = x, y = y, fill = coverage)) +
+  scale_fill_manual(
+    name = "Range Coverage",
+    values = c("BirdLife only (outside AOH)" = "#E69F00", "AOH-verified habitat overlap" = "#0072B2")
+  ) +
+  facet_wrap(~season_label, nrow = 1) +
+  labs(
+    title = "Spatial Overlap of BirdLife Seasonal Ranges with AOH Maps",
+    subtitle = "Britain & Ireland (Full-resolution coastal mask on 5 km grid)"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.title = element_blank(),
+    axis.text = element_blank(),
+    panel.grid = element_blank(),
+    legend.position = "bottom",
+    strip.text = element_text(face = "bold")
+  )
+
+sf_use_s2(TRUE)
 ```

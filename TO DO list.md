@@ -9,14 +9,25 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-Chapter 1:
 
 
 To do:
 
-[] r stats
+tommorow:
+
+[] r york course- 9:30am, go through apply course missed today
 [] run assemblage pipeline- need to finish writing aoh map refinement and checks
-[] taxonomy names with mctavish
+
+weekend:
+
+[] r stats course (get through what you can)
+[] any outstanding from above, research ethics lecture if have time
+
+next week:
+[] taxonomy names with mctavish and join migratory status- start this next week
+[] finish r stats outstanding
+[]  run pca if have time
+
 [] run pca without ecoregions on final number (will join biomes later on when go global)
 [] complete thesis plan- will need to create some figures
 [] run disprity metrics for non-biome analysis

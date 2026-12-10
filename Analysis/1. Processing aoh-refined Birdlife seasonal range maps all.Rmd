@@ -4,6 +4,8 @@
 - Thus pelagic species exclusive to marine habitats are excluded, but coastal/inland breeders are maintained even if they spend other parts of their lifecycle in the open ocean i.e. many seabirds
 - are also exlcuded from area of habitat maps which are based on terrestrial ranges only (Lumbierres et al., 2026).
 - note range maps do not account for cases where residents are augmented by migratory populations during breeding season i.e. cases where species are partial migrants with resdient and migrant populations in the same locations (as opposed to different locations, same issue as eyres et al)
+- I note that this is quite coarse scale, however, when grouped by biomes, the migratory status range-based definition will better account for partial migrants with differing status populations in different biomes.
+- The later defintions of migratory status (dufours and eyres also try to elucidate this)
 
 ## Load packages
 
@@ -12,6 +14,7 @@
 library(sf)
 library(dplyr)
 library(tidyr)
+library(terra)
 library(stringr)
 library(terra)
 library(ggplot2)
@@ -156,7 +159,7 @@ length(unique(assemblage$species)) # 251
 ```
 
 ---------------------------------------------------------------------------
-# 2. calculate global range size of species from their global seasonal polygons
+# 2. calculate global range size of species from their global seasonal polygons using c++
 ----------------------------------------------------------------------------
 
 ```{r}
@@ -174,14 +177,21 @@ global_ranges <- vect(
 # check validity
 valid_gpoly <- st_is_valid(global_ranges)
 
-# get idexes to keep with correct seasonal presence/origin
+# get indexes to keep with correct seasonal presence/origin
 keep_idx <- global_ranges$presence %in% presence_keep &
   global_ranges$origin %in% origin_keep &
   global_ranges$seasonal %in% seasonal_keep
 
 global_ranges <- global_ranges[keep_idx, ]
 
-length(unique(global_ranges$sisid))
+range_km <- tibble(
+  sisid    = as.numeric(global_ranges$sisid),
+  area_km2 = terra::expanse(global_ranges, unit = "km", transform = TRUE)
+) %>%
+  group_by(sisid) %>%
+  summarise(range_size = sum(area_km2), .groups = "drop")
+
+length(unique(range_km$sisid))
 ```
 
 
@@ -192,39 +202,50 @@ length(unique(global_ranges$sisid))
 -----------------------------------------------------------
 
 ```{r}
-pheno_df <- read.csv(paste0(my_path, "bird_season_by_month.csv"))
+# read in phenology from Bellve et al., with a correction e.g. Morus Bassanus, not Dendrocopos hyperythrus has a resident and migrant population with different phenologies noted, maybe to account for seperate life histories of two subspecies (one with resident and altitudinal migrant phenology and one with long-distance migrant phenology)
+# a few species have different northern and southern hemisphere phenologies (23 globally) and disfferent subspecies phenologies (3 globally)
+pheno_df <- read.csv(paste0(my_path, "bird_season_by_month_edited.csv")) # 1555 species
+
 
 pheno_df$species_rast <- str_replace_all(pheno_df$species_rast, " ", "_")
 
 codes <- c("Resident" = 1, "Breeding" = 2, "Non-Breeding" = 3, "Passage" = 4)
 pheno_df[month_cols] <- lapply(pheno_df[month_cols], function(x) unname(codes[x])) # apply range codes to each month of the year rather than names
 
-# check that 1st row is the northern hemisphere one
-pheno_df <- distinct(pheno_df, species_rast, .keep_all = TRUE)
-
 
 # get monthly ranges type (as codes) for each species, use pheno_long for global analysis
 pheno_long <- pheno_df %>%
-  group_by(species_rast) %>%
-  mutate(hemisphere = if_else(row_number() == 1, "North", "South")) %>% # create hemisphere column for each species as species that cross latitudes will have different phenologies in each latititude
-  ungroup() %>%
-  pivot_longer(all_of(month_cols), names_to = "month", values_to = "code") %>% # match phenology to month names and range type codes in Birdlife
+  pivot_longer(all_of(month_cols), names_to = "month", values_to = "code") %>%
   select(species = species_rast, hemisphere, month, code)
 
-# use pheno_bi for britain and ireland analysis, as only northern hemisphere species
-pheno_bi <- filter(pheno_long, hemisphere == "North")
+
+# use pheno_bi for britain and ireland analysis, as only northern hemisphere species, for global analysis will use all (north if biome in north, south if biome in south (will need lon/lat)), note that Galerida cristata is labelled north, but has no southern phenology (probably because is a partial migrant with all resident range in south)
+pheno_bi <- pheno_df %>%
+  group_by(species_rast) %>%
+  slice(1) %>%
+  ungroup() %>%
+  pivot_longer(all_of(month_cols), names_to = "month", values_to = "code") %>%
+  select(species = species_rast, month, code)
+
+# filter for corner case of dendrocopos hyperthrus - will use migratory population (and non-altitidunal) phenology as otherwise will be dropped from analysis
+filter(species == "Dendrocopos_hyperythrus") # not in britain and ireland
+
 
 # for global analysis, monthly analysis will be split by biome and month presence so these species will use northern hemisphere phenology if biome/ecoregion is in northern hemisphere and southern hemisphere phenology (row 2) if biome/ecoregion is in southern hemisphere.
 
 # check which migrants (with non-seasonal range maps in birdlife) have no phenology Bellve et al. (2026) so will be dropped from analysis
-no_pheno <- range_all %>%
+no_pheno <- assemblage %>%
   st_drop_geometry() %>%
   filter(seasonal != 1, !species %in% pheno_bi$species) %>%
   distinct(sisid, species)
+
 no_pheno # all species with non-seasonal range in britain and ireland birdlife ranges have phenology in Bellve et al 2026
 
+
 # save
-write.csv(pheno_long, paste0(out_dir, "seasonal_range_codes_by_month_global.csv"), row.names = FALSE)
+write.csv(pheno_long, paste0(out_dir, "seasonal_range_codes_by_month_global.csv"), row.names = FALSE) # save global phenology
+
+write.csv(pheno_bi, paste0(out_dir, "seasonal_range_codes_by_month_n_hemisphere.csv"), row.names = FALSE) # save only northern hemisphere phenology
 ```
 
 
@@ -239,7 +260,7 @@ write.csv(pheno_long, paste0(out_dir, "seasonal_range_codes_by_month_global.csv"
 # Define migratory status--------------------
 
 # identify species with passage range
-pass_sp <- unique(assemblage$species[assemblage$seasonal == 4])
+pass_sp <- unique(assemblage$species[assemblage$seasonal == 4]) # 42 species
 
 # Define migratory status from BirdLife range types (similar to dufour et al., 2020)
 mig_range <- assemblage %>%
@@ -253,39 +274,46 @@ mig_range <- assemblage %>%
   select(-res, -mig) %>%
   left_join(range_km, by = "sisid") # join range size to assemblages
 
+# get yearly presence
+year_pres <- mig_range %>%
+  select(sisid, species, range_size, migratory_status)
 
-month_pres <- mig_range %>%
+
+month_pres <- assemblage %>%
   distinct(sisid, species, seasonal) %>%
   cross_join(tibble(month = month_cols)) %>%
   left_join(pheno_bi, by = c("species", "month")) %>%
   mutate(code = if_else(code == 4 & !species %in% pass_sp, 3, code)) %>% # for species with passage phenology but no passage range in birdlife, use non-breeding range for those months
-  filter(seasonal == 1 | seasonal == code) %>% # partial migrants are labelled as present year round to account for their resident populations being present all the time, although this will be addressed by the partial migrant status as a predictor variable
+  filter(seasonal == 1 | seasonal == code) %>% # residents get labelled as present year round, strict migrants are included in the month if their phenology matches their birdlife range type
+  # partial migrants are labelled as present year round to account for their resident populations being present all the time, although this will be addressed by the partial migrant status as a predictor variable
   mutate(season = unname(season_lookup[month])) %>%
   distinct(sisid, species, month, season) # species not present in a particular month have no rows for that month
 
 # get number of months that each species is present for monthly transience analysis
 monthly_pres <- month_pres %>%
   count(sisid, species, name = "n_month_year") %>%
-  # get yearly presence
-  year_pres() <- mig_range %>%
-  filter(sisid %in% month_pres$sisid) %>%
-  select(sisid, species, range_size, migratory_status)
+  left_join(year_pres, by = c("sisid", "species"))
+
 
 # get seasonal presence
 season_pres <- month_pres %>%
   count(sisid, species, season, name = "n_month_season") %>% # get number of months present in each season for testthat and potentially seasonal monthly analysis
   complete(nesting(sisid, species), season = unique(season_lookup), fill = list(n_month_season = 0)) %>% # assign species absent from a season 0 as this is needed for testthat seasonal checks later
-  left_join(select(year_pres, sisid, species, range_size), by = c("sisid", "species"))
+  left_join(year_pres, by = c("sisid", "species"))
 
+
+season_pres %>%
+  filter(n_month_season == 0) %>%
+  distinct(species) # 62 species out of 251 are not present in at least 1 season
 
 # save RDS files
 
-# yearly presence
+# yearly presence for yearly analysis (no biomes)
 saveRDS(year_pres, paste0(out_dir, "01_BI_yearly_presence.rds"))
 
-# seasonal presence (with transience)
+# seasonal presence (with transience) for seasonal analysis (no biomes)
 saveRDS(season_pres, paste0(out_dir, "01_BI_seasonal_presence.rds"))
 
-# monthly presence (with transience)
+# monthly presence (with transience) (no biomes)
 saveRDS(monthly_pres, paste0(out_dir, "01_BI_monthly_presence.rds"))
 ```

@@ -1,25 +1,22 @@
 
 
-- This script clips range maps from Birdlife International, which stand accurate at coarse scales (>=200km) (Hulbert and Jetz, 2007).
-- Thus pelagic species exclusive to marine habitats are excluded, and are also exlcuded from area of habitat maps which are based on terrestrial ranges only (Lumbierres et al., 2026).
+- This script clips range maps from Birdlife International, which stand accurate at coarse scales (>=200km) (Hulbert and Jetz, 2007) to britain and ireland using high resolution coastal boundaries
+- Thus pelagic species exclusive to marine habitats are excluded, but coastal/inland breeders are maintained even if they spend other parts of their lifecycle in the open ocean i.e. many seabirds
+- are also exlcuded from area of habitat maps which are based on terrestrial ranges only (Lumbierres et al., 2026).
 - note range maps do not account for cases where residents are augmented by migratory populations during breeding season i.e. cases where species are partial migrants with resdient and migrant populations in the same locations (as opposed to different locations, same issue as eyres et al)
 
 ## Load packages
 
 
 ```{r}
+library(sf)
 library(dplyr)
 library(tidyr)
 library(stringr)
 library(terra)
-library(future.apply)
-library(furrr)
-library(sf)
-library(tibble)
-library(exactextractr)
-library(kableExtra)
-library(xtable)
 library(ggplot2)
+library(xtable)
+library(tibble)
 ```
 
 
@@ -29,14 +26,18 @@ library(ggplot2)
 my_path <- "Data/Raw/"
 out_dir <- "Data/Processed/"
 tab_dir <- "Manuscript/Tables"
-aoh_dir <- "paste0(my_path, "AOH Maps/")
+aoh_dir <- paste0(my_path, "AOH Maps/")
 
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 dir.create(tab_dir, showWarnings = FALSE, recursive = TRUE)
 
+sf_use_s2(FALSE) # use planar geometry (flat earth) to avoid self-intersection errors
+
+
 presence_keep <- c(1, 2) # extant and probably extant species are retained in line with aoh maps
 origin_keep <- c(1, 2, 6) # native, reintroduced and assisted colonisation ranges are retained, introduced (will add fall back if decide to comapre later), vagrant and uncertain origin ranges are removed  in line with aoh maps
 seasonal_keep <- 1:4 # resident, breeding and non-breeding and passage range is kept, vagrant range where or range of uncertain seasonal presence is removed (n.b. aoh map makers include uncertain presence).
+
 
 month_cols <- month.abb
 season_lookup <- c(
@@ -53,34 +54,13 @@ season_lookup <- c(
 
 ## Helper functions
 
-```r{}
-
+```{r}
 # save tables as latex tables that automatically update, for adding to latex files
 
 save.tex <- function(df, caption, label, filename) {
   tab <- xtable(df, caption = caption, label = label, digits = 0)
   print(tab, include.rownames = FALSE, booktabs = TRUE, file = paste0(tab_dir, filename))
 }
-
-# plot range extents and summarise species richness per seasonal range type
-plot.range.extents <- function(sf_data, land, title_text) {
-summary_sf <- sf_data %>%
-mutate(season_label = factor(seasonal, levels = 1:4,
-labels = c("resident", "breeding", "non-breeding", "passage"))) %>%
-group_by(season_label) %>%
-summarise(total_species = n_distinct(sisid), .groups = "drop") %>% #get number of species per seasonal range type
-mutate(facet_title = paste0(season_label, "\n(n = ", total_species, " species)")) # title of each range type plot in format n = total species number
-
-ggplot() + # plot aggregated  range extent of all species for each seasonal range type onto land boundary, with species richness displayed
-    geom_sf(data = land, fill = "grey92", color = "grey35", linewidth = 0.2) +
-    geom_sf(data = summary_sf, aes(fill = season_label), alpha = 0.7, color = NA) +
-    scale_fill_viridis_d(option = "D", guide = "none") +
-    facet_wrap(~facet_title, nrow = 1) +
-    labs(title = title_text) +
-    theme_minimal() +
-    theme(axis.text = element_blank(), panel.grid = element_blank(), strip.text = element_text(face = "bold"))
-}
-
 ```
 ----------------------------------------------------------------------------------------------------
 
@@ -90,6 +70,7 @@ ggplot() + # plot aggregated  range extent of all species for each seasonal rang
 
 ```{r}
 # get GADM boundaries for great britain, ireland and crown dependencies (Isle of man and channel islands) (GADM, 2026, V 4.1)
+# using GADM for assemblage list as would like to retain high res coastlines to encapsulate marine species, also useful for transional realm biomes
 land <- c("gadm41_GBR_0_pk", "gadm41_IRL_0_pk", "gadm41_IMN_0_pk", "gadm41_GGY_0_pk", "gadm41_JEY_0_pk") %>%
   lapply(function(f) {
     obj <- readRDS(paste0(my_path, f))
@@ -98,30 +79,28 @@ land <- c("gadm41_GBR_0_pk", "gadm41_IRL_0_pk", "gadm41_IMN_0_pk", "gadm41_GGY_0
   }) %>%
   bind_rows() %>%
   st_transform(4326) %>% # project to WGS84 lon/lat
-  st_union()
+  st_make_valid() # avoids self-intersecting polygon issues
 
-# make string of britain and ireland polygon bounding box extent for initial range filtering
-bbox_wkt <- st_as_text(st_as_sfc(st_bbox(land)))
-```
+# plot
+plot(st_geometry(land))
 
-# follow this if global then feed into birdlife chunk below
 
-```{r, eval=FALSE}
-# st_read returns an sf object
-land <- st_read(paste0(my_path, "gadm_410.gpkg"), quiet = TRUE) %>%
-  st_transform(4326) %>%
-  st_union() %>% # project to WGS84 lon/lat
-  st_make_valid() # avoids self intersections of edge crossings (loop 661)
+# create simplified land for aoh map sensitivity check
+land_simple <- land %>%
+  st_simplify(dTolerance = 0.005, preserveTopology = TRUE) %>% # tolerance of ~550m from vertices
+  st_make_valid() %>%
+  st_union() # joins overlapping polygons in a multi-polygon
 
+plot(st_geometry(land_simple))
 
 bbox_wkt <- st_as_text(st_as_sfc(st_bbox(land)))
 ```
 
-# Read in Birdlife range maps
+# Read in Birdlife range maps and get Britain and Ireland assemblage list
 
 ```{r}
 # read in seasonal and resident range maps touching bounding box ----------------------
-range_raw <- st_read(paste0(my_path, "BOTW_2025.gpkg"),
+range_box <- st_read(paste0(my_path, "BOTW_2025.gpkg"),
   query = "SELECT sisid, sci_name, presence, origin, seasonal, geom
 FROM \"all_species\"",
   wkt_filter = bbox_wkt, quiet = TRUE # filter to preliminary bounding box to avoid loading all species
@@ -129,70 +108,82 @@ FROM \"all_species\"",
 
 # filter to keep only the ranges for species with the presences, origins and seasons specified earlier
 range_sf <- filter(
-  range_raw,
+  range_box,
   presence %in% presence_keep,
   origin %in% origin_keep,
-  seasonal %in% seasonal_keep)
+  seasonal %in% seasonal_keep
+)
 
 # get extant species that lose their polygons due to origin and seasonal filters (i.e. introduced, vagrant and uncertain season species)
-dropped_by_codes <- range_raw %>%
+dropped_by_codes <- range_box %>%
   st_drop_geometry() %>% # transforms spatial geometry into dataframe
   filter(presence %in% presence_keep) %>%
   distinct(sisid, sci_name) %>%
   anti_join(distinct(st_drop_geometry(range_sf), sisid), by = "sisid")
 dropped_by_codes # 13 introduced/vagrant species are lost: monk and rose-ringed parakeets, ruddy, mandarin and muscovy ducks,  common, golden and reeve's pheasants; geese (canada, black swan, bar-headed, egyptian and snow). Otherwise would be dropped by aoh maps as can't be verified. WIll re-run analysis with species range maps as fallbacks later on.
 
-save.tex(dropped_by_codes, "Species ommitted due origin and seasonal filters", "tab:incorrect_origin_season", "incorrect_origin_season.tex")
+save.tex(dropped_by_codes, paste0(tab_dir, "Species ommitted due to origin and seasonal filters", "tab:incorrect_origin_season", "incorrect_origin_season.tex")) # note this is a coarse bounding box so may not be entirely accurate
 
-# Filter BirdLife ranges touching land and clip to land using parallel processing-----------------------
-
-sf_use_s2(FALSE) # working on flat earth to avoid cases where range edges of a single multipolygon (disjunct/touching populations of the same range type) intersect itself
-
-#engage parallel processing
-plan(multisession, workers = 4)
+# get range types for each species and change name to snake case
+ranges <- range_sf %>%
+  mutate(species = str_replace_all(sci_name, " ", "_"), sisid = as.numeric(sisid)) %>%
+  select(sisid, species, seasonal)
 
 
-# filter birdlife ranges not touching land polygon
-range_filter <- range_sf %>%
-  mutate(
-    species = str_replace_all(sci_name, " ", "_"),
-    sisid = as.numeric(sisid)) %>%
-  select(sisid, species, seasonal) %>%
-  st_filter(land) %>%
-  st_make_valid() 
+# get all species with any overlapping/bordering range with Britain and Ireland- important for coastline species
+hits <- unique(unlist(st_intersects(land, ranges))) # get as vector
+ranges_land <- ranges[sort(hits), ] # subset species to only these overlapping species in increasing order (smallest range overlap first)
 
-# crop birdlife ranges to GADM land boundaries
+# crop polygons to bounding box of britain and ireland before making valid to avoid processing hang (as otherwise cropping larger polygons outside extent)
+ranges_local <- st_crop(ranges_land, st_bbox(land))
 
-# split into 16 chunks to run st_intersection in parallel (trying to speed up process)
+# get multipolygons that are self-intersecting (i.e. not valid) and make valid
+# note takes a long time
+valid_poly <- st_is_valid(ranges_local) # no invalid polygons
+if (!all(valid_poly)) {
+  ranges_local[!valid_poly, ] <- st_make_valid(range_local[!valid_poly, ])
+} # make valid
 
-range_all <- chunks <- split(range_filter, rep(1:16, length.out = nrow(range_filter)))
+# make dataframe of species x seasonal range type
+assemblage <- ranges_land %>%
+  st_drop_geometry() %>%
+  distinct() %>%
+  arrange(sisid, species, seasonal)
 
-range_all <- future_lapply(chunks, function(chunk) {
-  sf_use_s2(FALSE)
-  st_intersection(chunk, land) # get all chunks intersecting land polygon
-}, future.seed = TRUE) %>%
-  bind_rows() #bind chunks together
+write.csv(assemblage, file.path(out_dir, "assemblage_BI.csv"), row.names = FALSE)
 
-plan(sequential) #unengage parallel processing
-sf_use_s2(TRUE) # enable non-planar (spherical geometry) again
-
-
-# plot seasonal range polygons onto britian and ireland land polygon extent, summarising species richness by range type
-
-plot_unrefined_sr<- plot.range.extents(range_all, land, "Unrefined BirdLife Seasonal Ranges (Britain & Ireland)") #update for global here
-
-#save plot
-ggsave(plot_unrefined_sr, file = unrefined_birdlife_range_species_richness_by_type.pdf, width = 14, height = 10)
-
-
-#save unrefined ranges as a gpkg
-st_write(range_all, paste0(out_dir, "range_all.gpkg"), delete_dsn = TRUE, quiet = TRUE) #removes previous dsn object if already written (i.e. for britain and ireland)
-
-
-length(unique(range_all$species)) # 251 species
-
- 
+length(unique(assemblage$species)) # 251
 ```
+
+---------------------------------------------------------------------------
+# 2. calculate global range size of species from their global seasonal polygons
+----------------------------------------------------------------------------
+
+```{r}
+# get sisids for britain and ireland species
+bi_ids <- paste(unique(assemblage$sisid), collapse = ",")
+
+# get global polygons and extract by sisid and seasonal/presence/origin filters
+global_ranges <- vect(
+  paste0(my_path, "BOTW_2025.gpkg"),
+  query = paste0(
+    'SELECT sisid, presence, origin, seasonal, geom FROM "all_species" WHERE sisid IN (', bi_ids, ")"
+  )
+)
+
+# check validity
+valid_gpoly <- st_is_valid(global_ranges)
+
+# get idexes to keep with correct seasonal presence/origin
+keep_idx <- global_ranges$presence %in% presence_keep &
+  global_ranges$origin %in% origin_keep &
+  global_ranges$seasonal %in% seasonal_keep
+
+global_ranges <- global_ranges[keep_idx, ]
+
+length(unique(global_ranges$sisid))
+```
+
 
 -----------------------------------------------------------
 
@@ -201,12 +192,12 @@ length(unique(range_all$species)) # 251 species
 -----------------------------------------------------------
 
 ```{r}
-
 pheno_df <- read.csv(paste0(my_path, "bird_season_by_month.csv"))
 
 pheno_df$species_rast <- str_replace_all(pheno_df$species_rast, " ", "_")
+
 codes <- c("Resident" = 1, "Breeding" = 2, "Non-Breeding" = 3, "Passage" = 4)
-pheno_df[month_cols] <- lapply(pheno_df[month_cols], function(x) unname(codes[x])) # apply range codes to each month of the year
+pheno_df[month_cols] <- lapply(pheno_df[month_cols], function(x) unname(codes[x])) # apply range codes to each month of the year rather than names
 
 # check that 1st row is the northern hemisphere one
 pheno_df <- distinct(pheno_df, species_rast, .keep_all = TRUE)
@@ -214,402 +205,87 @@ pheno_df <- distinct(pheno_df, species_rast, .keep_all = TRUE)
 
 # get monthly ranges type (as codes) for each species, use pheno_long for global analysis
 pheno_long <- pheno_df %>%
-    group_by(species_rast) %>%
-    mutate(hemisphere = if_else(row_number() ==1, "North", "South")) %>% # create hemisphere column for each species as species that cross latitudes will have different phenologies in each latititude
-    ungroup() %>% 
-    pivot_longer(all_of(month_cols), names_to = "month", values_to = "code") %>% # match phenology to month names and range type codes in Birdlife
-    select(species = species_rast, hemisphere, month, code)
+  group_by(species_rast) %>%
+  mutate(hemisphere = if_else(row_number() == 1, "North", "South")) %>% # create hemisphere column for each species as species that cross latitudes will have different phenologies in each latititude
+  ungroup() %>%
+  pivot_longer(all_of(month_cols), names_to = "month", values_to = "code") %>% # match phenology to month names and range type codes in Birdlife
+  select(species = species_rast, hemisphere, month, code)
 
-#use pheno_bi for britain and ireland analysis, as only northern hemisphere species
-    pheno_bi <- filter(pheno_long, hemisphere == "North")
+# use pheno_bi for britain and ireland analysis, as only northern hemisphere species
+pheno_bi <- filter(pheno_long, hemisphere == "North")
 
 # for global analysis, monthly analysis will be split by biome and month presence so these species will use northern hemisphere phenology if biome/ecoregion is in northern hemisphere and southern hemisphere phenology (row 2) if biome/ecoregion is in southern hemisphere.
 
 # check which migrants (with non-seasonal range maps in birdlife) have no phenology Bellve et al. (2026) so will be dropped from analysis
 no_pheno <- range_all %>%
-st_drop_geometry() %>%
-    filter(seasonal != 1, !species %in% pheno_bi$species) %>%
-    distinct(sisid, species)
+  st_drop_geometry() %>%
+  filter(seasonal != 1, !species %in% pheno_bi$species) %>%
+  distinct(sisid, species)
 no_pheno # all species with non-seasonal range in britain and ireland birdlife ranges have phenology in Bellve et al 2026
 
 # save
 write.csv(pheno_long, paste0(out_dir, "seasonal_range_codes_by_month_global.csv"), row.names = FALSE)
-
-```
-
-
------------------------------------------------------------
-
-# 3. Refine Birdlife ranges with Area of Habitat maps
-
------------------------------------------------------------
-
-
-## Get area of habitat maps for each species and calculate intersection with birdlife ranges
-
-```{r}
-# extract species aoh rasters (~1km2 resolution) by birdlife ID
-
-range_tab <- st_drop_geometry(range_all)
-
-
-aoh_maps <- tibble(path = list.files(aoh_dir, pattern = "\\.tif$", recursive = TRUE, full.names = TRUE)) %>%
-  mutate(m = str_match(
-tools::file_path_sans_ext(basename(path)), #extract aoh maps as tif files based on path name and common file structure
-      regex("^FRC_(\\d+)_(Breeding|Nonbreeding|Resident)$", ignore_case = TRUE)
-    ),
-    sisid = as.numeric(m[, 2]), layer = tolower(m[, 3]) #convert status file name to lowercase
-  ) %>%
-  filter(!is.na(sisid), sisid %in% range_tab$sisid) %>% #filter out area of habitat maps for species not in clipped birdlife ranges 
-  select(path, sisid, layer)
-
-#get species with clipped birdlife ranges but no aoh map  
-  no_map <- range_tab %>%
-  filter(!sisid %in% unique(aoh_maps$sisid))
-
-#save ommitted species due to missing aoh maps as tex file
-save.tex(no_map, "Species with Birdlife range with no Area of Habitat Map", "tab:no_aoh_map", "no_map.tex")
-
-# get coverage of each aoh layer (resident or breeding and non-breeding for each species) with parallel processing--------------
-
-# define aoh file for saving extent of aoh coverage of birdlife ranges
-aoh_cache <- paste0(out_dir, "aoh_layer_coverage_of_range_km2.rds")
-
-
-if (file.exists(aoh_cache)) {
-  aoh_km2 <- readRDS(aoh_cache) # read file if exists, if not perform function
-} else {
-  plan(multisession, workers = max(1, parallel::detectCores(logical = FALSE) - 1))
-
-  r1 <- rast(aoh_maps$path[1])
-  print(crs(r1, describe = TRUE)) # get crs projection of aoh maps
-  stopifnot(!is.lonlat(r1)) # check as should be WGS84
-  range_poly <- st_transform(range_all, crs(r1)) # project range polygons to crs projection of aoh maps
-  range_vec <- as.vector(ext(vect(range_poly))) # get species range polygon extents as vector
-
-
-  aoh_km2 <- future_pmap_dfr(aoh_maps, function(path, sisid, layer) { # perform function across maps, layers and species ids
-    own <- range_poly[range_poly$sisid == sisid, ] # get species range polygons
-    r <- rast(path) # rasterise aoh map
-    e <- ext(range_vec) # get extent of birdlife range
-    if (nrow(own) == 0 || is.null(terra::intersect(ext(r), e))) {
-      return(NULL) # if no birdlife range, or no aoh map intersecting birdlife range, do not get area coverage
-    }
-    r <- crop(r, e) # for species with aoh map intersecting birdlife range get area in km2 of aoh maps (1, for residents, 2 for migrants) intersecting all birdlife ranges
-    tibble(
-      sisid = sisid, layer = layer,
-      km2 = sum(exact_extract(r, own, "sum", progress = FALSE), na.rm = TRUE) * prod(res(r)) / 1e6
-    )
-  },
-  .options = furrr_options(
-    seed = TRUE,
-    globals = list(range_vec = range_vec, range_poly = range_poly),
-    packages = c("terra", "exactextractr", "tibble", "sf")
-  ),
-  .progress = TRUE # set up progress bar
-  ) %>%
-    filter(km2 > 0) # adding so can update for edge cases later if want
-
-  # returns dataframe (species x aoh map layer x area km2 of total birdlife range)
-
-  plan(sequential) #turn off parallel processing
-
-  # save area of overlap of each aoh map (in the case of migrants) with each birdlife range as rds
-}
-  saveRDS(aoh_km2, aoh_cache) 
-
-
-# shutoff background workers to free RAM
-plan(sequential)
-
-#get number of species with aoh map intersecting clipped birdlife ranges
-has_aoh <- unique(aoh_km2$sisid))
-has_aoh
-# 210 species 
-```
-
-# Verification checks: which Birdlife seasonal range types can AOH maps verify as suitable?:
--------
-
-```{r}
-# note that aoh verificaiton will remove marine/pelagic species with no land range as aoh maps are strictly terrestrial
-
-
-# range types from Birdlife (codes) that each AOH map type (resident, breeding and non-breeding) is compatible with (i.e. can verify as built from these)
-
-range_comps <- tribble(
-  ~layer, ~seasonal,
-  "resident", 1,  "resident", 2, "resident", 3, "resident", 4 # resident aoh maps verify birdlife resident range polygons (1), seasonal birdlife ranges not applicable.
-  "breeding", 1, "breeding", 2, # for migratory species, breeding aoh map can verify resident (1) and breeding (2) birdlife range polygons.
-  "nonbreeding", 1, "nonbreeding", 3, # for migratory species, non-breeding aoh map can verify resident(1) and non-breeding (3) Birdlife range polygons.
-  # so partial migrants (species with resident and non-resident range in Birdlife) can be be verified with resident, non-breeding and breeding AOH maps.
- # essentially aoh maps cannot verify non-breeding range or passage range with a breeding range map, or breeding range and passage range with a non-breeding range map.
- # so species with only passage range once clipped to britain and ireland cannot be verified unless they have a resident range map (unlikely)
- )
-
-
-# join verification checks onto ranges of species with aoh maps
-aoh_ok <- aoh_km2 %>%
-  inner_join(range_comps, by = "layer", relationship = "many-to-many") %>% # range must be verified by aoh map
-  distinct(sisid, seasonal) %>%
-  mutate(ok = TRUE) # any species that passes the aoh map filter gets labelled ok=TRUE, if not ok=NA
-
- #JK<- check any species with only passage range in britain and ireland with an aoh map, if not proceed with fallback
-range_all %>%
-filter(ok %in% TRUE | (seasonal == 4 & sisid %in% has_aoh & aoh_ok$layer = resident))
-
-# get aoh-refined ranges with passage species fallback
-range_aoh_sf <- range_all %>%
-  left_join(aoh_ok, by = c("sisid", "seasonal")) %>%
-  filter(ok %in% TRUE | (seasonal == 4 & sisid %in% has_aoh)) %>% #if species is a passage species, use unrefined range
-  select(-ok)
-
-#plot aoh-refined range against birdlife unrefined range 
-plot.range.extents(range_aoh_sf, land, "AOH-Verified Seasonal Ranges (+ Unrefined Passage)")
-
-```
-
------------------------------------------------------------------------
-# 4. generate long format tables for yearly, monthly and seasonal analysis
-------------------------------------------------------------------------
-
-
-```{r}
-
 ```
 
 
 
-
-
-
-
-
-
-
-
-
-# make assemblages by month, season and migratory status using make.pools function------
+-------------------------------------------------------------------------------------------
+# generate yearly, seasonal and monthly presence tables with range-defined migratory status 
+---------------------------------------------------------------------------------------------
 
 ```{r}
-make.pools <- function(use_aoh = TRUE) {
-  # adding so can use un-refined birdlife range if needed
-  pass_sp <- unique(range_tab$species[range_tab$seasonal == 4]) # get list of species with any passage range in Britain and Ireland
+# get monthly presence of species based on Bellve phenology
 
-  # filter species with birdlife ranges to those that pass aoh-map verification checks:
-  # a species' birdlife range type is kept in an ecoregion if it has an aoh_map and this can be verified by the aoh map. For species with passage birdlife range in an ecoregion and an aoh map, their unrefined passage birdlife range is kept as no aoh range can verify it.
-  range_tagged <- range_all %>%
-    left_join(aoh_ok, by = c("sisid", "seasonal")) %>%
-    mutate(keep = ok %in% TRUE | (seasonal == 4 & sisid %in% has_aoh)) # species with ok =TRUE or passage species with map get keep = TRUE, if ok= NA get keep = FALSE
+# Define migratory status--------------------
 
-  # check which species' ranges were dropped due having no suitable habitat (aoh map does not verify birdlife range) in an ecoregion or no aoh map at all.
-  aoh_dropped <- range_tagged %>%
-    filter(!keep) %>%
-    st_drop_geometry() %>% # make dataframe
-    select(sisid, species, seasonal)
+# identify species with passage range
+pass_sp <- unique(assemblage$species[assemblage$seasonal == 4])
 
-  # keep all aoh-verified birdlife ranges (+ passage species)
-  range_sf <- range_tagged %>%
-    filter(keep) %>%
-    select(-ok, -keep)
-
-  range <- st_drop_geometry(range_sf) # make dataframe
+# Define migratory status from BirdLife range types (similar to dufour et al., 2020)
+mig_range <- assemblage %>%
+  group_by(sisid, species) %>%
+  summarise(res = any(seasonal == 1), mig = any(seasonal %in% 2:4), .groups = "drop") %>%
+  mutate(migratory_status = case_when(
+    res & mig ~ "partial_migrant", # parital migrants have resident and non-resident range
+    res ~ "strict_resident", # strict residents have only resident range
+    TRUE ~ "strict_migrant" # strict migrants have only non-resident range
+  )) %>%
+  select(-res, -mig) %>%
+  left_join(range_km, by = "sisid") # join range size to assemblages
 
 
-  # get range size in britain and ireland------------------- #would do for whole world later
-  areas <- as.numeric(st_area(st_transform(range_sf, "ESRI:54009"))) / 1e6 # get area of each range polygon for each species project to mollweide to avoid distortion of relative size
-
-  range_km <- range %>%
-    mutate(a = areas) %>%
-    group_by(sisid) %>%
-    summarise(range_size = sum(a), .groups = "drop") # sum areas of all ranges for each species to get total range size
-
-  # define migratory status------------------------
-
-  status_df <- range %>%
-    distinct(sisid, species)
-  summarise(res = any(seasonal == 1), mig == any(seasonal %in% 2:4), .groups = "drop") %>%
-    mutate(aoh_status == case_when(
-      res & mig ~ "partial_migrant", # species with resident and non-resident range = partial migrant
-      res ~ "strict_resident", # species with only non-resident range = strict migrants
-      TRUE ~ "strict_migrant"
-    )) %>%
-    select(-res, -mig) %>%
-    left_join(range_km, by = "sisid") # join range_size onto species
-
-
-  # for global analysis, extract latitude based on 10% of range being within tropic of cancer (25 degrees N) or tropic of capricorn (25 degrees S)
-  # better captures tropical migrants (reflects strong split in climate variability expected to drive seasonal migrations, so especially important for climate change analysis (Eyres et al 2020))--------------------
-
-  # get bounding box from tropic of capricorn to tropic of cancer
-  # bb_tropics <- st_as_sfc(
-  # st_bbox(c(xmin = -180, ymin = -23.44, xmax = 180, ymax = 23.44), crs = 4326)) %>%
-  # st_segmentize(dfMaxLength = 0.5)  %>%  #resolution of 0.5 degrees (approx 50km2)
-  # st_transform("ESRI:54009") # project to mollweide to avoid size distortion when calculating area
-
-  # species_prop <- areas  %>%
-  # group_by(sisid, species) %>%
-  # trop_area = as.numeric(st_intersection(areas, tropics_box))),
-  # prop_tropical = tidyr::replace_na(trop_area / total_area, 0), #get proportion of area that is within tropical latitiudes
-  # climate_zone = case_when(
-  # prop_tropical >= 0.1 ~ "Tropical", # generous 10% range overlap threshold for a migrant being labelled as tropical
-  # prop_tropical < 0.1 ~ "Temperate" )  %>%
-  # st_drop_geometry()  %>%
-  # select(sisid, species, prop_tropical, climate_zone)
-
-  # join temperature or latitudinal category onto status and range size df
-  # status_df <- status_df %>%
-  # left_join(species_prop, by = "sisid", "species")
-
-  # maybe also hemisphere from Bellve et al (2026)
-
-  # note for global analysis may want to add an effect of hemisphere (noting cases where cross both hemispheres e.g. Eyres et al., 2020)- could add from Bellve et al 2026()
-
-
-  # Rows x species x monthly presence
-  month_pres <- range %>%
-    distinct(sisid, species, seasonal)
+month_pres <- mig_range %>%
+  distinct(sisid, species, seasonal) %>%
   cross_join(tibble(month = month_cols)) %>%
-    left_join(pheno_long, by = c("species", "month")) %>% # partial migrants will be treated as resident as a population is present in every month, same for when run per biome later-
-    ## Jk:Jk<- check this is the case
-    mutate(code = if_else(code == 4 & !species %in% pass_sp, 3, code)) %>%
-    # if species have passage phenology in Bellve et al (2026) but no passage range in birdlife, use non-breeding range for those months (estimates distribution for these months)
-    filter(seasonal == 1 | seasonal == code) %>% # resident polygons count in every month, non-resident polygons only count in a month if they match the phenology from Bellve et al (2026), partial migrants will be counted as present in every month?
-    mutate(season = unname(season_lookup[month])) %>% # assign each month to the seasons specified above.
-    distinct(sisid, species, seasonal)
+  left_join(pheno_bi, by = c("species", "month")) %>%
+  mutate(code = if_else(code == 4 & !species %in% pass_sp, 3, code)) %>% # for species with passage phenology but no passage range in birdlife, use non-breeding range for those months
+  filter(seasonal == 1 | seasonal == code) %>% # partial migrants are labelled as present year round to account for their resident populations being present all the time, although this will be addressed by the partial migrant status as a predictor variable
+  mutate(season = unname(season_lookup[month])) %>%
+  distinct(sisid, species, month, season) # species not present in a particular month have no rows for that month
 
-  # Check species omitted due to no phenology (or birdlife range matching phenology)
+# get number of months that each species is present for monthly transience analysis
+monthly_pres <- month_pres %>%
+  count(sisid, species, name = "n_month_year") %>%
+  # get yearly presence
+  year_pres() <- mig_range %>%
+  filter(sisid %in% month_pres$sisid) %>%
+  select(sisid, species, range_size, migratory_status)
 
-  lost <-
-    distinct(range, sisid, species) %>%
-    anti_join(month_pres, by = "species")
-
-
-  # rows x species x number of months present
-  year_pres <- month_pres %>%
-    count(month_pres, sisid, species, name = "n_month_year") %>% # get number of month columns for each species (i.e. yearly presence) and assign to column
-
-
-    # get seasonal presence- partial migrants will have duplicate rows with different seasonal presence so can either exclude them for seasonal and monthly analysis and only carry out with strict migrants/residents or run analysis treating partial migrants as residents and then as migrants
-    # same for monthly analysis
+# get seasonal presence
+season_pres <- month_pres %>%
+  count(sisid, species, season, name = "n_month_season") %>% # get number of months present in each season for testthat and potentially seasonal monthly analysis
+  complete(nesting(sisid, species), season = unique(season_lookup), fill = list(n_month_season = 0)) %>% # assign species absent from a season 0 as this is needed for testthat seasonal checks later
+  left_join(select(year_pres, sisid, species, range_size), by = c("sisid", "species"))
 
 
-    season_pres() <- month_pres %>%
-    count(sisid, species, season, name = "n_month_season") %>% # number of months present in season
-    complete(nesting(sisid, species), season = unique(season_lookup), fill = list(n_month_season = 0)) %>% # if a species is present in at least 1 month, it is counted as present in that season, with NA species x season combos filled in as 0
-    left_join(year_pres, by = c("sisid", "species")) %>% # join to annual presence
-    left_join(status_df, by = c("sisid", "species")) # join to migratory status
+# save RDS files
 
-  list(season = season_pres, lost = lost, aoh_dropped = aoh_dropped) # get list of species in seasonal csv, species lost due to no phenology in Bellve et al, and species lost due to no aoh_verfied range
-}
+# yearly presence
+saveRDS(year_pres, paste0(out_dir, "01_BI_yearly_presence.rds"))
 
+# seasonal presence (with transience)
+saveRDS(season_pres, paste0(out_dir, "01_BI_seasonal_presence.rds"))
 
-# add Dufour migratory distance based migration data for each species- this will work well once we extend globally------------------
-
-# they define strict migrant as species with disjunct breeding and non breeding ranges, residents as all populations having a year-round breeding range, and partial migrants as having a strict migrant and resident fraction
-# distance is based on short (travelling <2000km to wintering range), long (travelling >2000km to wintering range), and variable as species with both long and short-distance migrant populations
-# highlight that tropical migrant species or faculative migrants may not be well represented, as not often long distance (also see tropical migrant paper)
-# could change to better definition to capture these species (although seen nomadic species in eyres below)
-
-# rename mig to
-mig_map <- c(strict_mig = "strict_migrant", mixed = "partial_migrant", resident = "strict_resident")
-
-
-dufour <- dufour %>%
-  transmute(
-    species = str_replace_all(Sp.Scien.hbw, " ", "_"), # change to snake case to match aoh data
-    mig_dist = distance_4, dufour_status = unname(mig_map[strategy_3])
-  )
-
-# add eyres categories- finer scale, directional (disjunct breeding and non-breeding distributions, directional seasonal movements) vs dispersive (seasonal movements but unclear direction, often overlap of breeding and non-breeding range), nomadic (irregular movement, unclear seasonality )----------------------
-# breeding ranges derived from Copenhagen global avian distributional database, non-breeding ranges compiled to same resolution from extent‐of‐occurrence polygons, the GeoMiB database.
-# will be good for global scale analysis- can run on different definitions (aoh-range map defined, dufour, eyres i.e. a sensitivity analysis)
-
-eyres <- eyres %>%
-  transmute(species = str_replace_all(IOC3_1_Binomial, " ", "_")) %>% # check is in snake case or not
-  transmute(species = IOC3_1_Binomial, eyres_status = Migratory_status)
-
-# could use as filtering step here to only pick out spatially disjunct, seasonal species (directional migrants)- but will liekly just include in factor in model/trait space split later
-
-
-# join dufour and eyres categories to seasonal presence df
-add.status <- function(pres_df) {
-  pres_df$season %>%
-    left_join(dufour, by = "species") %>%
-    left_join(eyres, by = "species")
-}
-
-# check nas as will be ioc/birdlife mismatches
-```
-```{r}
-# call function
-pools_aoh <- make.pools(use_aoh = TRUE)
-
-season_status <- add.status(pools_aoh)
-
-
-# check preliminary species richness counts and migratory status matches
-
-length(unique(season_status$species)) # 219 species retained after aoh refinement
-
-length(unique(pools_aoh$aoh_dropped$species)) # range rows removed after aoh verification (40 range polygons lost)
-
-length(unique(pools_aoh$lost$species)) # species removed due to phenology or phenology-month match in Bellve et al 2026
-
-setdiff(range_tab$species, season_status$species) # 31 distinct species lost after aoh refinement, most marine species apart from Lagopus muta and Apus apus
-
-table(season_status$aoh_status, season_status$dufour_status, useNA = "ifany") # get match between dufour globally defined categories and my birdlife defined categories, should expect mismatch for BI species as some species disjunct ranges will be across multiple countries, not just in britain
-
-season_status %>%
-  filter(is.na(eyres_status)) %>%
-  .options()
-distinct(sisid, species) # will have to do taxonomic mismatching
-
-# save as dataframe in long format (species x season x yearly presence x seasonal presence x various migratory status typologies)
-saveRDS(season_status, paste0(out_dir, "seasonal_pools_all_BI.rds"))
-
-# quick sensitivity check making pools without aoh refinement (raw birdlife range)- should match number of species lost due to aoh refinement
-pools_bl <- make.pools(use_aoh = FALSE)
-season_status_bl <- add.status(pools_bl)
-
-setdiff(season_status_bl$species, season_status$species)
-
-# get overlap of aoh-refined range with birdlife ranges for all species in final birdlife ranges
-
-range_type_bl_sum <- range_all %>%
-  filter(range_sf %in% c(sisid, species)) %>%
-  mutate(seasonal_label = as.factor(seasonal,
-    levels = c(1, 2, 3, 4),
-    labels = c("resident", "breeding", "non-breeding", "passage")
-  )) %>%
-  group_by(seasonal_label) %>%
-  summarise(total_range_bl = sum(ext(vect(range_all)))) %>% # get aggregated seasonal range type extent of unrefined birdlife ranges
-  mutate(facet_title = paste0(season_label))
-.groups <- "drop"
-
-range_type_aoh_sum <- range_sf %>%
-  mutate(seasonal_label = as.factor(seasonal,
-    levels = c(1, 2, 3, 4),
-    labels = c("resident", "breeding", "non-breeding", "passage")
-  )) %>%
-  group_by(seasonal_label) %>%
-  summarise(total_range_aoh = sum(ext(vect(range_sf)))) %>% # get aggregated seasonal range type extent of aoh-refined birdlife ranges
-  mutate(facet_title = paste0(season_label))
-.groups <- "drop"
-
-
-# plot
-
-ggplot() +
-  geom_sf(data = land, fill = "grey92", color = "grey35", linewidth = 0.2) +
-  geom_sf(data = range_type_bl_sum, aes(fill = total_range_bl), alpha = 0.7, color = NA) +
-  geom_sf(data = range_type_aoh_sum, aes(fill = total_range_aoh), alpha = 0.7, color = NA) +
-  scale_fill_viridis_d(option = "D", guide = "none") +
-  facet_wrap(~facet_title, nrow = 4) +
-  theme_minimal() +
-  theme(
-    axis.text = element_blank(),
-    panel.grid = element_blank(),
-    strip.text = element_text(face = "bold")
-  )
+# monthly presence (with transience)
+saveRDS(monthly_pres, paste0(out_dir, "01_BI_monthly_presence.rds"))
 ```

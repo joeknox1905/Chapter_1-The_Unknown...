@@ -62,7 +62,7 @@ script 2. defining migratory status + taxonomic mismatching from mctavish
 - 1 for monthly presence analysis: sisid x species x n_month_year x range size x migratory status x eyres_status x dufour_status x phylogeny
 
 
-script 3. repeat processing as above for ecosystems split by biome, here the files will need to include a biome/functional group column and some sort of spatial autocorrelation reference
+script 3. repeat processing as above for ecosystems split by biome, here the files will need to include a biome/functional group column and some sort of spatial autocorrelation reference. global analysis will cut  straight to biome analysis
 
 models will be the same as above but no group level metrics will be run probably and spatial autocorrelation will be addded as a random effect + species and biome will be added in the core realms of: 
 
@@ -88,7 +88,16 @@ For global analysis, yearly, seasonal, and monthly will be split by biome (21 bi
 will generate the same files as above but this time for seasonal file, 8 seasons will be generated based on austral/boreal summer and winter etc (species that cross both latitudes will be included in all 8 seasons) and effect of temperate vs tropical will be added based on 10% of range in tropical threshold. 
 
 i.e. models will be something like
+
+#yearly analysis
+migratory status + dufour_dist_ + eyres_status + range_size + (1|phylogeny) + (1|species) + spatial autocorrelation + biome + latitudinal_status  ~ species-level disprity metric (distance to other group centroid, five nearest neighbour distance or distance to niche)
+
+#seasonal analysis (potentially with transience i.e. n_month_season filtering for n_month_season>0)
 migratory status + dufour_dist_ + eyres_status + season + range_size + (1|phylogeny) + (1|species) + spatial autocorrelation + biome + latitudinal_status  ~ species-level disprity metric (distance to other group centroid, five nearest neighbour distance or distance to niche)
+
+#transience analysis
+migratory status + dufour_dist_ + eyres_status + n_month_year + range_size + (1|phylogeny) + (1|species) + spatial autocorrelation + biome + latitudinal_status  ~ species-level disprity metric (distance to other group centroid, five nearest neighbour distance or distance to niche)
+
 
 here for global analysis (assuming dufour and my defintions of partial/strict/resident broadly align): 
 

@@ -1,4 +1,4 @@
-\begin{thebibliography}{93}
+\begin{thebibliography}{95}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -496,12 +496,20 @@ Alex~L. Pigot, Christopher~H. Trisos, and Joseph~A. Tobias.
 \newblock \doi{10.1098/rspb.2015.2013}.
 \newblock URL \url{https://doi.org/10.1098/rspb.2015.2013}.
 
-\bibitem[Pollock et~al.(2025)Pollock, Deakin, Chatar, Carmona, Rovinsky, Panagiotopoulou, Parker, Adams, Hocking, Donoghue, Rayfield, and Evans]{Pollock2025}
+\bibitem[Pollock et~al.(2025{\natexlab{a}})Pollock, Deakin, Chatar, Carmona, Rovinsky, Panagiotopoulou, Parker, Adams, Hocking, Donoghue, Rayfield, and Evans]{Pollock2025}
 Tahlia~I. Pollock, William~J. Deakin, Narimane Chatar, Pablo S.~Milla Carmona, Douglass~S. Rovinsky, Olga Panagiotopoulou, William~M.G. Parker, Justin~W. Adams, David~P. Hocking, Philip~C.J. Donoghue, Emily~J. Rayfield, and Alistair~R. Evans.
 \newblock Functional optimality underpins the repeated evolution of the extreme “saber-tooth” morphology.
-\newblock \emph{Current Biology}, 35, 2025.
+\newblock \emph{Current Biology}, 35, 2025{\natexlab{a}}.
 \newblock ISSN 18790445.
 \newblock \doi{10.1016/j.cub.2024.11.059}.
+
+\bibitem[Pollock et~al.(2025{\natexlab{b}})Pollock, Deakin, Chatar, {Milla Carmona}, Rovinsky, Panagiotopoulou, Parker, Adams, Hocking, Donoghue, Rayfield, and Evans]{POLLOCK2025455}
+Tahlia~I. Pollock, William~J. Deakin, Narimane Chatar, Pablo~S. {Milla Carmona}, Douglass~S. Rovinsky, Olga Panagiotopoulou, William~M.G. Parker, Justin~W. Adams, David~P. Hocking, Philip~C.J. Donoghue, Emily~J. Rayfield, and Alistair~R. Evans.
+\newblock Functional optimality underpins the repeated evolution of the extreme “saber-tooth” morphology.
+\newblock \emph{Current Biology}, 35\penalty0 (3):\penalty0 455--467.e6, 2025{\natexlab{b}}.
+\newblock ISSN 0960-9822.
+\newblock \doi{https://doi.org/10.1016/j.cub.2024.11.059}.
+\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0960982224016269}.
 
 \bibitem[Ponti et~al.(2020)Ponti, Arcones, Ferrer, and Vieites]{https://doi.org/10.1111/ibi.12784}
 Raquel Ponti, Angel Arcones, Xavier Ferrer, and David~R. Vieites.
@@ -600,6 +608,13 @@ Joseph~A. Tobias, Catherine Sheard, Alex~L. Pigot, Adam J.~M. Devenish, Jingyi Y
 \newblock \emph{Ecology Letters}, 25:\penalty0 581--597, 3 2022.
 \newblock ISSN 1461-023X.
 \newblock \doi{10.1111/ele.13898}.
+
+\bibitem[Tucker et~al.(2017)Tucker, Cadotte, Carvalho, Davies, Ferrier, Fritz, Grenyer, Helmus, Jin, Mooers, Pavoine, Purschke, Redding, Rosauer, Winter, and Mazel]{Tucker2017}
+Caroline~M. Tucker, Marc~W. Cadotte, Silvia~B. Carvalho, T.~Jonathan Davies, Simon Ferrier, Susanne~A. Fritz, Rich Grenyer, Matthew~R. Helmus, Lanna~S. Jin, Arne~O. Mooers, Sandrine Pavoine, Oliver Purschke, David~W. Redding, Dan~F. Rosauer, Marten Winter, and Florent Mazel.
+\newblock A guide to phylogenetic metrics for conservation, community ecology and macroecology.
+\newblock \emph{Biological Reviews}, 92:\penalty0 698--715, 5 2017.
+\newblock ISSN 1464-7931.
+\newblock \doi{10.1111/brv.12252}.
 
 \bibitem[{Vigués Jorba} et~al.(2025){Vigués Jorba}, Scherrer, Duchenne, Zellweger, Gossner, and Bollmann]{VIGUESJORBA2025113855}
 Jan {Vigués Jorba}, Daniel Scherrer, François Duchenne, Florian Zellweger, Martin~M. Gossner, and Kurt Bollmann.

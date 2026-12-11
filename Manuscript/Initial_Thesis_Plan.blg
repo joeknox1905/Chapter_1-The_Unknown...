@@ -4,45 +4,46 @@ The top-level auxiliary file: Initial_Thesis_Plan.aux
 The style file: plainnat.bst
 Database file #1: References/bibliography_chap1.bib
 Warning--I didn't find a database entry for "doi:10.1139/cjz-2013-0028"
-You've used 93 entries,
+Warning--I didn't find a database entry for "anand1994pattern"
+You've used 95 entries,
             2773 wiz_defined-function locations,
-            1302 strings with 40176 characters,
-and the built_in function-call counts, 78681 in all, are:
-= -- 6310
-> -- 8458
+            1317 strings with 41064 characters,
+and the built_in function-call counts, 80869 in all, are:
+= -- 6480
+> -- 8716
 < -- 19
-+ -- 2823
-- -- 2730
-* -- 8117
-:= -- 13182
-add.period$ -- 473
-call.type$ -- 93
-change.case$ -- 1188
-chr.to.int$ -- 93
-cite$ -- 186
-duplicate$ -- 1922
-empty$ -- 3575
-format.name$ -- 2847
-if$ -- 15503
-int.to.chr$ -- 1
++ -- 2910
+- -- 2814
+* -- 8357
+:= -- 13550
+add.period$ -- 484
+call.type$ -- 95
+change.case$ -- 1222
+chr.to.int$ -- 94
+cite$ -- 190
+duplicate$ -- 1964
+empty$ -- 3659
+format.name$ -- 2933
+if$ -- 15929
+int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 92
-newline$ -- 666
-num.names$ -- 372
-pop$ -- 2017
+missing$ -- 94
+newline$ -- 681
+num.names$ -- 380
+pop$ -- 2076
 preamble$ -- 1
-purify$ -- 1095
+purify$ -- 1127
 quote$ -- 0
-skip$ -- 2032
+skip$ -- 2080
 stack$ -- 0
-substring$ -- 1754
-swap$ -- 154
+substring$ -- 1809
+swap$ -- 159
 text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 1023
+type$ -- 1045
 warning$ -- 0
-while$ -- 352
+while$ -- 360
 width$ -- 0
-write$ -- 1600
-(There was 1 warning)
+write$ -- 1636
+(There were 2 warnings)

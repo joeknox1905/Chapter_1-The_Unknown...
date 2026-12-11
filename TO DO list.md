@@ -16,6 +16,7 @@ To do:
 tommorow:
 
 [] r york course- 9:30am, go through apply course missed today
+[] finish intro
 [] run assemblage pipeline- need to finish writing aoh map refinement and checks
 
 weekend:

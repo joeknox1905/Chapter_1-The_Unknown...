@@ -3,47 +3,40 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: Initial_Thesis_Plan.aux
 The style file: plainnat.bst
 Database file #1: References/bibliography_chap1.bib
-Repeated entry---line 1406 of file References/bibliography_chap1.bib
- : @article{PAN2026115347
- :                       ,
-I'm skipping whatever remains of this entry
-Repeated entry---line 1572 of file References/bibliography_chap1.bib
- : @article{https://doi.org/10.1002/ece3.71745
- :                                            ,
-I'm skipping whatever remains of this entry
+Warning--I didn't find a database entry for "doi:10.1139/cjz-2013-0028"
 You've used 93 entries,
             2773 wiz_defined-function locations,
-            1298 strings with 41506 characters,
-and the built_in function-call counts, 82019 in all, are:
-= -- 6508
-> -- 9070
-< -- 18
-+ -- 3027
-- -- 2934
-* -- 8519
-:= -- 13790
-add.period$ -- 474
+            1302 strings with 40176 characters,
+and the built_in function-call counts, 78681 in all, are:
+= -- 6310
+> -- 8458
+< -- 19
++ -- 2823
+- -- 2730
+* -- 8117
+:= -- 13182
+add.period$ -- 473
 call.type$ -- 93
-change.case$ -- 1256
+change.case$ -- 1188
 chr.to.int$ -- 93
 cite$ -- 186
-duplicate$ -- 1923
-empty$ -- 3567
-format.name$ -- 3049
-if$ -- 16099
+duplicate$ -- 1922
+empty$ -- 3575
+format.name$ -- 2847
+if$ -- 15503
 int.to.chr$ -- 1
 int.to.str$ -- 1
 missing$ -- 92
-newline$ -- 667
+newline$ -- 666
 num.names$ -- 372
-pop$ -- 2152
+pop$ -- 2017
 preamble$ -- 1
-purify$ -- 1163
+purify$ -- 1095
 quote$ -- 0
-skip$ -- 2097
+skip$ -- 2032
 stack$ -- 0
-substring$ -- 1733
-swap$ -- 155
+substring$ -- 1754
+swap$ -- 154
 text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 0
@@ -51,5 +44,5 @@ type$ -- 1023
 warning$ -- 0
 while$ -- 352
 width$ -- 0
-write$ -- 1602
-(There were 2 error messages)
+write$ -- 1600
+(There was 1 warning)

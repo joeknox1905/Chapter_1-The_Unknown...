@@ -16,12 +16,16 @@ To do:
 weekend:
 
 [] r stats course (get through what you can)
-[] any outstanding from above, research ethics lecture if have time
+[] aoh map verification?
 
-next week:
-[] taxonomy names with mctavish and join migratory status- start this next week
-[] finish r stats outstanding
-[]  run pca if have time
+
+next week and over christmas in general:
+[] thesis plan- priority
+[] aoh map verification- priority
+[] disprity workshop- priority
+
+[] taxonomy names with mctavish and join migratory status- start this next week, 
+[] run pca if have time - would be good if got this done over christmas with some preliminary dispraity metrics!
 
 [] run pca without ecoregions on final number (will join biomes later on when go global)
 [] complete thesis plan- will need to create some figures

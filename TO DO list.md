@@ -13,12 +13,6 @@ knitr::opts_chunk$set(echo = TRUE)
 
 To do:
 
-tommorow:
-
-[] r york course- 9:30am, go through apply course missed today
-[] finish intro
-[] run assemblage pipeline- need to finish writing aoh map refinement and checks
-
 weekend:
 
 [] r stats course (get through what you can)
@@ -63,7 +57,7 @@ script 1. processing aoh-verified birdlife ranges for seasonal, monthly and year
 - For britain and ireland, all of yearly, monthly and sesonal analysis will first be carried out on full britain and ireland assemblage- i.e. models in later analysis will be migratory status + dufour_dist_ + eyres_status + season + range_size + (1|phylogeny) ~ species-level disprity metric (distance to other group centroid, five nearest neighbour distance or distance to niche), group level metrics will be performed as initial runs). + checks
 - should create 3 files
 - 1 for yearly analysis: sisid x species x range size x migratory status x eyres_status x dufour_status
-- 1 for seasonal analysis: sisid x species x season x range size 
+- 1 for seasonal analysis: sisid x species x season x range size (will need to get species richness in each season and will use rarefaction here to account for species richness differences across seasons in disprity)
 - 1 for monthly presence analysis: sisid x species x n_month_year 
 
 script 2. defining migratory status + taxonomic mismatching from mctavish
@@ -76,7 +70,7 @@ script 2. defining migratory status + taxonomic mismatching from mctavish
 
 script 3. repeat processing as above for ecosystems split by biome, here the files will need to include a biome/functional group column and some sort of spatial autocorrelation reference. global analysis will cut  straight to biome analysis
 
-models will be the same as above but no group level metrics will be run probably and spatial autocorrelation will be addded as a random effect + species and biome will be added in the core realms of: 
+models will be the same as above but no group level metrics will be run probably and spatial autocorrelation will be addded as a random effect + species and biome (and species richness per biome to rarefy, for seasonal will need seasonal x biome groups, use sumDat, group_by (species, season, richness, turn into function, then add to table function)) will be added in the core realms of: 
 
 - terrestrial: T1 Tropical-subtropical forests biome, T2 Temperate-boreal forests and woodlands biome, T3 Shrublands and shrubby woodlands biome, T4 Savannas and grasslands biome, T5 Deserts and semi-deserts biome, T6 Polar/alpine (cryogenic) biome, T7 Intensive land-use biome.
 - freshwater
@@ -103,6 +97,7 @@ i.e. models will be something like
 
 #yearly analysis
 migratory status + dufour_dist_ + eyres_status + range_size + (1|phylogeny) + (1|species) + spatial autocorrelation + biome + latitudinal_status  ~ species-level disprity metric (distance to other group centroid, five nearest neighbour distance or distance to niche)
+
 
 #seasonal analysis (potentially with transience i.e. n_month_season filtering for n_month_season>0)
 migratory status + dufour_dist_ + eyres_status + season + range_size + (1|phylogeny) + (1|species) + spatial autocorrelation + biome + latitudinal_status  ~ species-level disprity metric (distance to other group centroid, five nearest neighbour distance or distance to niche)

@@ -1,0 +1,89 @@
+
+#non-biome yearly analysis
+
+phylo <- ape::read.nexus("http://paulbuerkner.com/data/phylo.nex")
+
+global or bi assemblage <- read.csv("assemblage.csv")
+
+head(data)- needs to have column phylo with species names matching phylogeny (i.e. use clements species names)
+
+#construct covariance matrix of species
+A <- ape::vcv.phylo(phylo) #  model covariance structure to ensure phylogenetic relationships between species are maintained
+  data = global or BI assemblage
+
+# glmm structure with brms()
+
+#distance from other group centroid 
+
+model <- brm(
+  dist_to_centroid ~ migratory_status + biome + spatial autocorrelation (lon/lat of biome or region/realm) + global range size (may effect specialisation/dispersal ability (traits)) + (1|gr(phylo, cov = A)), # phlyo object from clootls (Mctavish phylogenetic tree)
+  family = gaussian(),
+  data2 = list(A = A), #n.b. will need to deal priors
+
+  #repeat for nearest neighbours and niche distance
+
+  #will need season, (hemisphere for global) and biome effect (for biome)- maybe add abs(lat) to control for latitiude since migrants and residents differ- but biomes mostly account for this so this is probably ok
+
+  # summary 
+
+  # note will need to add effect of season and number of months present in season for seasonal analysis and effect of n_months present for yearly transience analysis
+
+#plot all factors in model
+plot(model, N = 2, ask = FALSE)
+
+#plot only non-random predictors
+plot(conditional_effects(model), points = TRUE)
+
+#compute phylogenetic effect
+hyp <- "sd_phylo__Intercept^2 / (sd_phylo__Intercept^2 + sigma^2) = 0" #null hypotheis is that phylogenetic signal =0
+
+hyp <- hypothesis(model, hyp, class = NULL))
+
+#estimate returned is phylogenetic signal  (𝜆, intra-class correlation (ICC))
+
+#plot model
+
+plot(hyp)
+
+
+#non-biome seasonal analysis and biome analysis
+
+#n.b. migratory status will based on global range maps, not range in biome (as otherwise would differ for each biome and can't compute a mean for this, which means local migratory status is not accounted for)
+ 
+
+data (global or bi assemblage) <- read.csv("assemblage.csv")
+
+
+head(data) #get mean of covariance matrix for each species to account for repeat species across biomes.
+
+#construct covariance matrix of species
+A <- ape::vcv.phylo(phylo) #  model covariance structure to ensure phylogenetic relationships between species are maintained
+
+
+model <- brm(
+ dist_to_centroid ~ migratory_status (this would differ for each biome if range defined per biome, so will need to define globally) + biome + global range size (may effect specialisation/dispersal ability (traits)) + spatial autocorrelation (lon/lat of biome or region/realm)  + (1|gr(phylo, cov = A)) + (1|species), #phylogenetic error accounts for  species effect in phylogeny but also need species-level intercept to account for other variability e.g. niche that species explains independent of phylogeny
+  data = dat,
+  family = gaussian(),
+  data2 = list(A = A) #n.b. will need to deal with priors
+
+  summary(model)
+
+
+#plot all factors in model
+plot(model, N = 2, ask = FALSE)
+
+#plot only non-random predictors
+plot(conditional-effects(model), points = TRUE)
+
+#compute phylogenetic effect
+hyp <- "sd_phylo__Intercept^2 / (sd_phylo__Intercept^2 + sigma^2) = 0" #null hypotheis is that phylogenetic signal =0
+
+hyp <- hypothesis(model, hyp, class = NULL))
+
+#estimate returned is phylogenetic signal  (𝜆, intra-class correlation (ICC))
+
+#plot model
+
+plot(hyp)
+
+

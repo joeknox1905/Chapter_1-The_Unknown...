@@ -231,8 +231,6 @@ pheno_bi <- pheno_df %>%
 filter(species == "Dendrocopos_hyperythrus") # not in britain and ireland
 
 
-# for global analysis, monthly analysis will be split by biome and month presence so these species will use northern hemisphere phenology if biome/ecoregion is in northern hemisphere and southern hemisphere phenology (row 2) if biome/ecoregion is in southern hemisphere.
-
 # check which migrants (with non-seasonal range maps in birdlife) have no phenology Bellve et al. (2026) so will be dropped from analysis
 no_pheno <- assemblage %>%
   st_drop_geometry() %>%

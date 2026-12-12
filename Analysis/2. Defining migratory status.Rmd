@@ -1,0 +1,7 @@
+## Migratory status is defined by range type, dufour and eyres (to account for more nuance in migratory status) and the species not biome level
+## this does not account for local patterns but unfortunately local patterns are hard to characterise- originally was going to define by migratory status but biome but this does not work as such variability cannot be modelled within species (i.e. via mean) and many biomes intersect multiple hemispheres
+# and migratory status may differ across hemispheres for some species 
+
+# for global analysis, monthly analysis will be split by biome and month presence so these species and migrant phenologies sometimes differ in 
+# north and southern hemisphere, so each species will get two rows- species x hemisphere x biome (x season), disprity metrics will be computed by hemisphere x biome (x season)
+# with hemisphere as a fixed effect

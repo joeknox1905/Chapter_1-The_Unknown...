@@ -1,4 +1,14 @@
-## This script refines species ranges from Birdlife International using area of habitat maps (AOH maps)
+
+# functional group rasters are aggregated to biomes (21), rather than functional group (approx 76) due to the global nature of the analysis for easier interpretation
+# although could do functional groups just for the UK
+
+# for global analysis, monthly analysis will be split by biome and month presence so these species and migrant phenologies sometimes differ in 
+# north and southern hemisphere, so each species will get two rows- species x hemisphere x biome (xseason), disprity metrics will be computed by hemisphere x biome (x season)
+# with hemisphere as a fixed effect- this means season can be called austral and boreal summer respectively- equatorial band could also be done for wet/vs season
+
+
+
+## Verification checks with aoh maps are as follows: using area of habitat maps (AOH maps)
 #AOH maps from Birdlife International, building on (Lumbierres et al., 2022): "the distribution of a species within its range, refined by habitat suitability" (Bridge et al., 2019). These rasters are created from habitat (Copernicus landcover product at 100m res and World Behrmann cylindrical equal-area projection (ESRI:54017); Buchhorn et al., 2020 Lumierres et al., 2021; Dahal et al., 2022) and elevation suitability (upper and lower altitudinal limits using global digital elevation model EarthEnv-DEM90 at 90m resolution, Robinson et al., 2014) for each species. Non-breeding (resident, non-breeding, uncertain seasonal occurrence and missing range data) and breeding maps (resident, breeding, uncertain seasonal occurrence and missing range data) are used for migratory species (all full and altitudinal migrants but not nomads or species with unknown migratory status), whilst a single resident range map (resident, breeding, non-breeding, passage, uncertain seasonal occurrence and missing range data) is used for residents. Maps were validated by comparing proportion of grid cells inside the range map retained in the AOH map following Dahal et al., (2021).
 # The idea is to create a script that is reproducivble and scalable to other regions globally
 # Using AOH maps is also reproducible for mammals (5481 species) but these are all mapped with a single resident range so seasonality will be harder to determine, will probably just need to use migratory status lists for each continent and may not be able to resolve monthly, just in terms of the annual traitspace (Lumbierres et al., 2022)
@@ -9,7 +19,7 @@
 #this also accounts for cases where a resident may have a single non-redient range map in birdlife that describes their year-round distribution 
 #For the area of habitat refinement, if at least 1km2 (sum of grid cells, essentially equivalent to one grid cell) of the non-breeding and breeding aoh map range (migratory species) or resident range (resident species) intersects the ecoregion and the aoh range map can verify the birdlife range map then, the species is counted is present in the ecoregion.
 
-#Verification checks with aoh maps are as follows:
+
 
 # for residents, resident aoh maps encompass non-breeding, breeding, resident and passage ranges i.e. the full the annual cycle, so all range from Birdlife is verified in the ecoregion and will be included, which is not strictly necessary but accounts for any cases where a species is a resident in the aoh maps but has non-breeding range in birdlife (migratory). 
 #For migratory species, non-breeding and breeding maps only encompass resident + non-breeding and breeding ranges respectively and not passage ranges.
@@ -34,7 +44,6 @@ library(stringr)
 library(exactextractr)
 library(xtable)
 library(furrr) # for running more cores
-library(readxl)
 ```
 
 
@@ -69,8 +78,7 @@ min_months <- 1 # a species must be present in at least 1 month in a season to b
 pheno_long <- read.csv("./Data/Processed/seasonal_range_codes_by_month_all_species.csv")
 
 # seasonal ranges for all species in Britain and Ireland ecoregions
-
-range_all <- st_read(paste0("./Data/Processed/range_all.gpkg"), quiet = TRUE)
+range_all <- readRDS("./Data/Processed/range_ecoregions_km2.rds")
 
 # ecoregion shapefile clipped to Britain and Ireland bounding box
 eco_land <- readRDS("./Data/Processed/eco_land.rds")

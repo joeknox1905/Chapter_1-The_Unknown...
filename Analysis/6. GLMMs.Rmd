@@ -20,13 +20,30 @@ model <- brm(
   family = gaussian(),
   data2 = list(A = A), #n.b. will need to deal priors
 
+  # n.b. will probably also want to have models with interactive terms i.e. because ecoregion and season likely interact with migratory status
+
+  migratory status * ecoregion + migratory status * season or migratory status * ecoregion * season
+
+  # note will need to add effect of season and number of months present in season for seasonal analysis and effect of n_months present for yearly transience analysis
+
+# this depends on the hypothesis- i.e. for ecoregions we can assume that the mean distance to the centroid will differ between biomes and seasons (additive effects) but will the distribution differ i.e. the spread/regularity/position of species (probably because biomes and the resource types available will effect the traits of migrants (and residents) present (i.e. their niche) and this will necessitate different clustering according to different trait combinations, so will probably use interactive terms)? 
+
+can also do this:
+
+dist to centroid~ (mig status + biome)^2  
+
+and maybe season - as this will again effect the resource specialisations/traits of migrants vs residents e.g. in winter migrants maybe more frugivourous and thus have different beak shape than summer migrants
+#BUT also all biomes/seasons likely have resident communities that are more generalist so potentially the distances to the resident centroid will not differ by biome/season but the distribution will i.e. effect of interactive term.
+
+  # summary 
+
   #repeat for nearest neighbours and niche distance
 
   #will need season, (hemisphere for global) and biome effect (for biome)- maybe add abs(lat) to control for latitiude since migrants and residents differ- but biomes mostly account for this so this is probably ok
 
-  # summary 
 
-  # note will need to add effect of season and number of months present in season for seasonal analysis and effect of n_months present for yearly transience analysis
+  
+
 
 #plot all factors in model
 plot(model, N = 2, ask = FALSE)

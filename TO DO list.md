@@ -15,20 +15,17 @@ To do:
 
 weekend:
 
-[] r stats course (get through what you can)
-[] aoh map verification?
-
 
 next week and over christmas in general:
 [] thesis plan- priority
+[] r stats course (only self-reflection)
 [] aoh map verification- priority
 [] disprity workshop- priority
 
 [] taxonomy names with mctavish and join migratory status- start this next week, 
 [] run pca if have time - would be good if got this done over christmas with some preliminary dispraity metrics!
 
-[] run pca without ecoregions on final number (will join biomes later on when go global)
-[] complete thesis plan- will need to create some figures
+
 [] run disprity metrics for non-biome analysis
 [] help caleb with workshop
 [] get raw traits and then plot correlations of each trait (extract family if want to do PGLS for raw trait correlations, but can also do after have got result from first anlysis about distributions to look at trait correlations once find distribuiton from reisdent/migrant centroid)- or can do after and get from literature when have disprity as a distribution e.g. subsets of each quantile of the distribution against traits (histograms or as violin plots)

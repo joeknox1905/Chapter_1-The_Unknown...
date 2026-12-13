@@ -26,9 +26,9 @@ next week and over christmas in general:
 [] run pca if have time - would be good if got this done over christmas with some preliminary dispraity metrics!
 
 
-[] run disprity metrics for non-biome analysis, do dist to centroid and functional unqiueness first- will need to characterise niches based on Avoniche and migrant niches of interest, frugivory, insectivory and aquatic could be good based on literature but also look at which species are most unique and see their niches. (both residents and migrants)
-[] get raw traits and then plot correlations of each trait (extract family if want to do PGLS for raw trait correlations, but can also do after have got result from first anlysis about distributions to look at trait correlations once find distribuiton from reisdent/migrant centroid)- or can do after and get from literature when have disprity as a distribution e.g. subsets of each quantile of the distribution against traits (histograms or as violin plots)
-[] start analyses
+[] run disprity metrics for non-biome analysis, do dist to centroid and functional unqiueness first- will need to characterise niches based on Avoniche and migrant niches of interest, frugivory, insectivory and aquatic could be good based on literature but also look at which species are most unique and see their niches. (both residents and migrants)- plot disprity as a histrogram  for each group which is probbaly easier to interpret
+[] or can do after and get from literature when have disprity as a distribution e.g. subsets of each quantile of the distribution against traits (histograms or as violin plots)
+[] get niche data and assign to PCA- ask Thomas about how best to characterise niche (ellipsoid regression line thing?)
 [] run models of migratory status against species-level disprity metrics with PGLS (brms package, glm)
 
 

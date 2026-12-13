@@ -6,6 +6,8 @@
 - note range maps do not account for cases where residents are augmented by migratory populations during breeding season i.e. cases where species are partial migrants with resdient and migrant populations in the same locations (as opposed to different locations, same issue as eyres et al)
 - I note that this is quite coarse scale, however, when grouped by biomes, the migratory status range-based definition will better account for partial migrants with differing status populations in different biomes.
 - The later defintions of migratory status (dufours and eyres also try to elucidate this)
+- I note Eyres et al., 2020 based range map inclusion for marine species if touching more than 5% of land grid cell which could be good but a) i havent gridded for non-biological utility reasons and b) i want to incoporate marine-terrestrial and marine-freshwater biomes (gadm boundaries may make up for this)
+- I also note that dufour used grid cells at 10 min resolution- high res, but again the grid cell issue is there
 
 ## Load packages
 

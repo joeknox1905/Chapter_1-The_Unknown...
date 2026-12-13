@@ -16,7 +16,7 @@ A <- ape::vcv.phylo(phylo) #  model covariance structure to ensure phylogenetic 
 #distance from other group centroid 
 
 model <- brm(
-  dist_to_centroid ~ migratory_status + biome + spatial autocorrelation (lon/lat of biome or region/realm) + global range size (may effect specialisation/dispersal ability (traits)) + (1|gr(phylo, cov = A)), # phlyo object from clootls (Mctavish phylogenetic tree)
+  dist_to_centroid ~ migratory_status + biome + spatial autocorrelation (lon/lat of biome or region/realm) + global range size (may effect specialisation/dispersal ability (traits, and positive relationship with seasonal niche overlap e.g. eyres et al 2020, figures with more generalism of species with larger range size)) + (1|gr(phylo, cov = A)), # phlyo object from clootls (Mctavish phylogenetic tree)
   family = gaussian(),
   data2 = list(A = A), #n.b. will need to deal priors
 

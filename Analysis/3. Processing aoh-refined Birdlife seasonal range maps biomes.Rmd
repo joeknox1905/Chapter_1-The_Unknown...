@@ -295,3 +295,119 @@ length(unique(pools_aoh$lost$species)) # range rows removed by phenology matchin
 saveRDS(pools_aoh$season, paste0(out_dir, "seasonal_ecoregion_pools_aoh.rds")) # seasonal
 ```
 
+#need to check the below, because also the above would work quitwe wll too probably
+
+
+aggregation to fucntional biomes----------------
+
+library(terra)
+library(dplyr)
+
+# 1. Unzip and list all functional group GeoTIFFs
+zip_path <- "Data/Raw/ecosystem_functional_groups.zip"
+unzip_dir <- "Data/Processed/efg_tifs"
+dir.create(unzip_dir, showWarnings = FALSE, recursive = TRUE)
+unzip(zip_path, exdir = unzip_dir)
+
+tif_files <- list.files(unzip_dir, pattern = "\\.tif$", full.names = TRUE, recursive = TRUE)
+
+# 2. Build a lookup table mapping each functional group (from filename/code) to its biome
+# Example: filenames like "T1.1_Tropical_flooded_forests.tif" -> code "T1.1" -> biome "T1_Tropical_forests"
+efg_lookup <- tibble(
+  file = tif_files,
+  efg_code = sub("_.*", "", basename(tif_files)),
+  biome = "Tropical_forests" # replace with your real biome mapping table (e.g., via left_join)
+)
+
+# 3. Combine all functional group rasters within each biome into one SpatRaster per biome
+biome_names <- unique(efg_lookup$biome)
+
+biome_rasters <- lapply(biome_names, function(b) {
+  b_files <- efg_lookup$file[efg_lookup$biome == b]
+  r_stack <- rast(b_files)
+  # Combine layers within the biome (max = present/highest score in any group in this biome)
+  r_biome <- app(r_stack, fun = "max", na.rm = TRUE)
+  names(r_biome) <- b
+  r_biome
+})
+names(biome_rasters) <- biome_names
+
+# Optional: combine into a multi-layer SpatRaster or save per biome
+biome_stack <- rast(biome_rasters)
+writeRaster(biome_stack, "Data/Processed/biomes_stack.tif", overwrite = TRUE)
+
+# will need to convert to sf to get intersection with birdlife ranges for clipping later, or just convert aggregated biomes to shapefile for clipping
+
+library(sf)
+
+# Example for one biome raster where value > 0 marks biome presence
+r_one <- biome_rasters[[1]]
+r_mask <- ifel(r_one > 0, 1, NA)
+poly_one <- as.polygons(r_mask, dissolve = TRUE) %>%
+  st_as_sf() %>%
+  mutate(biome = names(r_one))
+
+
+
+
+#phenology part for biomes-----------------
+
+library(dplyr)
+library(tidyr)
+
+# Assume `assemblage_biome` has columns:
+# sisid, species, biome, hemisphere, seasonal (1-4)
+# And `range_km` has columns: sisid, range_size
+# And `pheno_long` has columns: species, hemisphere, month, code
+
+# 1. Clean hemisphere-matched monthly phenology
+pheno_hemi <- pheno_long %>%
+  filter(!is.na(hemisphere), hemisphere %in% c("North", "South")) %>%
+  distinct(species, hemisphere, month, .keep_all = TRUE)
+
+# 2. Identify species with passage range globally (or per slice if preferred)
+pass_sp <- assemblage_biome %>%
+  filter(seasonal == 4) %>%
+  pull(species) %>%
+  unique()
+
+# 3. Compute migratory_status per biome (and hemisphere)
+mig_biome <- assemblage_biome %>%
+  group_by(sisid, species, biome, hemisphere) %>%
+  summarise(
+    res = any(seasonal == 1),
+    mig = any(seasonal %in% 2:4),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    migratory_status = case_when(
+      res & mig ~ "partial_migrant",
+      res ~ "strict_resident",
+      TRUE ~ "strict_migrant"
+    )
+  ) %>%
+  select(-res, -mig) %>%
+  left_join(range_km, by = "sisid")
+
+# 4. Monthly presence matched by species + hemisphere + month
+month_pres_biome <- assemblage_biome %>%
+  distinct(sisid, species, biome, hemisphere, seasonal) %>%
+  cross_join(tibble(month = month_cols)) %>%
+  left_join(pheno_hemi, by = c("species", "hemisphere", "month")) %>%
+  filter(!is.na(code)) %>%
+  mutate(
+    code = if_else(code == 4 & !species %in% pass_sp, 3L, as.integer(code))
+  ) %>%
+  filter(seasonal == 1L | seasonal == code) %>%
+  mutate(season = unname(season_lookup[month])) %>%
+  distinct(sisid, species, biome, hemisphere, month, season)
+
+# 5. Seasonal presence & month counts within each species x biome x hemisphere x season
+season_pres_biome <- month_pres_biome %>%
+  count(sisid, species, biome, hemisphere, season, name = "n_month_season") %>%
+  complete(
+    nesting(sisid, species, biome, hemisphere),
+    season = unique(unname(season_lookup)),
+    fill = list(n_month_season = 0L)
+  ) %>%
+  left_join(mig_biome, by = c("sisid", "species", "biome", "hemisphere"))

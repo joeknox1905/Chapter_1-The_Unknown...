@@ -1,4 +1,4 @@
-\begin{thebibliography}{95}
+\begin{thebibliography}{97}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -11,6 +11,18 @@ Bia~A. Almeida, Gabriela~M. Bochio, Larissa~C. Calsavara, Fernanda~C. Marques, a
 \newblock \emph{Ibis}, 165\penalty0 (3):\penalty0 986--997, 2023.
 \newblock \doi{https://doi.org/10.1111/ibi.13189}.
 \newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/ibi.13189}.
+
+\bibitem[Anand(1994)]{anand1994pattern}
+Madhur Anand.
+\newblock Pattern, process and mechanism-the fundamentals of scientific inquiry applied to vegetation science.
+\newblock \emph{Coenoses}, pages 81--92, 1994.
+
+\bibitem[Avidad et~al.(2025)Avidad, Clavero, and Viana]{Avidad2025}
+Pablo~M. Avidad, Miguel Clavero, and Duarte~S. Viana.
+\newblock Climate and land‐use change leading to niche expansion and shifts in birds.
+\newblock \emph{Journal of Biogeography}, 52:\penalty0 443--453, 2 2025.
+\newblock ISSN 0305-0270.
+\newblock \doi{10.1111/jbi.15045}.
 
 \bibitem[Bauer and Hoye(2014)]{Bauer2014}
 S.~Bauer and B.~J. Hoye.

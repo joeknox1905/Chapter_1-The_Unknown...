@@ -1,16 +1,37 @@
 
-\documentclass[11pt]{report}
+\documentclass[11pt,titlepage]{article}
+
+% Fonts and formatting
 \usepackage[T1]{fontenc}
-\usepackage[scaled=0.92]{helvet}
-\renewcommand{\familydefault}{\sfdefault} %sans-serif for Arial font
-\renewcommand{\thesection}{\arabic{section}} %remove 0 from section headers
-\renewcommand{\bibname}{References}
-\usepackage[onehalfspacing]{setspace} %set line width
-\usepackage[margin=2.5cm]{geometry} %set margins
-\usepackage{graphicx} %for image inclusion
-\usepackage{amsmath} % for mathematical notations
-\usepackage[authoryear]{natbib} %for organising references 
-\usepackage{hyperref} %for making references clickable
+\usepackage[scaled=0.92]{helvet} %need to change to arial
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[onehalfspacing]{setspace}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+
+% Figures and math notation
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+% Tables
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{caption}
+
+% References in harvard style, removing hyperlinks
+\usepackage[authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+% Format captions
+\captionsetup[table]{
+    position=top,
+    labelfont=bf,
+    labelsep=period,
+    singlelinecheck=false
+}
+
 
 %cover page
 \title{Initial Thesis Plan: How does Cyclical Change Impact Functional Diversity, Ecosystem Response and Resilience across Ecoregions?} 
@@ -48,7 +69,7 @@
 \noindent
 
 Biodiversity is a multi-dimensional and contextually-specific concept \citep{MCGILL2015104, Domisch2025}. 
-It's multiple facets can show similar or divergent patterns across spatio-temporal gradients, in response to environmental change and to protection measures \citep[e.g.,][]{Oliveira2016, Hhn2024, JARZYNA20231153, Parker2026, VIGUESJORBA2025113855}
+It's multiple facets can show similar or divergent patterns across spatio-temporal gradients, in response to environmental change and to protection measures (e.g., \citep{Oliveira2016, Hhn2024, JARZYNA20231153, Parker2026, VIGUESJORBA2025113855}).
 Despite this, biodiversity studies have historically been limited to taxonomic diversity (species richness) \citep{purvis2019global}.
 This is often decoupled from other dimensions of biodiversity, such as functional diveristy (the range and distribution of ecological roles represented by organisms within an ecosystem \citep{doi:10.1126/science.1060391, Petchey2006}) and phylogenetic diversity (the sum of the branches of the terminal nodes of a phylogenetic tree as a measure of the depth of evolutionary history within an assemblage \citep{FAITH19921}) \citep{article, VIGUESJORBA2025113855, Hhn2024, Yaxley2023, https://doi.org/10.1111/2041-210X.12735}. 
 Further, failing to consider dimensions of biodiversity beyond species richness biases and limits our understanding of biodiversity to a superficial level that disregards the interconnections of organisms and their interactions with the environment in a dynamic network \citep{LAURETO2015112}.
@@ -58,36 +79,36 @@ By characterising the variety of functional groups within an ecosystem (function
 Additionally, understanding the spread, regularity and clustering of functions within an ecosystem enables us to identify redundancy and complementarity effects, or to infer how species are paritioning or monopolising resources \citep{10.1098/rspb.2015.2013, Marino2025, https://doi.org/10.1002/ecog.07717}
 This is particularly important in this anthropogenic era, since ecological niche structure may buffer or amplify ecosystem disturbances, depending on the environmental context, scale, and level of observation \citep{doi:10.1073/pnas.2507870122, Germain2023, Mammola2021, Fischer2023, https://doi.org/10.1111/2041-210X.70179}.
 The versatility of functional diversity has been accelerated by the trait-based approach which, based on Hutchinson's n-dimensional hypervolume \citep{hutchinson1957population}, involves the approximation of ecological niche space through the ordination of intrinsic or extrinsic traits correlated with an organism's growth, reproduction and survival \citep{Violle2007, Blonder2018}.
-Such a framework has expanded the scale of functional diversity studies through the collation of near-global trait databases for most vertebrate taxa \citep[e.g.,][]{Tobias2022, Wilman2014, Oskyrko2024, Huang2023, Brosse2021}, paired with contextually specific metrics that characterise the size, density and position of species or groups in trait space \citep{Guillerme2020, Guillerme2025}.
-Providing semantics, uncertainty, incompleteness and bias in trait data is aqequately managed  \citep{Hortal2015,Dawson2021}, this enables comparisons of functional diversity across global environmental and latitudinal gradients \citep[e.g.,][]{https://doi.org/10.1111/ele.13905, Yaxley2023, Bellv2026}, and under projections of long-term anthropgenic change \citep[E.g.,][]{https://doi.org/10.1111/ele.13830, Loft2026}. 
+Such a framework has expanded the scale of functional diversity studies through the collation of near-global trait databases for most vertebrate taxa (e.g., \citep{Tobias2022, Wilman2014, Oskyrko2024, Huang2023, Brosse2021}), paired with contextually specific metrics that characterise the size, density and position of species or groups in trait space \citep{Guillerme2020, Guillerme2025}.
+Providing semantics, uncertainty, incompleteness and bias in trait data is aqequately managed  \citep{Hortal2015,Dawson2021}, this enables comparisons of functional diversity across global environmental and latitudinal gradients (e.g., \citep{https://doi.org/10.1111/ele.13905, Yaxley2023, Bellv2026}), and under projections of long-term anthropgenic change (e.g., \citep{https://doi.org/10.1111/ele.13830, Loft2026}). 
 
 However a significant shortfall is that most studies focus on functional diversity as a static, rather than dynamic concept.
 Disregarding the 'spatio-temporal dimension', the variance in bioidiversity across space and time, is reductive and deviates from biological realism \citep{MCGILL2015104, Domisch2025}.
 It constrains our understanding of how species interactions and niche paritioning are altered by abundance and richness changes across temporal cycles \citep{Bauer2014}.
 In particular, the impact of cyclical changes (hereby defined as recurring or rythmic patterns of species presence or activity) on functional diversity is underexplored.
 When seasons change and day turns to night, species composition and functional distributions shift with migration, hibernation, and changes in activity period.
-These cyclical shifts can be substantial, for example long-distance bird migrations \cite{Bauer2014, Eyres2017}.
-Alternatively, changes can occur at fine, species-specific scales for example, breeding migrations in amphibians, torpor bouts in mammals, or nomadic and altitudinal migrations in birds \citep{doi:10.1139/cjz-2013-0028, https://doi.org/10.1111/gcb.70659, Eyres2017}.
+These cyclical shifts can be substantial, for example long-distance bird migrations \citep{Bauer2014, Eyres2017}.
+Alternatively, changes can occur at fine, species-specific scales for example, breeding migrations in amphibians, torpor bouts in mammals, or nomadic and altitudinal migrations in birds \citep{Sinsch2014, https://doi.org/10.1111/gcb.70659, Eyres2017}.
 Thus, the contribution of cyclical species to ecosystem functioning, stability and resilience is likely to be considerable, particularly in the Northern hemisphere, where seasonal migration and hibernation are common modes of life history \citep{https://doi.org/10.1111/gcb.70659, 10.1098/rspb.2022.1105}.
 
-The majority of studies addressing cyclical change, have focused on seasonal or latitudinal gradients in functional diversity, driven by avian migration \citep[e.g.,][]{Keyser2024,JARZYNA20231153,Oliveira2023}. 
+The majority of studies addressing cyclical change, have focused on seasonal or latitudinal gradients in functional diversity, driven by avian migration (e.g., \citep{Keyser2024,JARZYNA20231153,Oliveira2023}). 
 For example, \citet{Keyser2024} found that seasonal species turnover results in the denser packing of avian niche space, but at high latitudes species accumlate in new niches. 
 Seasonal variability in functional diversity has also been described in Yangtze river fish communities, whereby migratory species expand ecological niche space in spring and summer but not autumn and winter \citep{Li2025}.
 Such studies suggest that where and when migration is widely prevalent, migrants may contribute unique functions to resident communities, representing novel ecosystem services or ecological interactions.
 Moreover, some evidence suggests that migrants can be ecological specialists \citep{JARZYNA20231153, Bellv2026}, with implications for migrants as keystone species or niche optimalists \citep[see][]{Pollock2025}.
 For example, temperate and boreal migrants that track seasonal resource peaks often possess specialist diet types or narrower climatic tolerances \citep{Zurell2018, Eyres2020, Bellv2026, https://doi.org/10.1111/1365-2435.14097}, but see \citep{Gmez2016}. 
 Further, across the avian phylogeny, large hand wing indexes, body mass and, more tenuously, beak shape have been found to correlate with flight effiency and dispersal ability, likely shaping the ecosystem services that migrants provide \citep{Sheard2020,Weeks2022, Rebollo2026}.
-In contrast, residents tend to show more generalist traits, potentially conferring them greater niche plasticity and allowing them to switch their diets between seasons in accordance with resource abundance \cite{Bellv2026, https://doi.org/10.1111/ibi.13189}.
+In contrast, residents tend to show more generalist traits, potentially conferring them greater niche plasticity and allowing them to switch their diets between seasons in accordance with resource abundance \citep{Bellv2026, https://doi.org/10.1111/ibi.13189}.
 Thus, although migrants may be less adaptable, they likely provide unique and complementary ecosystem services to resident communities across the annual cycle.
 
 Despite this, there remains high uncertainty in how migration impacts functional diveristy and ecosystem functioning.
 For example, functional specialisation may differ by migratory distance in birds, with long-distance and dispersive migrants with disjunct non-breeding and breeding ranges \cite[see][]{Eyres2017} potentially exhibiting more generalist traits than short distance migrants, allowing them to tolerate wider climatic ranges, and exploit a greater variety of habitats and resource types across their range \citep{JARZYNA20231153, https://doi.org/10.1111/oik.02276, https://doi.org/10.1111/jbi.13700,https://doi.org/10.1111/jbi.13700, https://doi.org/10.1111/ibi.12784}, but see \citep{https://doi.org/10.1002/ecy.2428}.
 This variation is little explored, with most studies disregarding the contribution of passage, partial, nomadic and altitudinal migrants for which seasonal movments are often population-specific, irregular or short-distance \citep{Eyres2017}, but see \citep{Lpez-Segoviano2025, HAASE2023100114}, despite the prevalence of such species \citep{Eyres2017, 10.1642/AUK-16-228.1, https://doi.org/10.1111/geb.70104}.
 Whether such small-scale movements or transient presences (in the case of a short-stay passage migrant) have significant impacts on functional turnover is unknown.
-Moreover, the consequences of migration for functional diversity tend to be habitat and season-specific or dependent on the functional traits studied [E.g.,][]\citep{Oliveira2023,PAN2026115347}.
+Moreover, the consequences of migration for functional diversity tend to be habitat and season-specific or dependent on the functional traits studied (e.g., \citep{Oliveira2023,PAN2026115347}).
 For example, aquatic and wetland migrants with probing or frugivorous foraging modes, necessitating long or wide beaks may be especially important for regulating services such as nutrient cycling and waste clearance \citep{Oliveira2023, PAN2026115347}.
 Whilst, in seasonal environments, many frugivorous species may migrate to warmer climates where fruit and seeds are more abundant, thus reducing the representation of scavenging, plucking and gleaning foraging modes and ecosystem services such as seed dispersal in winter \citep{https://doi.org/10.1111/ibi.13189,https://doi.org/10.1111/geb.70197}.
-Further, it is important to note that where migrants possess similar functional traits to residents [e.g.,][] \citep{https://doi.org/10.1002/ecog.07717}, they are not necessarily functionally redundant \citep{Fischer2023}.
+Further, it is important to note that where migrants possess similar functional traits to residents (e.g., \citep{https://doi.org/10.1002/ecog.07717}), they are not necessarily functionally redundant \citep{Fischer2023}.
 Migrants and residents may differ in their functional contributions through fine-scale niche partitioning or temporal partitioning, which may shift ecosystem interactions across time and space \citep{https://doi.org/10.1111/1365-2656.70285,Keyser2024}.
 Alternatively, where migrants congregate at stop-over sites they may monopolise resources or negatively impact resident ecosystem service provisioning, depending on the duration of their stay \citep{https://doi.org/10.1002/ecog.07717}.
 Therefore, the contribution of migrants to resident communities is likely to be complex, with consequences for co-existence, ecosystem stability and resilience \citep{GOMESGONCALVES2024108818, Weeks2026}.
@@ -116,11 +137,11 @@ This is essential as many cyclical species are highly threatened.
 Over half of migratory birds globally are facing population declines \citep{Marra2026} and protection measures fall short, likely due to inadequate assessments of threat status for species with non-static distributions or uncertain seasonal presence \citep{Zurell2018, Marra2026}.
 Threats to migratory species include habitat loss, collison risk, climate change and invasive species and  vary across flyways, migratory status types, seasonal ranges and latitude \citep{Wilcove2008, Marra2026, 10.1098/rspb.2026.0161}.
 In response to climate change, most temperate migrants will experience warming temperatures and earlier springs, which could result in northerly range expansions or earlier breeding migrations \citep{Ockendon2013, Kendon2025, Kalusche2026}.
-Nevertheless, \citet{Avidad2025} dispersal ability and migration does not necessarily translate to the ability of species to track their niche or to adapt to changing conditions across their expanded range under global change \cite{Avidad2025}.
-Additionally, species facing physiological or geographic constraints, or habitat specialists may fail to adapt to global change \cite{Avidad2025,https://doi.org/10.1111/oik.02276}.
+Nevertheless, \citet{Avidad2025} suggest that dispersal ability and migration do not necessarily translate to the ability of species to track their niche or to adapt to changing conditions across their expanded range under global change.
+Additionally, species facing physiological or geographic constraints, or habitat specialists may fail to adapt to global change \citep{Avidad2025,https://doi.org/10.1111/oik.02276}.
 For example, under warming temperatures, altitudinal migrants at the upper edge of their altitudinal range may face dispersal bottlenecks as they are geographically constrained by the ability to expand their range upslope, resulting in local population extirpations \citep{HAASE2023100114}.
 Further, species may face 'ecological traps' in which evolutionary constraints restrict their ability to shift their phenology, resulting in phenological mismatch \citep{https://doi.org/10.1111/mam.12346}.
-This could be the case for seasonal hibernators, although there is evidence of some plasticity in these species \citep[e.g. European hedgehogs][]{CRAWFORD2025104186, https://doi.org/10.1111/gcb.70659}.
+This could be the case for seasonal hibernators, although there is evidence of some plasticity in these species (e.g., European hedgehogs \citep{CRAWFORD2025104186}) \citep{https://doi.org/10.1111/gcb.70659}.
 Range expansion or phenological mismatch could promote functional homogenisation across seasons and increased competitive interactions with sedentary or non-hibernating species, accelerating ecosystem degradation through over-dominance effects.
 Furthermore, Daily cyclical species also face substantial risk.
 For example, nocturnal species are facing faster warming temperatures than diurnal species and unique threats such as artifical lighting \citep{Gaston2019, https://doi.org/10.1111/gcb.15336}.
@@ -137,7 +158,7 @@ From the the above, four key knowledge gaps emerge, each of which will form a ke
 \begin{itemize}
 
 \item 1. How does cyclical change across annual and seasonal cycles (hereby, migration) impact ecosystem functioning, and at what spatio-temporal granularity are such impacts discernible?
-\item 2. How does cyclical change impact ecosystem functioning (hereby, activity period)?
+\item 2. How does cyclical change across the diel cycle impact ecosystem functioning (hereby, activity period)?
 \item 3. How do the impacts of cyclical change on ecosystem functioning vary across taxa
 \item 4. How do the impacts of cyclical change on ecosytem functioning shift under global change
 
@@ -158,18 +179,83 @@ In this case, 'impact' on ecosystem functioning will be assessed through the fun
 Following \citet{Tucker2017} and \citet{Guillerme2025}, these facets will encompass two levels, alpha diversity and beta diversity, addressing variability within groups (migratory status or activity period) and between groups across time (seasonal and monthly presence) and space (latitude and biomes) \citep[also see][]{MCGILL2015104}.
 For each aim (process), the same metrics will be used to enable cross-comparison and continuity across chapters.
 Functional uniqueness will be encompassed by two metrics (patterns) measured at the species-level: distance from the centroid of the non-cyclical group (in the case of aim 1) or other cyclical group (aim 2) and distance from the five nearest neighbours \citep[functional isolation, see][]{Marino2025}.
-Secondly, in opposition to the Hutchonsian niche concept based on the essential niche of a species \cite{Blonder2018}, to determine functional specialisation, the realised niche of each species will be approximated by adapting the concept of functional optimality developed by \citet{POLLOCK2025455} for paleobiology studies.
-Given information on foraging niche is now widely available \citep[e.g., Gavin's beak dataset][]{https://doi.org/10.1111/geb.70197}, I will adapt this framework to determine the adaptive peak of each niche (preliminarily the midpoint of a regression line through an ordinated ellipsoid of all species within the niche).
-The distance of each species from this 'peak' will then be calculated, with a closer distance taken to mean that the species is more specialised to the niche.
+Secondly, in opposition to the Hutchonsian niche concept based on the essential niche of a species \citep{Blonder2018}, to determine functional specialisation, the realised niche of each species will be approximated by adapting the concept of functional optimality developed by \citet{POLLOCK2025455} for paleobiology studies.
+Given information on foraging niche is now widely available \citep[e.g., Gavin's beak dataset][]{https://doi.org/10.1111/geb.70197}, I will adapt this framework to determine the adaptive peak of each niche (preliminarily the midpoint of a regression line through an ellipsoid of all species traits within the niche along PC1 vs 2).
+The multivariate euclidean distance of each species from this 'peak' will then be calculated, with a closer distance taken to mean that the species is more specialised to the niche.
 This definition of the realised niche differs from that of previous macroecology studies \citep[e.g.][]{Avidad2025} in that intrinsic traits rather than abiotic conditions are used to estimate the relationship of each species to a given niche, providing a more direct link to fitness.
-Thus, whilst the functional unqiueness metrics resolves the regularity and density of cyclical species in trait space (i.e. the 'redundancy' of their functional contribution), the functional specialisation metric characterises the position of each species within trait space (i.e. what their functional contribution is)\cite{Guillerme2020,Mammola2021, Guillerme2020}.
+Thus, whilst the functional unqiueness metrics resolves the regularity and density of cyclical species in trait space (i.e. the 'redundancy' of their functional contribution), the functional specialisation metric characterises the position of each species within trait space (i.e. what their functional contribution is)\citep{Guillerme2020,Mammola2021, Guillerme2020}.
 The latter more directly links a species' trait composition to it's niche and thus the ecosystem services it may provide.
 
 
-table- pattern, process, mechanism table following \cite{Guillerme2025}
+\begin{table}[htbp]
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\caption{Mechanisms, processes and patterns underlying Aims 1--4, following the framework of \citet{anand1994pattern} and \citet{Guillerme2025}. All aims (mechanisms) assess functional contribution as the pattern of interest using the same three metrics (bottom) across the processes of either annual and seasonal (aim 1) cyclical change, daily (aim 2) cyclical change, both (aim 3), or both under global change (aim 4) . However, the first metric, 'distance to the other group centroid' will differ in the group each species is compared to (centroid comparison) depending on the aim. The other two metrics will be computed at the species level, either globally or for each biome.}
+\label{tab1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.9cm}}
+\toprule
+\textbf{Mechanism (Why)} & \textbf{Process (How)} & \textbf{Groups compared} & \textbf{Centroid reference} \\
+1. How does cyclical change across annual and seasonal cycles impact ecosystem functioning? &
+Functional turnover due to migration in birds &
+Migrants, residents &
+Other migratory status group \\
+\addlinespace
+2. How does cyclical change across the diel cycle impact ecosystem functioning? &
+Functional turnover due to activity period shifts in birds &
+Nocturnal, diurnal, cathemeral &
+Other diel groups \\
+\addlinespace
+3. How do the impacts of cyclical change on ecosystem functioning vary across taxa? &
+Functional turnover due to migration and activity period shifts in mammals &
+Migrants, residents; nocturnal, diurnal, cathemeral &
+Other migratory status and diel groups \\
+\addlinespace
+4. How do the impacts of cyclical change on ecosystem functioning shift under global change? &
+Functional turnover due to migration, activity period and distributional shifts in birds and mammals &
+As in aim 3; but under baseline vs.\ global change scenario(s) &
+Other migratory status and diel groups \\
+\midrule
+\multicolumn{4}{@{\hspace{4pt}}l}{\textbf{Patterns (What): metrics used for all aims}} \\
+Functional uniqueness & \multicolumn{3}{l}{Distance to the reference group centroid} \\
+ & \multicolumn{3}{l}{Five nearest-neighbour distance} \\
+Functional specialisation & \multicolumn{3}{p{10.2cm}}{\raggedright Multivariate Euclidean distance to the regression midpoint (PC1 vs.\ PC2) of each foraging niche's trait ellipsoid} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
 
 \section{Initial research plan}\label{sec3}
 
+
+
+\begin{table}[htbp]
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\addtolength{\extrarowheight}{2pt}
+\caption{Definitions and justifications for the categories of migratory status used. A range-based definition using BirdLife seasonal range maps is used to define partial versus strict migrants and residents. This will be defined at the global and biome scale in successive analyses. These definitions are then supplemented with global species-level migratory status definitions in two forms: distance-based definitions from \citet{https://doi.org/10.1111/jbi.13700}, and regularity and directionality-based definitions from \citet{Eyres2017} to better include short-distance migrants, seabirds with terrestrial range, altitudinal migrants and terrestrial-breeding seabirds. Nomadic migrants and those with unclear movements are omitted.}
+\label{tab2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.2cm}c>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Scale} & \textbf{Definition} & \textbf{Categories} & \textbf{Explanation} & \textbf{Used} & \textbf{Justification for use or omission} \\
+\midrule
+\multirow{3}{1.7cm}{Global and biome level} & \multirow{3}{2.0cm}{Seasonal-range map-based} & Strict migrant & Only BirdLife seasonal range polygons & Yes & Distinguishes partial from non-partial migrants; updates \citet{https://doi.org/10.1111/jbi.13700} definition to include species with overlapping seasonal ranges and the potential to isolate passage species which may show functional differences to other migrants \citep[e.g.][]{JARZYNA20231153}. \\
+ & & Partial migrant & Seasonal and resident BirdLife range polygons & Yes & Distinguishes partial migrants from strict migrants \citep{https://doi.org/10.1111/jbi.13700}; can be defined at the regional scale. \\
+ & & Resident & Only resident BirdLife range polygons & Yes & Extends to global scales \citep{Bellv2026}. \\
+\midrule
+\multirow{3}{1.7cm}{Global level} & \multirow{3}{2.0cm}{Distance-based \citep{https://doi.org/10.1111/jbi.13700}} & Long-distance migrant & Travels $>200\text{ km}$ to non-breeding range & Yes & Accounts for potential differences between short-distance and long-distance migrants and their functional traits or degree of specialisation \citep{https://doi.org/10.1111/oik.02276,JARZYNA20231153}. \\
+ & & Short-distance migrant & Travels $<200\text{ km}$ to non-breeding range & Yes & Accounts for potential differences between short distance and long distance migrants and their functional traits or degree of specialisation \citep{https://doi.org/10.1111/oik.02276,JARZYNA20231153}. \\
+ & & Variable-distance migrant & Populations carry out non-breeding migrations of varying distances & Yes & Accounts for intra-specific differences in migratory strategy. \\
+\midrule
+\multirow{4}{1.7cm}{Global level} & \multirow{4}{2.0cm}{Regularity and directionality-based \citep{Eyres2017}} & Directional migrant & Move seasonally in a clear direction & Yes & Accounts for clear latitudinal migrants \citep{Eyres2017}. \\
+ & & Dispersive migrants & Move seasonally but in no clear direction & Yes & Accounts for many seabirds (with terrestrial range) and altitudinal migrants \citep{Eyres2017, 10.1642/AUK-16-228.1}; but note dispersive migrants may not be well characterised by range maps \citep{Eyres2020}. \\
+ & & Nomadic migrants & Irregular or opportunistic movements with unclear seasonality & No & Movement is not predictable and may not be cyclical; range maps do not accurately capture these species \citep{Eyres2020}. \\
+ & & Unknown & Movements are unclear or not known & No & Not enough data to characterise migratory status. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 more text
 

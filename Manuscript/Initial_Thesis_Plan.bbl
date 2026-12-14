@@ -1,4 +1,4 @@
-\begin{thebibliography}{97}
+\begin{thebibliography}{98}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -585,6 +585,13 @@ Xu~Shi, Rohan~H. Clarke, Jeremy~S. Simmonds, Ailsa Kerswell, William Holden, Jas
 \newblock \doi{https://doi.org/10.1111/geb.70104}.
 \newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/geb.70104}.
 \newblock e70104 GEB-2025-0162.R2.
+
+\bibitem[Sinsch(2014)]{Sinsch2014}
+Ulrich Sinsch.
+\newblock Movement ecology of amphibians: from individual migratory behaviour to spatially structured populations in heterogeneous landscapes ,.
+\newblock \emph{Canadian Journal of Zoology}, 92:\penalty0 491--502, 6 2014.
+\newblock ISSN 0008-4301.
+\newblock \doi{10.1139/cjz-2013-0028}.
 
 \bibitem[Song et~al.(2025)Song, Liu, Liu, Li, Li, Lu, Zhou, and Yuan]{doi:10.1073/pnas.2507870122}
 Yan-Fang Song, Xiao-Long Liu, Jia-Jia Liu, Qing-Qing Li, Xian-Qi Li, Wen-Zhu Lu, Wei-Wei Zhou, and Zhi-Yong Yuan.

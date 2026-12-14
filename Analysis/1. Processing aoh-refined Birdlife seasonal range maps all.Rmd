@@ -40,7 +40,7 @@ sf_use_s2(FALSE) # use planar geometry (flat earth) to avoid self-intersection e
 
 
 presence_keep <- c(1, 2) # extant and probably extant species are retained in line with aoh maps
-origin_keep <- c(1, 2, 6) # native, reintroduced and assisted colonisation ranges are retained, introduced (will add fall back if decide to comapre later), vagrant and uncertain origin ranges are removed  in line with aoh maps
+origin_keep <- c(1, 2, 6) # native, reintroduced and assisted colonisation ranges are retained, introduced, vagrant and uncertain origin ranges are removed  in line with aoh maps
 seasonal_keep <- 1:4 # resident, breeding and non-breeding and passage range is kept, vagrant range where or range of uncertain seasonal presence is removed (n.b. aoh map makers include uncertain presence).
 
 
@@ -64,7 +64,7 @@ season_lookup <- c(
 
 save.tex <- function(df, caption, label, filename) {
   tab <- xtable(df, caption = caption, label = label, digits = 0)
-  print(tab, include.rownames = FALSE, booktabs = TRUE, file = paste0(tab_dir, filename))
+  print(tab, include.rownames = FALSE, booktabs = TRUE, file = file.path(tab_dir, filename))
 }
 ```
 ----------------------------------------------------------------------------------------------------
@@ -127,7 +127,12 @@ dropped_by_codes <- range_box %>%
   anti_join(distinct(st_drop_geometry(range_sf), sisid), by = "sisid")
 dropped_by_codes # 13 introduced/vagrant species are lost: monk and rose-ringed parakeets, ruddy, mandarin and muscovy ducks,  common, golden and reeve's pheasants; geese (canada, black swan, bar-headed, egyptian and snow). Otherwise would be dropped by aoh maps as can't be verified. WIll re-run analysis with species range maps as fallbacks later on.
 
-save.tex(dropped_by_codes, paste0(tab_dir, "Species ommitted due to origin and seasonal filters", "tab:incorrect_origin_season", "incorrect_origin_season.tex")) # note this is a coarse bounding box so may not be entirely accurate
+save.tex(
+  dropped_by_codes,
+  "Species omitted due to origin and seasonal filters",
+  "tab:incorrect_origin_season",
+  "incorrect_origin_season.tex"
+) # note this is a coarse bounding box so may not be entirely accurate
 
 # get range types for each species and change name to snake case
 ranges <- range_sf %>%
@@ -144,10 +149,14 @@ ranges_local <- st_crop(ranges_land, st_bbox(land))
 
 # get multipolygons that are self-intersecting (i.e. not valid) and make valid
 # note takes a long time
-valid_poly <- st_is_valid(ranges_local) # no invalid polygons
-if (!all(valid_poly)) {
-  ranges_local[!valid_poly, ] <- st_make_valid(range_local[!valid_poly, ])
-} # make valid
+if (!all(valid_poly)) { # none not valid
+  ranges_local[!valid_poly, ] <- st_make_valid(
+    ranges_local[!valid_poly, ]
+  )
+}
+
+# perform below if not valid
+# ranges_land <- ranges_local # make valid
 
 # make dataframe of species x seasonal range type
 assemblage <- ranges_land %>%
@@ -157,7 +166,7 @@ assemblage <- ranges_land %>%
 
 write.csv(assemblage, file.path(out_dir, "assemblage_BI.csv"), row.names = FALSE)
 
-length(unique(assemblage$species)) # 251
+length(unique(assemblage$species)) # 251 species
 ```
 
 ---------------------------------------------------------------------------
@@ -177,7 +186,7 @@ global_ranges <- vect(
 )
 
 # check validity
-valid_gpoly <- st_is_valid(global_ranges)
+valid_gpoly <- terra::is.valid(global_ranges)
 
 # get indexes to keep with correct seasonal presence/origin
 keep_idx <- global_ranges$presence %in% presence_keep &
@@ -220,6 +229,9 @@ pheno_long <- pheno_df %>%
   pivot_longer(all_of(month_cols), names_to = "month", values_to = "code") %>%
   select(species = species_rast, hemisphere, month, code)
 
+# filter for corner case of dendrocopos hyperthrus in global analysis - will need to choose which phenology to use for each hemisphere if not the same- may use migratory population (and non-altitidunal) phenology to account for partial migration
+pheno_long %>%
+  filter(species == "Dendrocopos_hyperythrus")
 
 # use pheno_bi for britain and ireland analysis, as only northern hemisphere species, for global analysis will use all (north if biome in north, south if biome in south (will need lon/lat)), note that Galerida cristata is labelled north, but has no southern phenology (probably because is a partial migrant with all resident range in south)
 pheno_bi <- pheno_df %>%
@@ -229,8 +241,6 @@ pheno_bi <- pheno_df %>%
   pivot_longer(all_of(month_cols), names_to = "month", values_to = "code") %>%
   select(species = species_rast, month, code)
 
-# filter for corner case of dendrocopos hyperthrus - will use migratory population (and non-altitidunal) phenology as otherwise will be dropped from analysis
-filter(species == "Dendrocopos_hyperythrus") # not in britain and ireland
 
 
 # check which migrants (with non-seasonal range maps in birdlife) have no phenology Bellve et al. (2026) so will be dropped from analysis
@@ -304,7 +314,7 @@ season_pres <- month_pres %>%
 
 season_pres %>%
   filter(n_month_season == 0) %>%
-  distinct(species) # 62 species out of 251 are not present in at least 1 season
+  distinct(species) # 62 species out of 251 species are not present in at least 1 season
 
 # save RDS files
 
@@ -320,12 +330,14 @@ saveRDS(monthly_pres, paste0(out_dir, "01_BI_monthly_presence.rds"))
 
 -------------------------------------------------------------------------------------------------------------------------
 #4. perform area of habitat map (AOH) sensitivity analysis by plotting overlap of suitable range onto birdlife seasonal ranges
+#and filtering out seabirds (each species is researched individually (using Birdlife datazone, BTO and RSPB) given importance of coastal habitats for biome analysis)
 -------------------------------------------------------------------------------------------------------------------------
 
 # note that passage range cannot be verified by any non-resident range is unlikely to have much coverage by birdlife ranges
 
+
 ```{r}
-# Find all AOH .tif maps matching our Britain & Ireland species
+# Find all AOH .tif maps matching Britain & Ireland species
 aoh_maps <- tibble(path = list.files(aoh_dir, pattern = "\\.tif$", recursive = TRUE, full.names = TRUE)) %>%
   mutate(
     m = str_match(
@@ -343,7 +355,10 @@ no_map <- assemblage %>%
   filter(!sisid %in% unique(aoh_maps$sisid)) %>%
   distinct(sisid, species)
 
-save_tex(no_map, "Species with no Area of Habitat Map", "tab:no_aoh_map", "no_map.tex")
+# 29 species all sea birds
+
+save.tex(no_map, "Species with no Area of Habitat Map", "tab:no_aoh_map", "no_map.tex")
+
 
 # Which AOH layers can verify each BirdLife seasonal range type
 range_comps <- tribble(
@@ -353,65 +368,69 @@ range_comps <- tribble(
   "nonbreeding", 1, "nonbreeding", 3
 )
 
-# Create a 5 km x 5 km grid matched to the AOH map projection
-grid <- rast(vect(st_transform(land_raw, crs(rast(aoh_maps$path[1])))), resolution = 5000)
-land_proj <- st_transform(land_raw, crs(grid))
+# Create a 5 km x 5 km grid and project grid and britain and ireland sf objects to CRS of aoh maps for easy visualisation
+grid <- rast(vect(st_transform(land, crs(rast(aoh_maps$path[1])))), resolution = 5000)
+land_proj <- st_transform(land, crs(grid))
 land_simple_proj <- st_transform(land_simple, crs(grid))
 
 season_names <- c("1" = "resident", "2" = "breeding", "3" = "non-breeding", "4" = "passage")
 
+# get overlap of seasonal range types for each species with britain and ireland land
 overlap_df <- lapply(names(season_names), function(s) {
   s_num <- as.numeric(s)
 
-  # 1. Paint full-resolution BirdLife ranges onto the 5 km grid and mask to full-res land
-  sub_v <- vect(st_transform(filter(ranges_land, seasonal == s_num), crs(grid)))
-  r_bl <- rasterize(sub_v, grid, field = 1, background = NA) %>%
-    mask(vect(land_proj))
+  # Paint full-resolution BirdLife ranges onto the 5 km grid and mask to the non-simplified britain and ireland land polygon
+  sub_v <- vect(st_transform(filter(ranges_land, seasonal == s_num), crs(grid))) # get all species with range in Britain and Ireland and vectorise species ranges for terra
+  r_bl <- rasterize(sub_v, grid, field = 1, background = NA) %>% # rasterise
+    mask(vect(land_proj)) # mask species ranges to land
 
-  # 2. Paint AOH-verified habitat onto the 5 km grid
+  # Paint AOH-verified habitat onto the 5 km grid
   if (s_num == 4) {
-    # Passage ranges can only be verified by a resident AOH layer
+    # Passage ranges can only be verified by a resident AOH layer so identify which species can be verified if any (will be partial migrants)
     pass_verified_ids <- aoh_maps %>%
       filter(layer == "resident") %>%
       pull(sisid) %>%
       unique()
 
+    # filter passage species with verified range
     pass_with_aoh <- vect(st_transform(
       filter(ranges_land, seasonal == 4, sisid %in% pass_verified_ids),
       crs(grid)
     ))
     r_aoh <- rasterize(pass_with_aoh, grid, field = 1, background = NA) %>%
       mask(vect(land_proj))
-  } else {
-    valid_maps <- aoh_maps %>%
+  } else { # if passage species with verified range paint onto grid as orange
+    valid_maps <- aoh_maps %>% # else, for all other species that can be verified by aoh, join aoh layer and seasonal range type from birdlife
       inner_join(filter(range_comps, seasonal == s_num), by = "layer") %>%
       semi_join(filter(assemblage, seasonal == s_num), by = "sisid")
 
+    # get empty grid and assign cells a value of 0
     acc <- rast(grid, vals = 0)
-    for (i in seq_len(nrow(valid_maps))) {
-      sp_poly <- vect(st_transform(
+    for (i in seq_len(nrow(valid_maps))) { # for each species in Britain and Ireland with a verified aoh map
+      sp_poly <- vect(st_transform( # vectorise and transform their seasonal range and project to the grid crs
         filter(ranges_land, sisid == valid_maps$sisid[i], seasonal == s_num),
         crs(grid)
-      ))
+      )) # rasterise aoh map and crop the extent to seasonal ranges
       r_sp <- rast(valid_maps$path[i]) %>%
         crop(ext(sp_poly)) %>%
         mask(sp_poly) %>%
         resample(grid, method = "max")
       acc <- max(acc, subst(r_sp, NA, 0), na.rm = TRUE)
     }
-    acc[acc == 0] <- NA
+    acc[acc == 0] <- NA # assign 0 values NA and mask
     r_aoh <- mask(acc, vect(land_proj))
   }
 
-  # 3. Combine into 2 classes: 1 = BirdLife only, 2 = AOH-verified overlap
-  r_comb <- classify(r_bl, cbind(1, 1))
-  r_comb[!is.na(r_aoh)] <- 2
+  # 3. Combine into 2 classes: 1 = BirdLife only range, 2 = AOH-verified overlap
+  r_com <- classify(r_bl, cbind(1, 1)) # birdlife range = 1
+  r_com[!is.na(r_aoh)] <- 2 # aoh range = 2
 
-  as.data.frame(r_comb, xy = TRUE, na.rm = TRUE) %>%
+  # combine into dataframe with layer, seasonal range types to plot (4 range types as 4 combined plots)
+  as.data.frame(r_com, xy = TRUE, na.rm = TRUE) %>%
     rename(status_code = layer) %>%
     mutate(
       season_label = factor(season_names[[s]], levels = season_names),
-      coverage = factor(status_code,
+      coverage = factor(status_code, # coverage of aoh layer
         levels = c(1, 2),
         labels = c("BirdLife only (outside AOH)", "AOH-verified habitat overlap")
       )
@@ -419,14 +438,19 @@ overlap_df <- lapply(names(season_names), function(s) {
 }) %>%
   bind_rows()
 
-ggplot() +
-  geom_sf(data = land_simple_proj, fill = "grey92", color = "grey35", linewidth = 0.2) +
-  geom_raster(data = overlap_df, aes(x = x, y = y, fill = coverage)) +
+overlap_maps <- ggplot() +
+  geom_sf(data = land_simple_proj, fill = "grey92", color = "grey35", linewidth = 0.2) + # project onto land with simplified boundaries for ease of visualisation
+  geom_tile(
+    data = overlap_df,
+    aes(x = x, y = y, fill = coverage),
+    width = 5000,
+    height = 5000
+  ) + # overlay aoh coverage onto birdlife ranges
   scale_fill_manual(
     name = "Range Coverage",
     values = c("BirdLife only (outside AOH)" = "#E69F00", "AOH-verified habitat overlap" = "#0072B2")
   ) +
-  facet_wrap(~season_label, nrow = 1) +
+  facet_wrap(~season_label, nrow = 2) + # facet by seasonal range type
   labs(
     title = "Spatial Overlap of BirdLife Seasonal Ranges with AOH Maps",
     subtitle = "Britain & Ireland (Full-resolution coastal mask on 5 km grid)"
@@ -441,4 +465,13 @@ ggplot() +
   )
 
 sf_use_s2(TRUE)
+
+ggsave("aoh_vs_Birdlife_range_BI.pdf", overlap_maps)
+
+
+# basically seems that for each seasonal range, aoh map aligns (although this is only confirming that at least one species has suitable aoh range in that cell and that another species as birdlife range in that cell so deosnt really tell us anything), apart from at coastal edges (makes sense as aoh maps exclude all marine species)
+# passage range cannot be verified as basically most passage species would have non-breeding and breeding layers rather than resident aoh layers.
+
+# instead get table of which species have a seasonal range type that does not intersect the relevant verifying aoh ranges at all to examine these species outside of the ones that have no aoh map (already have the species with no aoh map at all). These species would be the ones that have no suitable habitat predicted in the UK- should be few. Keep passage falback again
+# basically it is a good sensitivity check for seabirds but not so much anything else
 ```

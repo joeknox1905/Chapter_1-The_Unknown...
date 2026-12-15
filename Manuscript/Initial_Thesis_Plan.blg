@@ -3,44 +3,51 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: Initial_Thesis_Plan.aux
 The style file: plainnat.bst
 Database file #1: References/bibliography_chap1.bib
-You've used 98 entries,
+Warning--I didn't find a database entry for "tab1"
+Warning--I didn't find a database entry for "10.1093/biosci/bix014"
+Warning--I didn't find a database entry for "Lumbierres2022"
+Warning--I didn't find a database entry for "Keith2022"
+Warning--I didn't find a database entry for "tab2"
+Warning--I didn't find a database entry for "Guillerme2018"
+You've used 99 entries,
             2773 wiz_defined-function locations,
-            1337 strings with 41580 characters,
-and the built_in function-call counts, 82238 in all, are:
-= -- 6615
-> -- 8766
-< -- 22
-+ -- 2928
-- -- 2829
-* -- 8460
-:= -- 13758
-add.period$ -- 497
-call.type$ -- 98
-change.case$ -- 1236
-chr.to.int$ -- 97
-cite$ -- 196
-duplicate$ -- 2032
-empty$ -- 3780
-format.name$ -- 2951
-if$ -- 16226
+            1353 strings with 41869 characters,
+and the built_in function-call counts, 82744 in all, are:
+= -- 6666
+> -- 8787
+< -- 23
++ -- 2935
+- -- 2835
+* -- 8502
+:= -- 13835
+add.period$ -- 502
+call.type$ -- 99
+change.case$ -- 1241
+chr.to.int$ -- 98
+cite$ -- 198
+duplicate$ -- 2052
+empty$ -- 3823
+format.name$ -- 2960
+if$ -- 16335
 int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 97
-newline$ -- 700
-num.names$ -- 392
-pop$ -- 2098
+missing$ -- 98
+newline$ -- 707
+num.names$ -- 396
+pop$ -- 2104
 preamble$ -- 1
-purify$ -- 1138
+purify$ -- 1142
 quote$ -- 0
-skip$ -- 2128
+skip$ -- 2143
 stack$ -- 0
-substring$ -- 1881
-swap$ -- 171
+substring$ -- 1916
+swap$ -- 173
 text.length$ -- 3
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 1078
+type$ -- 1089
 warning$ -- 0
-while$ -- 374
+while$ -- 378
 width$ -- 0
-write$ -- 1683
+write$ -- 1700
+(There were 6 warnings)

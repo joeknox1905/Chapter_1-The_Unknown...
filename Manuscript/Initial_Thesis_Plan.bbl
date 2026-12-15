@@ -1,4 +1,4 @@
-\begin{thebibliography}{98}
+\begin{thebibliography}{99}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -301,6 +301,13 @@ Emma~C. Hughes, David~P. Edwards, Jen~A. Bright, Elliot~J.R. Capp, Christopher~R
 \newblock \emph{Ecology Letters}, 25\penalty0 (3):\penalty0 598--610, 2022.
 \newblock \doi{https://doi.org/10.1111/ele.13905}.
 \newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/ele.13905}.
+
+\bibitem[Hurlbert and Jetz(2007)]{Hurlbert2007}
+Allen~H. Hurlbert and Walter Jetz.
+\newblock Species richness, hotspots, and the scale dependence of range maps in ecology and conservation.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 104:\penalty0 13384--13389, 8 2007.
+\newblock ISSN 0027-8424.
+\newblock \doi{10.1073/pnas.0704469104}.
 
 \bibitem[Hurme et~al.(2022)Hurme, Fahr, Network, Eric-Moise, Hash, O'Mara, Richter, Tanshi, Webala, Weber, Wikelski, and Dechmann]{https://doi.org/10.1111/1365-2435.14097}
 Edward Hurme, Jakob Fahr, Eidolon~Monitoring Network, Bakwo~Fils Eric-Moise, C.~Tom Hash, M.~Teague O'Mara, Heidi Richter, Iroro Tanshi, Paul~W. Webala, Natalie Weber, Martin Wikelski, and Dina K.~N. Dechmann.

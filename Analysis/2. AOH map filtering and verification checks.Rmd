@@ -178,6 +178,8 @@ has.overlap <- function(sp_polygon, file_path) {
     vals <- terra::values(r_mask, na.rm = TRUE) # remove NA cells to keep only cells inside birdlife polygon
 
     any(vals > 0) # get cells with more than 0 i.e. overlapping aoh map range (suitable habitat) and return TRUE
+
+    # n.b. this threshold may need to be increased as at the moment overlap is TRUE even if a single 1km2 grid cell overlaps birdlife range
 }
 
 # loop through each species and range type

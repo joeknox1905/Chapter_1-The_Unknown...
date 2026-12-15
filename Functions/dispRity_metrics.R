@@ -236,7 +236,7 @@ set.seed(1)
 test_that("quantile.uniqueness between two partly overlapping groups is between 0,1", {
   partial_overlap <- custom.subsets(space_2D, group = list("A" = idx[1:half], "B" = idx[(half + 1):(2 * half)])) #assign half row values to group, A and half to group B
   # plot(partial_overlap)
-  expect_all_true(summary(dispRity(partial_overlap, metric = quantile.uniqueness, between.groups = list(c("A","B"), c("B","A"))))$obs.median <1)
+  expect_all_true(summary(dispRity(partial_overlap, metric = quantile.uniqueness, between.groups = list(c("A","B"), c("B","A"), c("A","C"), c("C","A")  c("B","C"), c("C", "B"))))$obs.median <1) # migrants to residents, residents to migrants, partial migrants to migrants, migrants to partial migrants, partial migrants to residents, residents to partial migrants
   expect_all_true(summary(dispRity(partial_overlap, metric = quantile.uniqueness, between.groups = list(c("A","B"), c("B","A"))))$obs.median > 0)
 }) #yay!
 

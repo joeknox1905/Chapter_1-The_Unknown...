@@ -171,16 +171,17 @@ From the the above, four key knowledge gaps emerge, each of which will form a ke
 \subsection{Research Objectives}\label{subsec4}
 
 
+Following \citet{Guillerme2025}, the research objectives of my project can be summarised using \citet{anand1994pattern}'s pattern, process and mechanism framework \cite{tab1}.
+The aims above can be considered the mechanism component of the research (i.e. the 'why' component). 
+Second, functional turnover due to cyclical change is the process component (the 'how' component), which will be studied across migratory status groups, activity periods, taxa and global change scenarios, respectively.
+This provides the first two 'ingredients' necessary to select the best patterns (the 'what' component) to address the aims above \citep{Guillerme2025,Mammola2021,Guillerme2020}.
+In this case, 'impact' on ecosystem functioning will be determined by the functional contribution of species as two facets: functional uniqueness and functional specialisation, (see Fig2, cite).
+Following \citet{Tucker2017} and \citet{Guillerme2025}, these facets will address variability within groups (migratory status or activity period), and between groups across time (seasonal and monthly presence) and space (latitude and biomes) \citep[also see][]{MCGILL2015104}.
 
-Following \citet{Guillerme2025} who extended \citet{anand1994pattern} pattern, process and mechanism framework to answering ecological and evolutionary questions with a trait-based approach, the aims above can be thought of as the mechanism component of the research (i.e. the 'why' component). 
-Second, functional turnover due to cyclical change is the process component (the 'how' component), which is studied across migratory status groups, activity periods, taxa and global change scenarios, respectively.
-This provides the first two 'ingredients' necessary to select the best patterns (metrics) to address the aims above (the 'what' component) \citep{Guillerme2025,Mammola2021,Guillerme2020}.
-In this case, 'impact' on ecosystem functioning will be assessed through the functional contribution of species, which itself will be characterised through two facets: functional uniqueness and functional specialisation, (see Fig2, cite).
-Following \citet{Tucker2017} and \citet{Guillerme2025}, these facets will encompass two levels, alpha diversity and beta diversity, addressing variability within groups (migratory status or activity period) and between groups across time (seasonal and monthly presence) and space (latitude and biomes) \citep[also see][]{MCGILL2015104}.
-For each aim (process), the same metrics will be used to enable cross-comparison and continuity across chapters.
-Functional uniqueness will be encompassed by two metrics (patterns) measured at the species-level: distance from the centroid of the non-cyclical group (in the case of aim 1) or other cyclical group (aim 2) and distance from the five nearest neighbours \citep[functional isolation, see][]{Marino2025}.
+For each aim, the same metrics will be used to enable cross-comparison and continuity across chapters \cite{tab1}.
+Functional uniqueness will be determined using two metrics measured at the species-level: distance from the centroid of the reference group, and distance from the five nearest neighbours \citep[functional isolation, see][]{Marino2025}.
 Secondly, in opposition to the Hutchonsian niche concept based on the essential niche of a species \citep{Blonder2018}, to determine functional specialisation, the realised niche of each species will be approximated by adapting the concept of functional optimality developed by \citet{POLLOCK2025455} for paleobiology studies.
-Given information on foraging niche is now widely available \citep[e.g., Gavin's beak dataset][]{https://doi.org/10.1111/geb.70197}, I will adapt this framework to determine the adaptive peak of each niche (preliminarily the midpoint of a regression line through an ellipsoid of all species traits within the niche along PC1 vs 2).
+Given information on foraging niche is now widely available \citep[e.g., Gavin's beak dataset][]{https://doi.org/10.1111/geb.70197}, this framework will be employed to determine the adaptive peak of each niche (preliminarily the midpoint of a regression line through an ellipsoid of all species traits within the niche along PC1 vs 2).
 The multivariate euclidean distance of each species from this 'peak' will then be calculated, with a closer distance taken to mean that the species is more specialised to the niche.
 This definition of the realised niche differs from that of previous macroecology studies \citep[e.g.][]{Avidad2025} in that intrinsic traits rather than abiotic conditions are used to estimate the relationship of each species to a given niche, providing a more direct link to fitness.
 Thus, whilst the functional unqiueness metrics resolves the regularity and density of cyclical species in trait space (i.e. the 'redundancy' of their functional contribution), the functional specialisation metric characterises the position of each species within trait space (i.e. what their functional contribution is)\citep{Guillerme2020,Mammola2021, Guillerme2020}.
@@ -227,6 +228,66 @@ Functional specialisation & \multicolumn{3}{p{10.2cm}}{\raggedright Multivariate
 
 
 \section{Initial research plan}\label{sec3}
+
+The first chapter of my Phd will focus on aim 1, the impact of avian migration on functional turnover, niche structuring and ecosystem functioning. 
+The primary goal of this chapter is to create an extendable and defensible methodological pipeline for analysing the functional contribution of cyclical species to ecosystems.
+Thus, to begin, all analyses will be run on Britain and Ireland (plus crown dependencies), before extending them to a global scale.
+Species functional contributions will be assessed across two scales: regional (eventually global) and biome-level, divided into three levels of temporal granularity: yearly, seasonally and monthly presence.
+First, this multi-scale analysis is necessary to ensure that the local context of migratory status is better characterised for partial migrants with regional/global clustering of their migratory strategies, and that any habitat-dependent effects of migrants on ecosystem functioning are considered in a biologically meaningful context \citep{10.1093/biosci/bix014}.
+Second, accounting for multiple levels of temporal granularity enables me to understand at what point the significance of migratory functional contributions becomes negligible.
+
+\subsection{Pre-processing}\label{subsec5}
+
+
+Pre-processing will involve characterising yearly (all species, or those in Britain and Ireland) monthly and seasonal species assemblages.
+This will be achieved by clipping and verifying seasonal range maps (resident, breeding, non-breeding and passage)  from BirdLife International using terra() and sf() packages, following \citet{Bellv2026}.
+To increase the accuracy of BirdLife range maps, given their coarser resolution \cite{Hurlbert2007}, species ranges will be verified by assessing their broad overlap with Area of Habitat maps (AOH).
+This may flag species with ranges that have unsuitable habitat but, primarily it serves the purpose of filtering out seabirds with no terrestrial range, for which no area of habitat maps are compiled (see \citep{Lumbierres2022}).
+This refinement is especially important for the biome analysis in which species will be grouped by functional biome using rasters of ecosystem functional groups from the Global Ecosystem Typology aggregated to the functional biome level \citep{Keith2022}.
+Here, transitional biomes such as marine-terrestrial will be included to better characterise the contribution of terrestrial breeding seabirds to functional diversity, and thus coastal boundaries and offshore islands are important.
+
+\subsection{Defining migratory status}\label{subsec6}
+
+Following this, migratory status will be defined as 
+
+
+\subsection{Defining the Functional Space}\label{subsec}
+
+
+Next, the ecological niche space of species will be approximated via an ordination of 9 morphological traits from AVONET (which has been cross-compared with a beak-only ordination) in a Principal Component Analysis (PCA). 
+These traits include body mass and wing length that may be important for the avian migrant 'ecomorph', but exclude hand wing index and kipp's distance which are derived from traits already in the morphospace, avoiding collinearity.
+Traits will be scaled to ensure a centroid of 0, and logged to ensure body mass is weighted equally to other traits.
+To avoid the curse of dimensionality, the dimensions to retain will be selected based on a 95\% threshold, using the select.axes() function from the dispRIty package on all groups (to avoid the flamingo scenario).
+
+
+\subsection{Calculating Functional Contribution}\label{subsec8}
+
+The three metrics of functional contribution will be calculated as disparity metrics using three dimension level 2 custom functions \cite{tab2} from the dispRity package \citep{Guillerme2018}.
+First, functional uniqueness will be assessed.
+To this end, the distance of the migrants to the resident group centroid and the distance of the residents to the migrant group centroid will first be calculated as a measure of the deviance of migrants and residents from eachother's average trait combinations, returning two distributions of disparity (one for each migratory status group).
+Second, the distance of each species to its 5 nearest neighbours will be calculated, returning a single distribution of disparity as a measure of the functional isolation of each species.
+Metrics will initially be calculated relative to the full global (or Britain and Ireland) trait space, before being repeated on seasonal subsets, biome subsets or seasonal x biome subsets to understand seasonal and biome-scale contributions of migrants versuses residents.
+These distributions will help to inform the niches assessed in the functional specialisation analysis.
+For example, if migrants are distributed on average near to the resident centroid, but a few species are distributed far from the centroid, and these species are also functionally isolated, this suggests that most migrants represent the trait combinations of residents, but that there are some migrants that are functionally distinct from residents. 
+Thus, if the functional outliers tend to represent aerial frugivores, whilst the redundant migrants tend to represent ground-foraging insectivores, then we have two potential niches of interest.
+Repeating such metrics across functional biomes, which distinguish tropical from temperate ecosystems, will partly elucidate whether there is a latitudinal effect of migrants on functional contribution as in cite().
+Further, trait combinations that are more redundant across migrants and residents in some biomes but not others would suggest a potential convergence on traits that may be be linked to habitat, and that biomes differ in the ecosystem services predominate.
+
+Third, functional specialisation will be measured as the mulitvariate euclidean distance of each species to the mid point of a regression through an ordinated ellipsoid of the species trait's occupying the niches of interest.
+This score will not change across seasons or biomes, unlike the functional uniqueness metrics. 
+For example, taking the example above, if migrants possess functional trait combinations that are close to the 'adaptive peak of the aerial frugivore niche, whilst most residents are far from this peak, this suggests that migrants are highly specialised to this niche.
+THus, they may be keystone species, especially important for providing the ecosystem services that this niche represents, in this case seed dispersal. Further they may outcompete residents for fruits and seeds, given that they are closely to the optimal 'ecomorph', with consequences seasonal niche restructuring.
+
+
+
+transience analysis
+
+Models (range size) = PGLS + HENISPHERE
+
+
+
+- process figure.
+
 
 
 

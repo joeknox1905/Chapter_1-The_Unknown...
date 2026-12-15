@@ -13,7 +13,26 @@ knitr::opts_chunk$set(echo = TRUE)
 
 To do:
 
-weekend:
+
+tommorow:
+thesis plan- need to finishe writing imminiently, want figure also done by end of week
+finish aoh script and seabird checks
+try and run tonight/today
+
+wednesday and rest of week: 
+thesis plan
+
+Thursday- caleb workshop +
+thesis plan
+
+friday:
+thesis plan + caleb workshop
+
+over christmas:
+finish thesis plan
+run global PCA on range-based definition
+run disprity metrics on range-based definition
+start taxonomic mismatching if poss for running again on dufour definitions
 
 
 next week and over christmas in general:

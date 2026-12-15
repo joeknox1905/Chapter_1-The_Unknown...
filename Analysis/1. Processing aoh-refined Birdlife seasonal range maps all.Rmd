@@ -31,7 +31,6 @@ library(tibble)
 my_path <- "Data/Raw/"
 out_dir <- "Data/Processed/"
 tab_dir <- "Manuscript/Tables"
-aoh_dir <- paste0(my_path, "AOH Maps/")
 
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 dir.create(tab_dir, showWarnings = FALSE, recursive = TRUE)
@@ -67,6 +66,7 @@ save.tex <- function(df, caption, label, filename) {
   print(tab, include.rownames = FALSE, booktabs = TRUE, file = file.path(tab_dir, filename))
 }
 ```
+
 ----------------------------------------------------------------------------------------------------
 
 # 1. Process seasonal Birdlife seasonal ranges and clip to Britain and Ireland GADM land boundaries
@@ -328,150 +328,5 @@ saveRDS(season_pres, paste0(out_dir, "01_BI_seasonal_presence.rds"))
 saveRDS(monthly_pres, paste0(out_dir, "01_BI_monthly_presence.rds"))
 ```
 
--------------------------------------------------------------------------------------------------------------------------
-#4. perform area of habitat map (AOH) sensitivity analysis by plotting overlap of suitable range onto birdlife seasonal ranges
-#and filtering out seabirds (each species is researched individually (using Birdlife datazone, BTO and RSPB) given importance of coastal habitats for biome analysis)
--------------------------------------------------------------------------------------------------------------------------
-
-# note that passage range cannot be verified by any non-resident range is unlikely to have much coverage by birdlife ranges
 
 
-```{r}
-# Find all AOH .tif maps matching Britain & Ireland species
-aoh_maps <- tibble(path = list.files(aoh_dir, pattern = "\\.tif$", recursive = TRUE, full.names = TRUE)) %>%
-  mutate(
-    m = str_match(
-      tools::file_path_sans_ext(basename(path)),
-      regex("^FRC_(\\d+)_(Breeding|Nonbreeding|Resident)$", ignore_case = TRUE)
-    ),
-    sisid = as.numeric(m[, 2]),
-    layer = tolower(m[, 3])
-  ) %>%
-  filter(!is.na(sisid), sisid %in% assemblage$sisid) %>%
-  select(path, sisid, layer)
-
-# Save table of species without AOH maps (e.g. coastal/marine birds)
-no_map <- assemblage %>%
-  filter(!sisid %in% unique(aoh_maps$sisid)) %>%
-  distinct(sisid, species)
-
-# 29 species all sea birds
-
-save.tex(no_map, "Species with no Area of Habitat Map", "tab:no_aoh_map", "no_map.tex")
-
-
-# Which AOH layers can verify each BirdLife seasonal range type
-range_comps <- tribble(
-  ~layer, ~seasonal,
-  "resident", 1, "resident", 2, "resident", 3, "resident", 4,
-  "breeding", 1, "breeding", 2,
-  "nonbreeding", 1, "nonbreeding", 3
-)
-
-# Create a 5 km x 5 km grid and project grid and britain and ireland sf objects to CRS of aoh maps for easy visualisation
-grid <- rast(vect(st_transform(land, crs(rast(aoh_maps$path[1])))), resolution = 5000)
-land_proj <- st_transform(land, crs(grid))
-land_simple_proj <- st_transform(land_simple, crs(grid))
-
-season_names <- c("1" = "resident", "2" = "breeding", "3" = "non-breeding", "4" = "passage")
-
-# get overlap of seasonal range types for each species with britain and ireland land
-overlap_df <- lapply(names(season_names), function(s) {
-  s_num <- as.numeric(s)
-
-  # Paint full-resolution BirdLife ranges onto the 5 km grid and mask to the non-simplified britain and ireland land polygon
-  sub_v <- vect(st_transform(filter(ranges_land, seasonal == s_num), crs(grid))) # get all species with range in Britain and Ireland and vectorise species ranges for terra
-  r_bl <- rasterize(sub_v, grid, field = 1, background = NA) %>% # rasterise
-    mask(vect(land_proj)) # mask species ranges to land
-
-  # Paint AOH-verified habitat onto the 5 km grid
-  if (s_num == 4) {
-    # Passage ranges can only be verified by a resident AOH layer so identify which species can be verified if any (will be partial migrants)
-    pass_verified_ids <- aoh_maps %>%
-      filter(layer == "resident") %>%
-      pull(sisid) %>%
-      unique()
-
-    # filter passage species with verified range
-    pass_with_aoh <- vect(st_transform(
-      filter(ranges_land, seasonal == 4, sisid %in% pass_verified_ids),
-      crs(grid)
-    ))
-    r_aoh <- rasterize(pass_with_aoh, grid, field = 1, background = NA) %>%
-      mask(vect(land_proj))
-  } else { # if passage species with verified range paint onto grid as orange
-    valid_maps <- aoh_maps %>% # else, for all other species that can be verified by aoh, join aoh layer and seasonal range type from birdlife
-      inner_join(filter(range_comps, seasonal == s_num), by = "layer") %>%
-      semi_join(filter(assemblage, seasonal == s_num), by = "sisid")
-
-    # get empty grid and assign cells a value of 0
-    acc <- rast(grid, vals = 0)
-    for (i in seq_len(nrow(valid_maps))) { # for each species in Britain and Ireland with a verified aoh map
-      sp_poly <- vect(st_transform( # vectorise and transform their seasonal range and project to the grid crs
-        filter(ranges_land, sisid == valid_maps$sisid[i], seasonal == s_num),
-        crs(grid)
-      )) # rasterise aoh map and crop the extent to seasonal ranges
-      r_sp <- rast(valid_maps$path[i]) %>%
-        crop(ext(sp_poly)) %>%
-        mask(sp_poly) %>%
-        resample(grid, method = "max")
-      acc <- max(acc, subst(r_sp, NA, 0), na.rm = TRUE)
-    }
-    acc[acc == 0] <- NA # assign 0 values NA and mask
-    r_aoh <- mask(acc, vect(land_proj))
-  }
-
-  # 3. Combine into 2 classes: 1 = BirdLife only range, 2 = AOH-verified overlap
-  r_com <- classify(r_bl, cbind(1, 1)) # birdlife range = 1
-  r_com[!is.na(r_aoh)] <- 2 # aoh range = 2
-
-  # combine into dataframe with layer, seasonal range types to plot (4 range types as 4 combined plots)
-  as.data.frame(r_com, xy = TRUE, na.rm = TRUE) %>%
-    rename(status_code = layer) %>%
-    mutate(
-      season_label = factor(season_names[[s]], levels = season_names),
-      coverage = factor(status_code, # coverage of aoh layer
-        levels = c(1, 2),
-        labels = c("BirdLife only (outside AOH)", "AOH-verified habitat overlap")
-      )
-    )
-}) %>%
-  bind_rows()
-
-overlap_maps <- ggplot() +
-  geom_sf(data = land_simple_proj, fill = "grey92", color = "grey35", linewidth = 0.2) + # project onto land with simplified boundaries for ease of visualisation
-  geom_tile(
-    data = overlap_df,
-    aes(x = x, y = y, fill = coverage),
-    width = 5000,
-    height = 5000
-  ) + # overlay aoh coverage onto birdlife ranges
-  scale_fill_manual(
-    name = "Range Coverage",
-    values = c("BirdLife only (outside AOH)" = "#E69F00", "AOH-verified habitat overlap" = "#0072B2")
-  ) +
-  facet_wrap(~season_label, nrow = 2) + # facet by seasonal range type
-  labs(
-    title = "Spatial Overlap of BirdLife Seasonal Ranges with AOH Maps",
-    subtitle = "Britain & Ireland (Full-resolution coastal mask on 5 km grid)"
-  ) +
-  theme_minimal() +
-  theme(
-    axis.title = element_blank(),
-    axis.text = element_blank(),
-    panel.grid = element_blank(),
-    legend.position = "bottom",
-    strip.text = element_text(face = "bold")
-  )
-
-sf_use_s2(TRUE)
-
-ggsave("aoh_vs_Birdlife_range_BI.pdf", overlap_maps)
-
-
-# basically seems that for each seasonal range, aoh map aligns (although this is only confirming that at least one species has suitable aoh range in that cell and that another species as birdlife range in that cell so deosnt really tell us anything), apart from at coastal edges (makes sense as aoh maps exclude all marine species)
-# passage range cannot be verified as basically most passage species would have non-breeding and breeding layers rather than resident aoh layers.
-
-# instead get table of which species have a seasonal range type that does not intersect the relevant verifying aoh ranges at all to examine these species outside of the ones that have no aoh map (already have the species with no aoh map at all). These species would be the ones that have no suitable habitat predicted in the UK- should be few. Keep passage falback again
-# basically it is a good sensitivity check for seabirds but not so much anything else
-```

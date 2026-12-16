@@ -10,17 +10,21 @@
 library(dispRity)
 library(MCMCglmm)
 library(testthat)
+library(dplyr)
 
 #wide and long (ecoregion and season as a column (long), PCs as individual columns (wide))
-traitspace_df<- read.csv("./Data/Processed/eco_region_season_traitspace_PCA_BI.csv") # full Britain and Ireland trait space or beak-only AVONET PCA/PCOA scores, status and species (columns) by ecoregion (rows)- can either use PCOA or PCA
+traitspace_df<- read.csv("./Data/Processed/eco_region_season_traitspace_PCA_BI_no_res.csv") # full Britain and Ireland trait space or beak-only AVONET PCA/PCOA scores, status and species (columns) by ecoregion (rows)- can either use PCOA or PCA
+
+pc_cols <- names(traitspace_df)[9:13] #get names of PC columns excluding metadata
 
 
-pc_cols <- names(traitspace_df)[8:13] #get names of PC columns excluding metadata
-species_pcs <- unique(traitspace_df[c("species", pc_cols)]) #get unique pc cols per species # i.e. the full trait space, 1 row per species
+traitspace_df<- traitspace_df %>%
+distinct(species, across(all_of(pc_cols)), .keep_all = TRUE) # just select pc cols and species
+
 
 #convert to matrix for disprity
-traitspace_mat <- as.matrix(species_pcs[, pc_cols]) 
-rownames(traitspace_mat) <- species_pcs$species 
+traitspace_mat <- as.matrix(traitspace_df[, pc_cols]) 
+rownames(traitspace_mat) <- traitspace_df$species 
 
 
 ##############################################################################################################################################
@@ -264,18 +268,6 @@ expect_all_equal(get.disparity(dispRity(no_overlap, metric = quantile.uniqueness
 
 #-----------------------------metric for describing nestedness- what proportion of a group's traits are a subset of the other group's?--------------------------------------
 
-quantile.nestedness<- function (matrix, matrix2, probs = c(0.025, 0.975)) {
-  q1 <- apply(matrix, 2, quantile, probs = probs) 
-  q2<- apply(matrix2, 2, quantile, probs = probs)
-  intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ])) 
-  span1 <- q1[2, ] - q1[1, ]
-  span2 <- q2[2, ] - q2[1, ]
-  return(intersect/span1, intersect/span2)
-}
-
-
-#call disprity
-disprity(trait_mat, metric=quantile.uniqueness, between.groups = TRUE)
 
 #or this would return 1 value per pairwise comaprison (1 for each group), dimension level 2?
 
@@ -285,8 +277,10 @@ quantile.nestedness<- function (matrix, matrix2, probs = c(0.025, 0.975)) {
   intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ])) 
   span <- q1[2, ] - q1[1, ]
 
-  return(intersect/span)
+  return(mean(intersect/span))
 }
+
+make.metric(quantile.nestedness)
 
 #call disprity
 disprity(trait_mat, metric=quantile.nestedness, between.groups = list(c(1,2), c(2,1))) #should be 20 combinations for 5 ecoregions

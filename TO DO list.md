@@ -16,17 +16,11 @@ To do:
 
 tommorow:
 thesis plan- need to finishe writing imminiently, want figure also done by end of week
-finish aoh script and seabird checks
-try and run tonight/today
 
-wednesday and rest of week: 
-thesis plan
 
-Thursday- caleb workshop +
-thesis plan
+rest of week: 
+thesis plan (and maybe caleb workshop if decide to do species-level metric)
 
-friday:
-thesis plan + caleb workshop
 
 over christmas:
 finish thesis plan
@@ -146,4 +140,21 @@ script 5. dispRity analysis- Britain and Ireland (yearly, seasonal and monthly) 
 script 6. disprity analysis- Britain and ireland by biome (yearly, seasonal and monthly)
 
 script 7. disprity analysis- global by biome (yearly, seasonal and monthly)
+
+
+
+# collaborating on projects
+
+#pull latest update from main
+git switch main && git pull
+
+#create branch
+git switch -c fix/name of branch
+
+#add file and create pull request  (or just commit and sync on vs code)
+git add folder/name of file (or just file name if not in a folder)
+git commit -m "Update section"
+
+#submit pull request on Github (although have permission to merge automatically on git hub)
+
 

@@ -333,24 +333,31 @@ seabird_dropped_explanations <- c(
 
 species_omitted_df <- bind_rows(
     tibble(
-        "Species Omitted" = names(seabird_dropped_explanations),
-        Jusitifcation = unname(seabird_reasons)
+        Species = names(seabird_dropped_explanations),
+        Justification = unname(seabird_dropped_explanations)
     ),
     tibble(
-        species = range_species_dropped,
-        reason = "overlap_below_70_pct",
-        explanation = "all Birdlife range overlap with verifying AOH maps <70% threshold"
+        Species = range_species_dropped,
+        Justification = "All Birdlife range overlap with verifying AOH maps <70% threshold"
     )
 )
 
-save.tex(seabirds_dropped, "Seabirds omitted due to no suitable offshore island, coastal, or inland habitat in Britain and Island after Area of Habitat Map (AOH) verification", "tab:seabirds_omitted", "seabirds_omitted_aoh_BI.tex")
 
+save.tex(
+    species_omitted_df, "Species omitted from functional contribution analyses. Seabirds are excluded from AOH maps but were only excluded from analysis if their range was entirely pelagic in Britain and Ireland. Terrestrial species were ommitted if any of their seasonal BirdLife ranges (migrants and partial migrants) or their resident range (resident and partial migrants) did not overlap with at least 70% of a suitable range layer (Area of Habitat map) able to verify it. Note that passage ranges were retained as no Area of Habitat map is able to verify it.",
+    "tab:species_omitted", "species_omitted_aoh.tex"
+)
+
+# 10 species removed due to entirely pelagic range
+# 59 species removed due to at least one of their seasonal range types overlapping with less than 70% of suitable habitat
 
 # remove species and save
-assemblage_filt <- assemblage %>% filter(!species %in% Species_dropped)
-year_pres_filt <- year_pres %>% filter(!species %in% Species_dropped)
-season_pres_filt <- season_pres %>% filter(!species %in% Species_dropped)
-monthly_pres_filt <- monthly_pres %>% filter(!species %in% Species_dropped)
+assemblage_filt <- assemblage %>% filter(!species %in% species_omitted_df$Species)
+year_pres_filt <- year_pres %>% filter(!species %in% species_omitted_df$Species)
+season_pres_filt <- season_pres %>% filter(!species %in% species_omitted_df$Species)
+monthly_pres_filt <- monthly_pres %>% filter(!species %in% species_omitted_df$Species)
+
+# 182 species
 
 # assemblages
 write.csv(assemblage_filt, file.path(out_dir, "assemblage_BI_aoh.csv"), row.names = FALSE)

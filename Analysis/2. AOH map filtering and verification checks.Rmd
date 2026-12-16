@@ -109,6 +109,8 @@ range_comps <- tribble(
     4, "resident" # only resident aoh maps can verify passage range so most species with passage range will not be assessed for habitat suitability
 )
 
+loaded_rasts <- list()
+
 get.overlap.prop <- function(sp_polygon, file_path, touches = FALSE, area_crs = "EPSG:3035") { # project to LAEA CRS for area calculations in equal area
     if (nrow(sp_polygon) == 0) { # ensure all species have a BirdLife polygon
         return(0)
@@ -219,8 +221,6 @@ for (i in seq_len(nrow(sp_seasons))) {
 
     # get passage species for fallback as none of their aoh maps can verify their birdlife range so will keep all passage birdlife range whether suitable or not
     is_passage <- (s_rt == 4)
-    # Retain all passage ranges (seasonal == 4) plus non-passage ranges with >80% overlap
-    keep_range <- is_passage | overlaps_gt_80 # keep any range that is passage or has an overlap of 80% with aoh-suitable habitat maps
 
     results_list[[i]] <- tibble(
         sisid = s_id,
@@ -235,8 +235,7 @@ for (i in seq_len(nrow(sp_seasons))) {
         overlaps_gt_80 = overlaps_gt_80,
         overlaps_gt_70 = overlaps_gt_70,
         overlaps_gt_60 = overlaps_gt_60,
-        overlaps_other_layer = overlaps_other_layer,
-        keep_range = keep_range
+        overlaps_other_layer = overlaps_other_layer
     )
 }
 
@@ -254,49 +253,94 @@ sp_no_aoh_map <- assemblage %>%
 
 sp_no_aoh_map
 
-species_pass <- overlap_results %>% # 42 species with unrefined passage range, so these will be kept in all thresholds
+species_pass <- overlap_results %>% # 42 species with passage range
     filter(is_passage == TRUE) %>%
     distinct(species, sisid)
 
+# 100% overlap threshold
+all_range_kept_100 <- overlap_results %>%
+    group_by(sisid, species) %>%
+    summarise(
+        has_passage = any(is_passage, na.rm = TRUE),
+        has_non_passage = any(!is_passage, na.rm = TRUE),
+        all_100 = if (any(!is_passage, na.rm = TRUE)) {
+            all(overlaps_gt_100[!is_passage], na.rm = TRUE)
+        } else {
+            all(is_passage, na.rm = TRUE)
+        },
+        .groups = "drop"
+    ) %>%
+    filter(all_100) # 8 species
 
+sum(all_range_kept_100$all_100 & all_range_kept_100$has_passage, na.rm = TRUE) # all species are passage-only species so no species have 100% overlap with aoh map
+
+# 90% overlap threshold
+all_range_kept_90 <- overlap_results %>%
+    group_by(sisid, species) %>%
+    summarise(
+        has_passage = any(is_passage, na.rm = TRUE),
+        has_non_passage = any(!is_passage, na.rm = TRUE),
+        all_90 = if (any(!is_passage, na.rm = TRUE)) {
+            all(overlaps_gt_90[!is_passage], na.rm = TRUE)
+        } else {
+            all(is_passage, na.rm = TRUE)
+        },
+        .groups = "drop"
+    ) %>%
+    filter(all_90) # 123 species, 24 of which have passage range
+
+sum(all_range_kept_90$all_90 & all_range_kept_90$has_passage, na.rm = TRUE) # get species with non-passage range that meet the threshold
+
+
+# 80% overlap threshold
 all_range_kept_80 <- overlap_results %>%
     group_by(sisid, species) %>%
-    summarise(all_80 = all(keep_range, na.rm = TRUE), .groups = "drop") %>%
-    filter(all_80)
-# 149 species, 107 of which are non-passage species
+    summarise(
+        has_passage = any(is_passage, na.rm = TRUE),
+        has_non_passage = any(!is_passage, na.rm = TRUE),
+        all_80 = if (any(!is_passage, na.rm = TRUE)) {
+            all(overlaps_gt_80[!is_passage], na.rm = TRUE)
+        } else {
+            all(is_passage, na.rm = TRUE)
+        },
+        .groups = "drop"
+    ) %>%
+    filter(all_80) # 149 species, 28 of which have passage range
 
-all_range_kept_100 <- overlap_results %>%
-    mutate(keep_range_100 = is_passage | overlaps_gt_100) %>%
-    group_by(sisid, species) %>%
-    summarise(all_100 = all(keep_range_100, na.rm = TRUE), .groups = "drop") %>%
-    filter(all_100) # 8 species - the 8 species with passage only range, so none have overlap of all ranges
-
-any_range_kept_100 <- overlap_results %>%
-    mutate(keep_range_100 = is_passage | overlaps_gt_100) %>%
-    group_by(sisid, species) %>%
-    summarise(any_100 = any(keep_range_100, na.rm = TRUE), .groups = "drop") %>%
-    filter(any_100) # the 42 passage species (at least some passage range so none have 100% overlap of any range
-
-
-all_range_kept_90 <- overlap_results %>%
-    mutate(keep_range_90 = is_passage | overlaps_gt_90) %>%
-    group_by(sisid, species) %>%
-    summarise(all_90 = all(keep_range_90, na.rm = TRUE), .groups = "drop") %>%
-    filter(all_90) # 123 species 81 of which have no passage range
+sum(all_range_kept_80$all_80 & all_range_kept_80$has_passage, na.rm = TRUE)
 
 
 all_range_kept_70 <- overlap_results %>%
-    mutate(keep_range_70 = is_passage | overlaps_gt_70) %>%
     group_by(sisid, species) %>%
-    summarise(all_70 = all(keep_range_70, na.rm = TRUE), .groups = "drop") %>%
-    filter(all_70) # 163species, 121 of which are species with no passage range
+    summarise(
+        has_passage = any(is_passage, na.rm = TRUE),
+        has_non_passage = any(!is_passage, na.rm = TRUE),
+        all_70 = if (any(!is_passage, na.rm = TRUE)) {
+            all(overlaps_gt_70[!is_passage], na.rm = TRUE)
+        } else {
+            all(is_passage, na.rm = TRUE)
+        },
+        .groups = "drop"
+    ) %>%
+    filter(all_70) # 163 species, 28 of which have passage range
 
+sum(all_range_kept_70$all_70 & all_range_kept_70$has_passage, na.rm = TRUE)
 
 all_range_kept_60 <- overlap_results %>%
-    mutate(keep_range_60 = is_passage | overlaps_gt_60) %>%
     group_by(sisid, species) %>%
-    summarise(all_60 = all(keep_range_60, na.rm = TRUE), .groups = "drop") %>%
-    filter(all_60) # 167 species, 125 of which are species with no passage range
+    summarise(
+        has_passage = any(is_passage, na.rm = TRUE),
+        has_non_passage = any(!is_passage, na.rm = TRUE),
+        all_60 = if (any(!is_passage, na.rm = TRUE)) {
+            all(overlaps_gt_60[!is_passage], na.rm = TRUE)
+        } else {
+            all(is_passage, na.rm = TRUE)
+        },
+        .groups = "drop"
+    ) %>%
+    filter(all_60) # 167 species, 28 of which have passage range
+
+sum(all_range_kept_60$all_60 & all_range_kept_60$has_passage, na.rm = TRUE)
 
 
 year_pres %>%
@@ -344,7 +388,7 @@ species_omitted_df <- bind_rows(
 
 
 save.tex(
-    species_omitted_df, "Species omitted from functional contribution analyses. Seabirds are excluded from AOH maps but were only excluded from analysis if their range was entirely pelagic in Britain and Ireland. Terrestrial species were ommitted if any of their seasonal BirdLife ranges (migrants and partial migrants) or their resident range (resident and partial migrants) did not overlap with at least 70% of a suitable range layer (Area of Habitat map) able to verify it. Note that passage ranges were retained as no Area of Habitat map is able to verify it.",
+    species_omitted_df, "Species omitted from functional contribution analyses. Seabirds are excluded from AOH maps but were only excluded from analysis if their range was entirely pelagic in Britain and Ireland. Terrestrial species were ommitted if any of their seasonal BirdLife ranges (migrants and partial migrants) or their resident range (resident and partial migrants) did not overlap with at least 70% of a suitable range layer (Area of Habitat map) able to verify it. Note that species with passage range only were retained as no Area of Habitat map is able to verify it.",
     "tab:species_omitted", "species_omitted_aoh.tex"
 )
 
@@ -372,6 +416,12 @@ saveRDS(season_pres_filt, paste0(out_dir, "01_BI_seasonal_presence_aoh.rds"))
 
 # monthly presence (with transience) (no biomes)
 saveRDS(monthly_pres_filt, paste0(out_dir, "01_BI_monthly_presence_aoh.rds"))
+
+overlap_results %>%
+    semi_join(mixed_ids, by = c("sisid", "species")) %>%
+    filter(!is_passage) %>%
+    group_by(species) %>%
+    select(sisid, species, seasonal, has_allowed_aoh, max_allowed_prop, overlaps_gt_80)
 ```
 
 

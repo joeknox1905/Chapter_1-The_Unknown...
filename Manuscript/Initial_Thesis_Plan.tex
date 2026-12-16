@@ -233,15 +233,19 @@ The first chapter of my Phd will focus on aim 1, the impact of avian migration o
 The primary goal of this chapter is to create an extendable and defensible methodological pipeline for analysing the functional contribution of cyclical species to ecosystems.
 Thus, to begin, all analyses will be run on Britain and Ireland (plus crown dependencies), before extending them to a global scale.
 Species functional contributions will be assessed across two scales: regional (eventually global) and biome-level, divided into three levels of temporal granularity: yearly, seasonally and monthly presence.
-First, this multi-scale analysis is necessary to ensure that the local context of migratory status is better characterised for partial migrants with regional/global clustering of their migratory strategies, and that any habitat-dependent effects of migrants on ecosystem functioning are considered in a biologically meaningful context \citep{10.1093/biosci/bix014}.
-Second, accounting for multiple levels of temporal granularity enables me to understand at what point the significance of migratory functional contributions becomes negligible.
+First, this multi-scale analysis is necessary to ensure that the local context of migratory status is better characterised for partial migrants with regional/global clustering of their migratory strategies.
+Second, any habitat-dependent effects of migrants on ecosystem functioning will be considered in a more biologically meaningful context by using biome polygons as opposed to arbitrary grid cells \citep{10.1093/biosci/bix014}.
+Lastly, accounting for multiple levels of temporal granularity enables me to understand at what point the significance of migratory functional contributions may become negligible.
 
 \subsection{Pre-processing}\label{subsec5}
 
-
 Pre-processing will involve characterising yearly (all species, or those in Britain and Ireland) monthly and seasonal species assemblages.
-This will be achieved by clipping and verifying seasonal range maps (resident, breeding, non-breeding and passage)  from BirdLife International using terra() and sf() packages, following \citet{Bellv2026}.
+This will be achieved by clipping and verifying seasonal range maps (resident, breeding, non-breeding and passage) from BirdLife International using terra() and sf() packages, following \citet{Bellv2026}.
 To increase the accuracy of BirdLife range maps, given their coarser resolution \cite{Hurlbert2007}, species ranges will be verified by assessing their broad overlap with Area of Habitat maps (AOH).
+The threshold for inclusion of species in any assemblage will be set at a 70\% overlap of their Birdlife range with their AOH maps, given initial sensitivity checks and previous studies finding expert range map coverage by AOH maps to vary by +/- 30\% between species \cite{Lumbierres2022}.
+Passage range species will be kept, given their 
+Further, since seabirds do not possess AOH maps \cite{Lumbierres2022}, such filtering 
+
 This may flag species with ranges that have unsuitable habitat but, primarily it serves the purpose of filtering out seabirds with no terrestrial range, for which no area of habitat maps are compiled (see \citep{Lumbierres2022}).
 This refinement is especially important for the biome analysis in which species will be grouped by functional biome using rasters of ecosystem functional groups from the Global Ecosystem Typology aggregated to the functional biome level \citep{Keith2022}.
 Here, transitional biomes such as marine-terrestrial will be included to better characterise the contribution of terrestrial breeding seabirds to functional diversity, and thus coastal boundaries and offshore islands are important.

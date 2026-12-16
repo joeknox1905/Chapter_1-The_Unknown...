@@ -19,7 +19,7 @@ thesis plan- need to finishe writing imminiently, want figure also done by end o
 
 
 rest of week: 
-thesis plan (and maybe caleb workshop if decide to do species-level metric)
+thesis plan (and maybe caleb workshop if decide to do species-level metric, note that this is based on continuous morphological traits i.e. wing span, not discrete data)
 
 
 over christmas:

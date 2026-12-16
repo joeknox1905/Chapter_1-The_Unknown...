@@ -134,8 +134,11 @@ ranges <- range_sf %>%
 hits <- unique(unlist(st_intersects(land, ranges))) # get as vector
 ranges_land <- ranges[sort(hits), ] # subset species to only these overlapping species in increasing order (smallest range overlap first)
 
+
 # crop polygons to bounding box of britain and ireland before making valid to avoid processing hang (as otherwise cropping larger polygons outside extent)
 ranges_local <- st_crop(ranges_land, st_bbox(land))
+
+valid_poly <- st_is_valid(ranges_local)
 
 # get multipolygons that are self-intersecting (i.e. not valid) and make valid
 # note takes a long time
@@ -144,6 +147,10 @@ if (!all(valid_poly)) { # none not valid
     ranges_local[!valid_poly, ]
   )
 }
+
+ranges_land <- ranges_local
+
+saveRDS(ranges_land, file.path(out_dir, "01. BI_ranges_land.rds"))
 
 # perform below if not valid
 # ranges_land <- ranges_local # make valid

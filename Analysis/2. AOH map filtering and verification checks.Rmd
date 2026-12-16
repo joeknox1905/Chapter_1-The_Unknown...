@@ -352,8 +352,162 @@ saveRDS(monthly_pres_filt, paste0(out_dir, "01_BI_monthly_presence_aoh.rds"))
 ```
 
 
+Testing an overlap threshold of aoh maps with 80% of birdlife range for all species (except passage)
+
+```{r}
 
 
+# Find all AOH .tif maps matching Britain & Ireland species
+aoh_maps <- tibble(path = list.files(aoh_dir, pattern = "\\.tif$", recursive = TRUE, full.names = TRUE)) %>%
+    mutate(
+        m = str_match(
+            tools::file_path_sans_ext(basename(path)), # get names of files excluding the .tif extension
+            regex("^FRC_(\\d+)_(Breeding|Nonbreeding|Resident)$", ignore_case = TRUE) # specify file structure names
+        ),
+        sisid = as.numeric(m[, 2]), # extract sisid from aoh map file
+        layer = tolower(m[, 3])
+    ) %>% # convert aoh map layer names to lower case
+    filter(!is.na(sisid), sisid %in% assemblage$sisid) %>%
+    select(path, sisid, layer)
+
+
+# Which AOH layers can verify each BirdLife seasonal range type
+range_comps <- tribble(
+    ~seasonal, ~layer,
+    1, "resident",
+    1, "breeding",
+    1, "nonbreeding",
+    2, "resident",
+    2, "breeding",
+    3, "resident",
+    3, "nonbreeding",
+    4, "resident" # only resident aoh maps can verify passage range so most species with passage range will not be assessed for habitat suitability
+)
+
+get_overlap_prop_native <- function(sp_polygon, file_path, touches = FALSE, area_crs = "EPSG:3035") { #project to LAEA CRS for area calculations in equal area
+  if (nrow(sp_polygon) == 0) { #ensure all species have a BirdLife polygon
+    return(0)
+  }
+
+  r<- load.rast(file_path)
+
+#project species polygon as vector to the crs of aoh map rasters
+  sp_r_crs <- terra::project(terra::vect(sp_polygon), terra::crs(r)) 
+
+#if the rectangular bounds of the projected BirdLife polygons and the aoh maps intersect, then proceed
+  if (!terra::relate(terra::ext(sp_r_crs), terra::ext(r), "intersects")) {
+    return(0)
+  }
+
+
+r_crop <- terra::crop(r, terra::ext(sp_r_crs), snap = "out") #crop species' birdlife polygons to the extent of aoh maps, aligning with the nearest cell boundaries outside the extent of the polygon
+  r_suit <- terra::ifel(r_crop > 0, 1, NA) #if aoh map cells inside polygon is >0 assign 1, if not assign NA
+  r_mask <- terra::mask(r_suit, sp_r_crs, touches = touches) #mask cells that are not inside the birdlife polygon extent as NA, with cell inclusion determined by center point of cell (touches = FALSE).
+
+#convert suitable habitat rasters to polygons by aggregatin grid cells (dissolve = TRUE) that equal 1 i.e. inside extent of birdlife range polygon
+suit_polys <- terra::as.polygons(r_mask, dissolve = TRUE)
+  if (is.null(suit_polys) || nrow(suit_polys) == 0) { # if no aoh polygons or all grid cells = 0 then return 0
+    return(0)
+  }
+
+#project species polygons and aoh polygons to equal area LAEA 3035 for area calculations
+  sp_eq   <- terra::project(sp_r_crs, area_crs)
+  suit_eq <- terra::project(suit_polys, area_crs)
+
+#get intersection of species range polygons with species aoh map polygons
+  inter_eq <- terra::intersect(sp_eq, suit_eq)
+  if (is.null(inter_eq) || nrow(inter_eq) == 0) {
+    return(0)
+  }
+
+  sp_area <- sum(terra::expanse(sp_eq, unit = "m2")) # get area of species Birdlife range polygons
+  ov_area <- sum(terra::expanse(inter_eq, unit = "m2"))#get the overlap of species Birdlife range polygons with species aoh map polygons
+
+#calculate proportional overlap to assess against 80% range overlap threshold
+
+  if (sp_area == 0) return(0)
+  ov_area / sp_area
+}
+
+
+# Loop through each species x seasonal Birdlife range
+sp_seasons <- assemblage %>%
+  distinct(sisid, species, seasonal)
+
+create list
+results_list <- vector("list", nrow(sp_seasons))
+
+get species, range types and ids
+for (i in seq_len(nrow(sp_seasons))) {
+  s_id  <- sp_seasons$sisid[i]
+  sp_nm <- sp_seasons$species[i]
+  s_rt  <- sp_seasons$seasonal[i]
+
+#get species polygons in assemblage from sf object
+  sp_poly <- ranges_land %>%
+    filter(sisid == s_id, seasonal == s_rt)
+
+# extract the range types that each aoh map can verify
+  allowed_layers <- range_comps$layer[range_comps$seasonal == s_rt]
+
+#get the aoh maps for these species' layers that can verify a range type
+  allowed_files <- aoh_maps %>%
+    filter(sisid == s_id, layer %in% allowed_layers) %>%
+    pull(path)
+
+#get the aoh maps for the species' layers that cannot verify any of their range types
+  other_files <- aoh_maps %>%
+    filter(sisid == s_id, !layer %in% allowed_layers) %>%
+    pull(path)
+
+#get the species with at least one aoh map that can verify a seasonal range type
+  has_allowed_aoh <- length(allowed_files) > 0
+
+# for the allowed aoh layers, get proportional overlap with the birdlife ranges it can verify
+  allowed_props <- if (has_allowed_aoh) {
+    vapply(allowed_files, function(p) get.overlap.prop(sp_poly, p), numeric(1))
+  } else {
+    numeric(0)
+  }
+
+  max_allowed_prop <- if (has_allowed_aoh) max(allowed_props) else NA_real_ #get maximum overlap of birdlife range with aoh map
+  overlaps_allowed <- if (has_allowed_aoh) any(allowed_props > 0) else FALSE #get overlaps that are >0%
+  overlaps_gt_80   <- if (has_allowed_aoh) any(allowed_props > 0.80) else FALSE #get overlaps that are >80% threshold
+
+# get proportional overlap of aoh maps that cannot verify any of a species ranges with those ranges to assess mismatches (i.e. passage species)
+  other_props <- if (length(other_files) > 0) {
+    vapply(other_files, function(p) get.overlap.prop(sp_poly, p), numeric(1))
+  } else {
+    numeric(0)
+  }
+
+#get mismatched overlaps
+  overlaps_other_layer <- if (length(other_files) > 0) any(other_props > 0) else FALSE
+
+# get passage species for fallback as none of their aoh maps can verify their birdlife range so will keep all passage birdlife range whether suitable or not
+  is_passage <- (s_rt == 4) 
+  # Retain all passage ranges (seasonal == 4) plus non-passage ranges with >80% overlap
+  keep_range <- is_passage | overlaps_gt_80 #keep any range that is passage or has an overlap of 80% with aoh-suitable habitat maps 
+
+  results_list[[i]] <- tibble(
+    sisid                = s_id,
+    species              = sp_nm,
+    seasonal             = s_rt,
+    is_passage           = is_passage,
+    has_allowed_aoh      = has_allowed_aoh,
+    max_allowed_prop     = max_allowed_prop,
+    overlaps_allowed     = overlaps_allowed,
+    overlaps_gt_80       = overlaps_gt_80,
+    overlaps_other_layer = overlaps_other_layer,
+    keep_range           = keep_range
+  )
+}
+
+overlap_results <- bind_rows(results_list)
+
+
+
+```
 
 
 

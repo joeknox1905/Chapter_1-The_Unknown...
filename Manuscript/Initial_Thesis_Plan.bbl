@@ -1,4 +1,4 @@
-\begin{thebibliography}{99}
+\begin{thebibliography}{103}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -170,6 +170,14 @@ Kadambari Devarajan, Mason Fidino, Zach~J. Farris, Solny~A. Adalsteinsson, Gabri
 \newblock ISSN 2375-2548.
 \newblock \doi{10.1126/sciadv.ado3843}.
 
+\bibitem[Dinerstein et~al.(2017)Dinerstein, Olson, Joshi, Vynne, Burgess, Wikramanayake, Hahn, Palminteri, Hedao, Noss, Hansen, Locke, Ellis, Jones, Barber, Hayes, Kormos, Martin, Crist, Sechrest, Price, Baillie, Weeden, Suckling, Davis, Sizer, Moore, Thau, Birch, Potapov, Turubanova, Tyukavina, de~Souza, Pintea, Brito, Llewellyn, Miller, Patzelt, Ghazanfar, Timberlake, Klöser, Shennan-Farpón, Kindt, Lillesø, van Breugel, Graudal, Voge, Al-Shammari, and Saleem]{10.1093/biosci/bix014}
+Eric Dinerstein, David Olson, Anup Joshi, Carly Vynne, Neil~D. Burgess, Eric Wikramanayake, Nathan Hahn, Suzanne Palminteri, Prashant Hedao, Reed Noss, Matt Hansen, Harvey Locke, Erle~C Ellis, Benjamin Jones, Charles~Victor Barber, Randy Hayes, Cyril Kormos, Vance Martin, Eileen Crist, Wes Sechrest, Lori Price, Jonathan E.~M. Baillie, Don Weeden, Kierán Suckling, Crystal Davis, Nigel Sizer, Rebecca Moore, David Thau, Tanya Birch, Peter Potapov, Svetlana Turubanova, Alexandra Tyukavina, Nadia de~Souza, Lilian Pintea, José~C. Brito, Othman~A. Llewellyn, Anthony~G. Miller, Annette Patzelt, Shahina~A. Ghazanfar, Jonathan Timberlake, Heinz Klöser, Yara Shennan-Farpón, Roeland Kindt, Jens-Peter~Barnekow Lillesø, Paulo van Breugel, Lars Graudal, Maianna Voge, Khalaf~F. Al-Shammari, and Muhammad Saleem.
+\newblock An ecoregion-based approach to protecting half the terrestrial realm.
+\newblock \emph{BioScience}, 67\penalty0 (6):\penalty0 534--545, 06 2017.
+\newblock ISSN 0006-3568.
+\newblock \doi{10.1093/biosci/bix014}.
+\newblock URL \url{https://doi.org/10.1093/biosci/bix014}.
+
 \bibitem[Domisch et~al.(2025)Domisch, Schroer, Kimmig, Kiefer, Arlinghaus, Meester, Dickerson, Eisenhauer, Govaert, Grigoropoulou, Grossart, He, Hilt, Hölker, Jähnig, Kalinkat, Kolb, Leger, Mehner, Mietchen, Prochnow, Scheunemann, Stoffers, Theuerl, Torres-Cambas, Flocco, and Overmann]{Domisch2025}
 Sami Domisch, Sibylle Schroer, Sophia Kimmig, Sarah Kiefer, Robert Arlinghaus, Luc~De Meester, Ashton~L Dickerson, Nico Eisenhauer, Lynn Govaert, Afroditi Grigoropoulou, Hans-Peter Grossart, Fengzhi He, Sabine Hilt, Franz Hölker, Sonja Jähnig, Gregor Kalinkat, Steffen Kolb, Theo Leger, Thomas Mehner, Daniel Mietchen, Annette Prochnow, Nicole Scheunemann, Twan Stoffers, Susanne Theuerl, Yusdiel Torres-Cambas, Cecilia Flocco, and Jörg Overmann.
 \newblock The hidden dimensions of biodiversity.
@@ -244,6 +252,13 @@ Madhurankhi Goswami, Purnita Bhattacharyya, Indranil Mukherjee, and Prosun Tribe
 \newblock Functional diversity: An important measure of ecosystem functioning.
 \newblock \emph{Advances in Microbiology}, 07:\penalty0 82--93, 10 2016.
 \newblock \doi{10.4236/aim.2017.71007}.
+
+\bibitem[Guillerme(2018)]{Guillerme2018}
+Thomas Guillerme.
+\newblock disprity: A modular r package for measuring disparity.
+\newblock \emph{Methods in Ecology and Evolution}, 9:\penalty0 1755--1763, 7 2018.
+\newblock ISSN 2041-210X.
+\newblock \doi{10.1111/2041-210X.13022}.
 
 \bibitem[Guillerme et~al.(2020)Guillerme, Puttick, Marcy, and Weisbecker]{Guillerme2020}
 Thomas Guillerme, Mark~N. Puttick, Ariel~E. Marcy, and Vera Weisbecker.
@@ -343,6 +358,13 @@ Jan~Bernhard Kalusche, Gregor Scheiffarth, Lucie Kuczynski, Katrin Böhning-Gaes
 \newblock ISSN 19486596.
 \newblock \doi{10.21425/fob.19.168424}.
 
+\bibitem[Keith et~al.(2022)Keith, Ferrer-Paris, Nicholson, Bishop, Polidoro, Ramirez-Llodra, Tozer, Nel, Nally, Gregr, Watermeyer, Essl, Faber-Langendoen, Franklin, Lehmann, Etter, Roux, Stark, Rowland, Brummitt, Fernandez-Arcaya, Suthers, Wiser, Donohue, Jackson, Pennington, Iliffe, Gerovasileiou, Giller, Robson, Pettorelli, Andrade, Lindgaard, Tahvanainen, Terauds, Chadwick, Murray, Moat, Pliscoff, Zager, and Kingsford]{Keith2022}
+David~A. Keith, José~R. Ferrer-Paris, Emily Nicholson, Melanie~J. Bishop, Beth~A. Polidoro, Eva Ramirez-Llodra, Mark~G. Tozer, Jeanne~L. Nel, Ralph~Mac Nally, Edward~J. Gregr, Kate~E. Watermeyer, Franz Essl, Don Faber-Langendoen, Janet Franklin, Caroline E.~R. Lehmann, Andrés Etter, Dirk~J. Roux, Jonathan~S. Stark, Jessica~A. Rowland, Neil~A. Brummitt, Ulla~C. Fernandez-Arcaya, Iain~M. Suthers, Susan~K. Wiser, Ian Donohue, Leland~J. Jackson, R.~Toby Pennington, Thomas~M. Iliffe, Vasilis Gerovasileiou, Paul Giller, Belinda~J. Robson, Nathalie Pettorelli, Angela Andrade, Arild Lindgaard, Teemu Tahvanainen, Aleks Terauds, Michael~A. Chadwick, Nicholas~J. Murray, Justin Moat, Patricio Pliscoff, Irene Zager, and Richard~T. Kingsford.
+\newblock A function-based typology for earth’s ecosystems.
+\newblock \emph{Nature}, 610:\penalty0 513--518, 10 2022.
+\newblock ISSN 0028-0836.
+\newblock \doi{10.1038/s41586-022-05318-4}.
+
 \bibitem[Kendon et~al.(2025)Kendon, Doherty, Hollis, Carlisle, Packman, Jevrejeva, Matthews, Williams, Garforth, and Sparks]{Kendon2025}
 Mike Kendon, Amy Doherty, Dan Hollis, Emily Carlisle, Stephen Packman, Svetlana Jevrejeva, Andrew Matthews, Joanne Williams, Judith Garforth, and Tim Sparks.
 \newblock State of the uk climate in 2024.
@@ -386,6 +408,13 @@ Ty~Loft, Imma~Oliveras Menor, Nicola Stevens, Robert Beyer, Hayley~S. Clements, 
 \newblock \emph{Nature}, 649:\penalty0 104--112, 1 2026.
 \newblock ISSN 0028-0836.
 \newblock \doi{10.1038/s41586-025-09660-1}.
+
+\bibitem[Lumbierres et~al.(2022)Lumbierres, Dahal, Soria, Marco, Butchart, Donald, and Rondinini]{Lumbierres2022}
+Maria Lumbierres, Prabhat~Raj Dahal, Carmen~D. Soria, Moreno~Di Marco, Stuart H.~M. Butchart, Paul~F. Donald, and Carlo Rondinini.
+\newblock Area of habitat maps for the world’s terrestrial birds and mammals.
+\newblock \emph{Scientific Data}, 9:\penalty0 749, 12 2022.
+\newblock ISSN 2052-4463.
+\newblock \doi{10.1038/s41597-022-01838-w}.
 
 \bibitem[López-Segoviano et~al.(2025)López-Segoviano, Nuñez-Rosas, Arenas-Navarro, Huerta-Ramos, and del Coro~Arizmendi]{Lpez-Segoviano2025}
 Gabriel López-Segoviano, Laura~E. Nuñez-Rosas, Maribel Arenas-Navarro, Guillermo Huerta-Ramos, and María del Coro~Arizmendi.

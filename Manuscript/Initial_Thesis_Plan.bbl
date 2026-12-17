@@ -1,9 +1,12 @@
-\begin{thebibliography}{103}
+\begin{thebibliography}{109}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[McT()]{McTavish2025}
+
 
 \bibitem[Almeida et~al.(2023)Almeida, Bochio, Calsavara, Marques, and dos Anjos]{https://doi.org/10.1111/ibi.13189}
 Bia~A. Almeida, Gabriela~M. Bochio, Larissa~C. Calsavara, Fernanda~C. Marques, and Luiz dos Anjos.
@@ -60,6 +63,11 @@ W.~Alice Boyle.
 \newblock ISSN 1938-4254.
 \newblock \doi{10.1642/AUK-16-228.1}.
 \newblock URL \url{https://doi.org/10.1642/AUK-16-228.1}.
+
+\bibitem[Brooks et~al.(2019)Brooks, Pimm, Akçakaya, Buchanan, Butchart, Foden, Hilton-Taylor, Hoffmann, Jenkins, Joppa, Li, Menon, Ocampo-Peñuela, and Rondinini]{Brooks2019}
+Thomas~M. Brooks, Stuart~L. Pimm, H.~Resit Akçakaya, Graeme~M. Buchanan, Stuart~H.M. Butchart, Wendy Foden, Craig Hilton-Taylor, Michael Hoffmann, Clinton~N. Jenkins, Lucas Joppa, Binbin~V. Li, Vivek Menon, Natalia Ocampo-Peñuela, and Carlo Rondinini.
+\newblock Measuring terrestrial area of habitat (aoh) and its utility for the iucn red list, 2019.
+\newblock ISSN 01695347.
 
 \bibitem[Brosse et~al.(2021)Brosse, Charpin, Su, Toussaint, Herrera‐R, Tedesco, and Villéger]{Brosse2021}
 Sébastien Brosse, Nicolas Charpin, Guohuan Su, Aurèle Toussaint, Guido~A. Herrera‐R, Pablo~A. Tedesco, and Sébastien Villéger.
@@ -132,6 +140,13 @@ Katie Crawford, Ruby Orsman, Laura Parry, Thomas O'Hagan, and Julia Nowack.
 \newblock ISSN 0306-4565.
 \newblock \doi{https://doi.org/10.1016/j.jtherbio.2025.104186}.
 \newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0306456525001433}.
+
+\bibitem[Dahal et~al.(2022)Dahal, Lumbierres, Butchart, Donald, and Rondinini]{gmd-15-5093-2022}
+P.~R. Dahal, M.~Lumbierres, S.~H.~M. Butchart, P.~F. Donald, and C.~Rondinini.
+\newblock A validation standard for area of habitat maps for terrestrial birds and mammals.
+\newblock \emph{Geoscientific Model Development}, 15\penalty0 (13):\penalty0 5093--5105, 2022.
+\newblock \doi{10.5194/gmd-15-5093-2022}.
+\newblock URL \url{https://gmd.copernicus.org/articles/15/5093/2022/}.
 
 \bibitem[Dausmann and Cooper(2026)]{https://doi.org/10.1111/gcb.70659}
 Kathrin~H. Dausmann and Christine~Elizabeth Cooper.
@@ -472,6 +487,10 @@ Brian~J. McGill, Maria Dornelas, Nicholas~J. Gotelli, and Anne~E. Magurran.
 \newblock \doi{https://doi.org/10.1016/j.tree.2014.11.006}.
 \newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0169534714002456}.
 
+\bibitem[Miller et~al.(2026)Miller, Reyes, and McTavish]{Miller2026}
+Eliot~T. Miller, Luna Luisa~Sánchez Reyes, and Emily~Jane McTavish.
+\newblock clootl: an r package for accessing and manipulating a complete, versioned avian phylogeny, 4 2026.
+
 \bibitem[Neumann et~al.(2022)Neumann, Davis, Fuhlendorf, Andersson, Elmore, and Goodman]{Neumann2022}
 L.~K. Neumann, C.~A. Davis, S.~D. Fuhlendorf, K.~Andersson, R.~D. Elmore, and L.~E. Goodman.
 \newblock Understanding how diel and seasonal rhythms affect the movements of a small non‐migratory bird.
@@ -636,12 +655,26 @@ Yan-Fang Song, Xiao-Long Liu, Jia-Jia Liu, Qing-Qing Li, Xian-Qi Li, Wen-Zhu Lu,
 \newblock \doi{10.1073/pnas.2507870122}.
 \newblock URL \url{https://www.pnas.org/doi/abs/10.1073/pnas.2507870122}.
 
+\bibitem[Stewart et~al.(2025)Stewart, Venditti, Carmona, Baker, Clements, Tobias, and González-Suárez]{Stewart2025}
+Kerry Stewart, Chris Venditti, Carlos~P. Carmona, Joanna Baker, Chris Clements, Joseph~A. Tobias, and Manuela González-Suárez.
+\newblock Threat reduction must be coupled with targeted recovery programmes to conserve global bird diversity.
+\newblock \emph{Nature Ecology \& Evolution}, 9:\penalty0 1499--1511, 6 2025.
+\newblock ISSN 2397-334X.
+\newblock \doi{10.1038/s41559-025-02746-z}.
+
 \bibitem[Stewart et~al.(2022)Stewart, Voskamp, Santini, Biber, Devenish, Hof, Willis, and Tobias]{https://doi.org/10.1111/ele.13830}
 Peter~S. Stewart, Alke Voskamp, Luca Santini, Matthias~F. Biber, Adam J.~M. Devenish, Christian Hof, Stephen~G. Willis, and Joseph~A. Tobias.
 \newblock Global impacts of climate change on avian functional diversity.
 \newblock \emph{Ecology Letters}, 25\penalty0 (3):\penalty0 673--685, 2022.
 \newblock \doi{https://doi.org/10.1111/ele.13830}.
 \newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/ele.13830}.
+
+\bibitem[Tattersall(2006)]{Tattersall2006}
+Ian Tattersall.
+\newblock The concept of cathemerality: History and definition.
+\newblock \emph{Folia Primatologica}, 77:\penalty0 7--14, 2 2006.
+\newblock ISSN 0015-5713.
+\newblock \doi{10.1159/000089692}.
 
 \bibitem[Tilman et~al.(1997)Tilman, Knops, Wedin, Reich, Ritchie, and Siemann]{doi:10.1126/science.277.5330.1300}
 David Tilman, Johannes Knops, David Wedin, Peter Reich, Mark Ritchie, and Evan Siemann.

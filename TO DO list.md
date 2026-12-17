@@ -15,18 +15,16 @@ To do:
 
 
 tommorow:
-thesis plan- need to finishe writing imminiently, want figure also done by end of week
-
-
-rest of week: 
-thesis plan (and maybe caleb workshop if decide to do species-level metric, note that this is based on continuous morphological traits i.e. wing span, not discrete data)
+figure, SEND THOMAS DRAFT
 
 
 over christmas:
+Disprity workshop
 finish thesis plan
 run global PCA on range-based definition
 run disprity metrics on range-based definition
 start taxonomic mismatching if poss for running again on dufour definitions
+
 
 
 next week and over christmas in general:

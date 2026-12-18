@@ -54,7 +54,7 @@ next week and over christmas in general:
 [] activity period collation
 
 
-#n.b. use this command to bash each time to update bib file and report at the same time and clean and rebuild latexmk -cd -CA && latexmk -cd -pdf Initial_Thesis_Plan.tex
+#n.b. use this command to bash each time to update bib file and report at the same time and clean and rebuild:  latexmk -cd -CA && latexmk -cd -pdf Initial_Thesis_Plan.tex
 
 # later down the line will need to control for pseudoreplication- i.e. spatial autocorrelation if using modelling e.g. species from ecoregions that are more close together (1|ecoregion) for this, may be more similar in their functional uniqueness due to more similar cliamtic, habitat, soil conditions etc...
 

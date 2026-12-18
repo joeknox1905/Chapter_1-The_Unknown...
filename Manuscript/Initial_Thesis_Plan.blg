@@ -11,8 +11,6 @@ I'm skipping whatever remains of this entry
  : doi:10.1073/pnas.2409658122
  :                            ,
 I'm skipping whatever remains of this entry
-Warning--I didn't find a database entry for "tab1"
-Warning--I didn't find a database entry for "tab2"
 Warning--to sort, need author or key in McTavish2025
 Warning--empty author in McTavish2025
 Warning--empty title in McTavish2025
@@ -21,7 +19,7 @@ Warning--empty year in McTavish2025
 Warning--empty year in McTavish2025
 You've used 109 entries,
             2773 wiz_defined-function locations,
-            1411 strings with 45718 characters,
+            1409 strings with 45710 characters,
 and the built_in function-call counts, 92477 in all, are:
 = -- 7395
 > -- 9962

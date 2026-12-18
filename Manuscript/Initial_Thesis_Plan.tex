@@ -35,7 +35,7 @@
 
 
 %cover page
-\title{Initial Thesis Plan: How does Cyclical Change Impact Functional Diversity, Ecosystem Response and Resilience across Ecoregions?} 
+\title{Initial Thesis Plan: How Does Cyclical Change Impact Functional Diversity, Niche structure and Ecosystem Processes in the Present and Future?} 
 \author{Joe knox}
 \date{26/10/2026}
 
@@ -190,8 +190,8 @@ Following \citet{Tucker2017} and \citet{Guillerme2025}, these facets will addres
 For each aim, the same metrics will be used to enable cross-comparison and continuity across chapters \ref{tab:1}.
 Functional uniqueness will be determined using two metrics measured at the species-level: distance from the centroid of the reference group, and distance from the five nearest neighbours \citep[functional isolation, see][]{Marino2025}.
 Secondly, in opposition to the Hutchonsian niche concept based on the essential niche of a species \citep{Blonder2018}, to determine functional specialisation, the realised niche of each species will be approximated by adapting the concept of functional optimality developed by \citet{POLLOCK2025455} for paleobiology studies.
-Given information on foraging niche is now widely available \citep[e.g., Gavin's beak dataset][]{https://doi.org/10.1111/geb.70197}, this framework will be employed to determine the adaptive peak of each niche (preliminarily the midpoint of a regression line through an ellipsoid of all species traits within the niche along PC1 vs 2). %JK:TG<- not really sure about this?
-The multivariate euclidean distance of each species from this 'peak' will then be calculated, with a closer distance taken to mean that the species is more specialised to the niche.
+Given information on foraging niche is now widely available \citep[e.g., Gavin's beak dataset][]{https://doi.org/10.1111/geb.70197}, this framework will be employed to determine the adaptive peak of each niche (preliminarily the centroid of an ellipsoid of all species traits within the niche along PC1 vs 2). %JK:TG<- not really sure about this?
+The multivariate euclidean distance of each species from this 'ellipsoid peak' will then be calculated, with a closer distance taken to mean that the species is more specialised to the niche.
 This definition of the realised niche differs from that of previous macroecology studies \citep[e.g.][]{Avidad2025} in that intrinsic traits rather than abiotic conditions will be used to estimate the relationship of each species to a given niche, providing a more direct link to fitness.
 Thus, whilst the functional unqiueness metrics resolves the regularity and density of cyclical species in trait space (i.e. the 'redundancy' of their functional contribution), the functional specialisation metric characterises the position of each species within trait space (i.e. what their functional contribution is)\citep{Guillerme2020,Mammola2021, Guillerme2020}.
 The latter more directly links a species' trait composition to it's niche and thus the ecosystem services it may provide.
@@ -229,7 +229,7 @@ Other migratory status and diel groups \\
 \multicolumn{4}{@{\hspace{4pt}}l}{\textbf{Patterns (What): metrics used for all aims}} \\
 Functional uniqueness & \multicolumn{3}{l}{Distance to the reference group centroid} \\
  & \multicolumn{3}{l}{Five nearest-neighbour distance} \\
-Functional specialisation & \multicolumn{3}{p{8.6cm}}{\raggedright Multivariate Euclidean distance to the regression midpoint (PC1 vs.\ PC2) of each foraging niche's ordinated ellipsoid} \\
+Functional specialisation & \multicolumn{3}{p{8.6cm}}{\raggedright Multivariate Euclidean distance to the centroid of each foraging niche's ordinated ellipsoid} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -326,8 +326,8 @@ Thus, if the functional outliers tend to represent aerial frugivores, whilst the
 Repeating such metrics across functional biomes, which distinguish tropical from temperate ecosystems, will partly elucidate whether there is a latitudinal effect of migrants on functional contribution as in \citep{Bellv2026} which may reveal gradients in competitive interactions between migrants and residents \citep{Eyres2020, LAURETO2015112}
 Further, trait combinations that are more redundant across migrants and residents in some biomes but not others would suggest potential convergence on traits linked to habitat, and therefore that biomes may differ in the ecosystem services that they provide.
 
-To investigate thes effect of migrants on niche structure and ecosystem processed further, functional specialisation will be measured as the mulitvariate euclidean distance of each species to the mid point of a regression line through an ordinated ellipsoid of the niche in trait space.
-The ellipsoid of the niche will be determined by projecting the pc scores of all species in the specialist foraging niches of interest in Avoniche \citep{https://doi.org/10.1111/geb.70197} (or Gavin's beak dataset) onto the major axes of the full trait space, similar to \cite{POLLOCK2025455}.
+To investigate thes effect of migrants on niche structure and ecosystem processed further, functional specialisation will be measured as the mulitvariate Euclidean distance of each species to the centroid of an ordinated ellipsoid of all species' traits within each niche of interest.
+The ellipsoid of the niche will be determined by projecting the pc scores of all species in the specialist foraging niches of interest (as defined in Avoniche, \citep{https://doi.org/10.1111/geb.70197}, or Gavin's beak dataset) onto the major axes of the full trait space, similar to \cite{POLLOCK2025455}.
 Unlike the functional uniqueness metrics which are dependent on the species present in the assemblage, this score will not change across seasons or biomes, but the distribution of the functional specialisation scores will change depending on the combination of migrants and residents in each assemblage. 
 For example, taking the example above, if migrants possess functional trait combinations that are close to the 'adaptive peak' of the aerial frugivore niche, whilst most residents are far from this peak, this suggests that migrants are highly specialised to this niche.
 If this is found to be the case in temperate deciduous forests but not in (e.g.) savannas, boreal forests or marshland, then this suggests a biome-dependent effect.

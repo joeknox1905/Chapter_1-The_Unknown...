@@ -180,14 +180,14 @@ From the the above, four key knowledge gaps emerge, each of which will form a ke
 \subsection{Research Objectives}\label{subsec3}
 
 
-Following \citet{Guillerme2025}, the research objectives of my project can be summarised using \citet{anand1994pattern}'s pattern, process and mechanism framework \ref{tab:1}.
+Following \citet{Guillerme2025}, the research objectives of my project can be summarised using \citet{anand1994pattern}'s pattern, process and mechanism framework (Table \ref{tab: 1}).
 The aims above can be considered the mechanism component of the research (i.e. the 'why'). 
 Second, functional turnover due to cyclical change is the process component (the 'how'), which will be studied across migratory status groups, activity periods, taxa and global change scenarios, respectively.
 This provides the first two 'ingredients' necessary to select the best patterns (the 'what') to address the aims above \citep{Guillerme2025,Mammola2021,Guillerme2020}.
 In this case, 'impact' on ecosystem functioning will be determined by the functional contribution of species as two facets: functional uniqueness and functional specialisation, (see Fig2, cite).
 Following \citet{Tucker2017} and \citet{Guillerme2025}, these facets will address variability within groups (migratory status or activity period), and between groups both across time (seasonal and monthly presence) and space (biomes) \citep[also see][]{MCGILL2015104}.
 
-For each aim, the same metrics will be used to enable cross-comparison and continuity across chapters \ref{tab:1}.
+For each aim, the same metrics will be used to enable cross-comparison and continuity across chapters (Table \ref{tab: 1}).
 Functional uniqueness will be determined using two metrics measured at the species-level: distance from the centroid of the reference group, and distance from the five nearest neighbours \citep[functional isolation, see][]{Marino2025}.
 Secondly, in opposition to the Hutchonsian niche concept based on the essential niche of a species \citep{Blonder2018}, to determine functional specialisation, the realised niche of each species will be approximated by adapting the concept of functional optimality developed by \citet{POLLOCK2025455} for paleobiology studies.
 Given information on foraging niche is now widely available \citep[e.g., Gavin's beak dataset][]{https://doi.org/10.1111/geb.70197}, this framework will be employed to determine the adaptive peak of each niche (preliminarily the centroid of an ellipsoid of all species traits within the niche along PC1 vs 2). %JK:TG<- not really sure about this?
@@ -202,7 +202,7 @@ The latter more directly links a species' trait composition to it's niche and th
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
 \caption{Mechanisms, processes and patterns underlying Aims 1--4, following the framework of \citet{anand1994pattern} and \citet{Guillerme2025}. All aims (mechanisms) assess functional contribution as the pattern of interest using the same three metrics (bottom) across the processes of either annual and seasonal (aim 1) cyclical change, daily (aim 2) cyclical change, both (aim 3), or both under global change (aim 4) . However, the first metric, 'distance to the other group centroid' will differ in the group each species is compared to (centroid comparison) depending on the aim. The other two metrics will be computed at the species level, either globally or for each biome.}
-\label{tab:1}
+\label{tab: 1}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.7cm}}
 \toprule
 \textbf{Mechanism (Why)} & \textbf{Process (How)} & \textbf{Groups compared} & \textbf{Centroid reference} \\
@@ -264,10 +264,10 @@ For Britain and Ireland these checks have resulted in a yearly assemblage of 182
 
 \subsection{Defining migratory status}\label{subsec5}
 
-Migratory status will be first defined based on seasonal range as one of strict migrant, partial migrant or strict resident \ref{tab:2}.
+Migratory status will be first defined based on seasonal range as one of strict migrant, partial migrant or strict resident (Table \ref{tab: 2}).
 Secondarily, to understand how the contribution of migrants differs with migration distance and direction, migrants and partial migrants will be classified based on distance of migration \citep{https://doi.org/10.1111/jbi.13700} and directionality of movement (directional or dispersive) \citep{Eyres2017}, although see \citet{Eyres2017} for resolution issues relating to dispersive migrants \ref{tab:2}.
 Thus, for migratory species, the final definition of migratory status will be in the format: $\text{range-based status\_distance\_directionality}$, where range based definition is either strict migrant or partial migrant, migration distance is one of short, variable or long, and directionality is either directional or dispersive (including altitudinal species) \citep{Eyres2017}.
-Migrants with uncertain seasonality will be exluded from this latter analysis, whilst nomadic migrants, although they be captured by any other status (see \citep{Eyres2017}), will not be idenitified independently since their movements are not cyclical \ref{tab:2}.
+Migrants with uncertain seasonality will be exluded from this latter analysis, whilst nomadic migrants, although they be captured by any other status (see \citep{Eyres2017}), will not be idenitified independently since their movements are not cyclical (Table \ref{tab: 2}).
 
 
 \begin{table}[H]
@@ -277,7 +277,7 @@ Migrants with uncertain seasonality will be exluded from this latter analysis, w
 \renewcommand{\arraystretch}{1.3}
 \addtolength{\extrarowheight}{2pt}
 \caption{Definitions and justifications for the classification of migratory status.First, BirdLife seasonal range maps are used to define partial versus strict migrants and residents. This will be defined at the global and biome scale for the global and biome analyses, respectively. This categorisation is then supplemented with species-level migration distance and regularity of movement definitions from \citet{https://doi.org/10.1111/jbi.13700}, and \citet{Eyres2017}, respectively. Nomadic migrants and those with unclear movements are omitted.}
-\label{tab:2}
+\label{tab: 2}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\centering\arraybackslash}p{0.9cm}
   >{\raggedright\arraybackslash\hsize=0.9\hsize}X
 }
@@ -314,9 +314,9 @@ Dimensionality will be assessed across all subsets (global assemblage, biome ass
 
 \subsection{Calculating Functional Contribution}\label{subsec7}
 
-The three metrics of functional contribution will be calculated as disparity metrics using three dimension level 2 custom functions \ref{tab:2} from the dispRity package \citep{Guillerme2018}.
+The three metrics of functional contribution will be calculated as disparity metrics using three dimension level 2 custom functions (Table \ref{tab: 1}) from the dispRity package \citep{Guillerme2018}.
 For seasonal and biome analyses, all metrics will be rarified to the least speciose group to ensure that functional contribution is independent of species richness.
-TO assess functional uniqueness, the distance of each migratory status group \ref{tab:2} to the centroid of each other group will first be calculated \ref{tab:1}.
+TO assess functional uniqueness, the distance of each migratory status group to the centroid of each other group will first be calculated (Table \ref{tab: 1}).
 This is a measure of the deviance of migrants and residents from eachother's average trait combinations, returning mutliple distributions of disparity (one for each migratory status group).
 Secondly, the distance of each species to its 5 nearest neighbours will be calculated, returning a single distribution of disparity as a measure of the functional isolation of each species \cite{Marino2025}.
 Metrics will initially be calculated relative to the full global (or Britain and Ireland) trait space, before being repeated on seasonal subsets, biome subsets or seasonal x biome subsets (split by hemisphere) to understand seasonal and biome-scale contributions of migrants versuses residents.

@@ -5,9 +5,6 @@
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[McT()]{McTavish2025}
-
-
 \bibitem[Almeida et~al.(2023)Almeida, Bochio, Calsavara, Marques, and dos
   Anjos]{https://doi.org/10.1111/ibi.13189}
 Bia~A. Almeida, Gabriela~M. Bochio, Larissa~C. Calsavara, Fernanda~C. Marques,
@@ -800,6 +797,17 @@ Brian~J. McGill, Maria Dornelas, Nicholas~J. Gotelli, and Anne~E. Magurran.
 \newblock \doi{https://doi.org/10.1016/j.tree.2014.11.006}.
 \newblock URL
   \url{https://www.sciencedirect.com/science/article/pii/S0169534714002456}.
+
+\bibitem[McTavish et~al.(2025)McTavish, Gerbracht, Holder, Iliff, Lepage,
+  Rasmussen, Redelings, Reyes, and Miller]{McTavish2025}
+Emily~Jane McTavish, Jeff~A. Gerbracht, Mark~T. Holder, Marshall~J. Iliff,
+  Denis Lepage, Pamela~C. Rasmussen, Benjamin~D. Redelings, Luna L.~Sánchez
+  Reyes, and Eliot~T. Miller.
+\newblock A complete and dynamic tree of birds.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 122\penalty0
+  (18):\penalty0 e2409658122, 2025.
+\newblock \doi{10.1073/pnas.2409658122}.
+\newblock URL \url{https://www.pnas.org/doi/abs/10.1073/pnas.2409658122}.
 
 \bibitem[Miller et~al.(2026)Miller, Reyes, and McTavish]{Miller2026}
 Eliot~T. Miller, Luna Luisa~Sánchez Reyes, and Emily~Jane McTavish.

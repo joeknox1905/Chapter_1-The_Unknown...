@@ -3,55 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: Initial_Thesis_Plan.aux
 The style file: plainnat.bst
 Database file #1: References/bibliography_chap1.bib
-"," immediately follows a field name---line 1844 of file References/bibliography_chap1.bib
- : doi:10.1073/pnas.2409658122
- :                            ,
-I'm skipping whatever remains of this entry
-Warning--to sort, need author or key in McTavish2025
-Warning--empty author in McTavish2025
-Warning--empty title in McTavish2025
-Warning--empty journal in McTavish2025
-Warning--empty year in McTavish2025
-Warning--empty year in McTavish2025
 You've used 109 entries,
             2773 wiz_defined-function locations,
-            1409 strings with 45710 characters,
-and the built_in function-call counts, 92477 in all, are:
-= -- 7395
-> -- 9962
+            1415 strings with 46030 characters,
+and the built_in function-call counts, 93093 in all, are:
+= -- 7447
+> -- 10046
 < -- 25
-+ -- 3329
-- -- 3219
-* -- 9537
-:= -- 15461
-add.period$ -- 544
++ -- 3356
+- -- 3246
+* -- 9602
+:= -- 15584
+add.period$ -- 548
 call.type$ -- 109
-change.case$ -- 1398
+change.case$ -- 1408
 chr.to.int$ -- 108
-cite$ -- 225
-duplicate$ -- 2248
-empty$ -- 4201
-format.name$ -- 3353
-if$ -- 18221
+cite$ -- 218
+duplicate$ -- 2250
+empty$ -- 4213
+format.name$ -- 3381
+if$ -- 18339
 int.to.chr$ -- 2
 int.to.str$ -- 1
 missing$ -- 106
-newline$ -- 769
-num.names$ -- 432
-pop$ -- 2411
+newline$ -- 773
+num.names$ -- 436
+pop$ -- 2414
 preamble$ -- 1
-purify$ -- 1290
+purify$ -- 1299
 quote$ -- 0
-skip$ -- 2386
+skip$ -- 2395
 stack$ -- 0
-substring$ -- 2085
-swap$ -- 189
+substring$ -- 2117
+swap$ -- 190
 text.length$ -- 3
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 1199
-warning$ -- 6
-while$ -- 413
+warning$ -- 0
+while$ -- 417
 width$ -- 0
-write$ -- 1849
-(There was 1 error message)
+write$ -- 1860

@@ -3,11 +3,7 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: Initial_Thesis_Plan.aux
 The style file: plainnat.bst
 Database file #1: References/bibliography_chap1.bib
-Repeated entry---line 1731 of file References/bibliography_chap1.bib
- : @article{Hurlbert2007
- :                      ,
-I'm skipping whatever remains of this entry
-"," immediately follows a field name---line 1856 of file References/bibliography_chap1.bib
+"," immediately follows a field name---line 1844 of file References/bibliography_chap1.bib
  : doi:10.1073/pnas.2409658122
  :                            ,
 I'm skipping whatever remains of this entry
@@ -58,4 +54,4 @@ warning$ -- 6
 while$ -- 413
 width$ -- 0
 write$ -- 1849
-(There were 2 error messages)
+(There was 1 error message)

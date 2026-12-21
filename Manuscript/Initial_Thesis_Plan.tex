@@ -191,8 +191,8 @@ Following \citet{Tucker2017} and \citet{Guillerme2025}, these facets will addres
 For each aim, the same metrics will be used to enable cross-comparison and continuity across chapters (Table \ref{tab:1}).
 Functional uniqueness will be determined using two metrics measured at the species-level: distance from the centroid of the reference group, and distance from the five nearest neighbours \citep[functional isolation, see][]{Marino2025}.
 Secondly, in opposition to the Hutchonsian niche concept based on the essential niche of a species \citep{Blonder2018}, to determine functional specialisation, the realised niche of each species will be approximated by adapting the concept of functional optimality developed by \citet{POLLOCK2025455} for paleobiology studies.
-Given information on foraging niche is now widely available \citep[e.g., Gavin's beak dataset][]{https://doi.org/10.1111/geb.70197}, this framework will be employed to determine the adaptive peak of each niche (preliminarily the centroid of an ellipsoid of all species traits within the niche along PC1 vs 2). %JK:TG<- not really sure about this?
-The multivariate euclidean distance of each species from this 'ellipsoid peak' will then be calculated, with a closer distance taken to mean that the species is more specialised to the niche.
+Given information on foraging niche is now widely available \citep[e.g., Gavin's beak dataset][]{https://doi.org/10.1111/geb.70197}, this framework will be employed to determine the adaptive peak of each niche (preliminarily the centroid of an ellipsoid of all species traits within the niche projected onto the major axes of variation (PC1 vs 2), similar to \citep{doi:10.1126/sciadv.adg1641}). 
+The multivariate euclidean distance ('rejection' \citep{doi:10.1126/sciadv.adg1641}) of each species from this 'ellipsoid peak' will then be calculated, with a closer distance taken to mean that the species is more specialised to the niche.
 This definition of the realised niche differs from that of previous macroecology studies \citep[e.g.][]{Avidad2025} in that intrinsic traits rather than abiotic conditions will be used to estimate the relationship of each species to a given niche, providing a more direct link to fitness.
 Thus, whilst the functional unqiueness metrics resolves the regularity and density of cyclical species in trait space (i.e. the 'redundancy' of their functional contribution), the functional specialisation metric characterises the position of each species within trait space (i.e. what their functional contribution is)\citep{Guillerme2020,Mammola2021, Guillerme2020}.
 The latter more directly links a species' trait composition to it's niche and thus the ecosystem services it may provide.
@@ -230,7 +230,7 @@ Other migratory status and diel groups \\
 \multicolumn{4}{@{\hspace{4pt}}l}{\textbf{Patterns ('What', i.e. the metrics)}} \\
 Functional uniqueness & \multicolumn{3}{l}{Distance to the reference group centroid} \\
  & \multicolumn{3}{l}{Five nearest-neighbour distance} \\
-Functional specialisation & \multicolumn{3}{p{8.6cm}}{\raggedright Multivariate Euclidean distance to the centroid of each foraging niche's ordinated ellipsoid} \\
+Functional specialisation & \multicolumn{3}{p{8.6cm}}{\raggedright distance to the centroid of each foraging niche's ordinated ellipsoid} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -253,10 +253,10 @@ Pre-processing will involve characterising yearly (all species, or those in Brit
 This will be achieved first by clipping and verifying seasonal range maps (resident, breeding, non-breeding and passage) from BirdLife International using terra() and sf() packages, following \citet{Bellv2026}, (Figure \ref{fig:1}).
 To incorporate, migratory species that have differing phenologies in the northern and southern hemisphere (n=23), assemblages will be split by hemisphere (e.g. see \citep{Bellv2026}).
 Next, monthly and seasonal presence will be derived by matching each species' range type to its monthly range in the monthly phenology produced by \citet{Bellv2026}, which characterises the yearly phenology of all migratory birds globally.
-To increase the accuracy of BirdLife range maps, given their coarser resolution \cite{Hurlbert2007}, species ranges will be verified by assessing their broad overlap with suitable habitat \citep{Brooks2019} via Area of Habitat maps (AOH), also from BirdLife International \citep{Lumbierres2022, gmd-15-5093-2022}.
-The threshold for inclusion of species in any assemblage will be set at a 70\% overlap of their Birdlife range with their AOH maps, given initial sensitivity checks and previous studies finding expert range map coverage by AOH maps to vary by +/- 30\% between species \cite{Lumbierres2022}.
+To increase the accuracy of BirdLife range maps, given their coarser resolution \citep{Hurlbert2007}, species ranges will be verified by assessing their broad overlap with suitable habitat \citep{Brooks2019} via Area of Habitat maps (AOH), also from BirdLife International \citep{Lumbierres2022, gmd-15-5093-2022}.
+The threshold for inclusion of species in any assemblage will be set at a 70\% overlap of their Birdlife range with their AOH maps, given initial sensitivity checks and previous studies finding expert range map coverage by AOH maps to vary by +/- 30\% between species \citep{Lumbierres2022}.
 Any species with passage range only (n=8 in Britain and Ireland) will be kept, given that non-resident AOH maps are not compiled from passage ranges.
-Further, since seabirds do not possess AOH maps \cite{Lumbierres2022}, their range cannot be assessed for habitat suitability.
+Further, since seabirds do not possess AOH maps \citep{Lumbierres2022}, their range cannot be assessed for habitat suitability.
 However, these species will be included on a case-by-case basis, depending on whether they are exclusively pelagic or have some coastal or offshore Island range within the assemblage. 
 This is especially important for the biome analysis, where assemblages will be based on functional biome as in the Global Ecosystem Typology, using rasters of ecosystem functional groups aggregated to the functional biome level \citep{Keith2022}.
 Whilst core and transitional subterrenean biomes and the core marine biome will be excluded as range maps are unlikely to accurately determine occurrences of pelagic or subterranean species, the transitional marine biomes of marine-terrestrial and marine-freshwater will be included in the analysis.
@@ -306,7 +306,7 @@ Migrants with uncertain seasonality will be exluded from this latter analysis, w
 \subsection{Defining the functional space}\label{subsec6}
 
 
-Next, the ecological niche space of species will be approximated via an ordination of 9 morphological traits from AVONET (which has been cross-compared with a beak-only ordination) in a Principal Component Analysis (PCA), (Figure \ref{fig:1}) \cite{Tobias2022}. 
+Next, the ecological niche space of species will be approximated via an ordination of 9 morphological traits from AVONET (which has been cross-compared with a beak-only ordination) in a Principal Component Analysis (PCA), (Figure \ref{fig:1}) \citep{Tobias2022}. 
 These traits include body mass and wing length that may be important for the avian migrant 'ecomorph' \citep{Sheard2020,Rebollo2026}, but exclude hand wing index and kipp's distance which are derived from traits already in the morphospace, avoiding collinearity, in opposition to studies such as \citet{https://doi.org/10.1002/ecog.07717} and \citet{Stewart2025}.
 Traits will be scaled to ensure a centroid of 0, and logged so that body mass and wing length, which range across several orders of magnitude are weighted equally to other traits.
 To avoid the curse of dimensionality, the dimensions to retain will be selected based on a 95\% threshold, using the select.axes() function from the dispRity package.
@@ -319,7 +319,7 @@ The three metrics of functional contribution will be calculated as disparity met
 For seasonal and biome analyses, all metrics will be rarified to the least speciose group to ensure that functional contribution is independent of species richness.
 TO assess functional uniqueness, the distance of each migratory status group to the centroid of each other group will first be calculated (Table \ref{tab:1}).
 This is a measure of the deviance of migrants and residents from eachother's average trait combinations, returning mutliple distributions of disparity (one for each migratory status group).
-Secondly, the distance of each species to its 5 nearest neighbours will be calculated, returning a single distribution of disparity as a measure of the functional isolation of each species \cite{Marino2025}.
+Secondly, the distance of each species to its 5 nearest neighbours will be calculated, returning a single distribution of disparity as a measure of the functional isolation of each species \citep{Marino2025}.
 Metrics will initially be calculated relative to the full global (or Britain and Ireland) trait space (Figure \ref{fig:1}), before being repeated on seasonal subsets, biome subsets or seasonal x biome subsets (split by hemisphere) to understand seasonal and biome-scale contributions of migrants versuses residents.
 These distributions will help to inform the niches assessed in the functional specialisation analysis.
 For example, if migrants are distributed on average near to the resident centroid, but a few species are distributed far from the centroid, and these species are also functionally isolated (large nearest neighbour distance), this suggests that most migrants represent the trait combinations of residents, but that there are some migrants that are functionally distinct from residents. 
@@ -327,8 +327,8 @@ Thus, if the functional outliers tend to represent aerial frugivores, whilst the
 Repeating such metrics across functional biomes, which distinguish tropical from temperate ecosystems, will partly elucidate whether there is a latitudinal effect of migrants on functional contribution as in \citep{Bellv2026} which may reveal gradients in competitive interactions between migrants and residents \citep{Eyres2020, LAURETO2015112}
 Further, trait combinations that are more redundant across migrants and residents in some biomes but not others would suggest potential convergence on traits linked to habitat, and therefore that biomes may differ in the ecosystem services that they provide.
 
-To investigate thes effect of migrants on niche structure and ecosystem processes further, functional specialisation will be measured as the mulitvariate Euclidean distance of each species to the centroid of an ordinated ellipsoid of all species' traits within each niche of interest.
-The ellipsoid of the niche will be determined by projecting the pc scores of all species in the specialist foraging niches of interest (as defined in Avoniche, \citep{https://doi.org/10.1111/geb.70197}, or Gavin's beak dataset) onto the major axes of the full trait space, similar to \cite{POLLOCK2025455}.
+To investigate thes effect of migrants on niche structure and ecosystem processes further, functional specialisation will be measured as the mulitvariate Euclidean distance of each species to (i.e. 'rejection' from \citep{doi:10.1126/sciadv.adg1641}) the centroid of an ordinated ellipsoid of all species' traits within each niche of interest.
+The ellipsoid of the niche will be determined by projecting the pc scores of all species in the specialist foraging niches of interest (as defined in Avoniche, \citep{https://doi.org/10.1111/geb.70197}, or Gavin's beak dataset) onto the major axes of the full trait space, similar to \citep{POLLOCK2025455} and the methods used for phylogenetic anaylses in \citet{doi:10.1126/sciadv.adg1641}.
 Unlike the functional uniqueness metrics which are dependent on the species present in the assemblage, this score will not change across seasons or biomes, but the distribution of the functional specialisation scores will change depending on the combination of migrants and residents in each assemblage. 
 For example, taking the example above, if migrants possess functional trait combinations that are close to the 'adaptive peak' of the aerial frugivore niche, whilst most residents are far from this peak, this suggests that migrants are highly specialised to this niche.
 If this is found to be the case in temperate deciduous forests but not in (e.g.) savannas, boreal forests or marshland, then this suggests a biome-dependent effect.
@@ -364,9 +364,9 @@ A seperate model will be run with each of the three functional diversity metrics
 Range size will be calculated as the combined global area of a species' seasonal ranges and will be included as predictor to account for potential effects on niche specialism (e.g. \citep{Zurell2018, Eyres2020}) and to further infer the functional irreplaceability of migratory species given their global range extent.
 For the biome and seasonal analyses, biome and season will be included as interactive effects with migratory status.
 
-To account for phylogenetic non-independence of migratory status, a phylogenetic tree from \citet{McTavish2025} will be pruned and taxonomically matched to all species in the analyses via the clootls() package \cite{Miller2026}.
+To account for phylogenetic non-independence of migratory status, a phylogenetic tree from \citet{McTavish2025} will be pruned and taxonomically matched to all species in the analyses via the clootls() package \citep{Miller2026}.
 This phylogenetic error will be included in the model, whilst phylogenetic signal will be computed from the phylogenetic covariance matrix, accounting for repetition of species across biomes and seasons.
-Similarly, spatial autocorrelation will be accounted for via a random effect of biological realm, from the Global Ecosystem Typology \cite{Keith2022}, which will be sufficient for an analysis at the biome scale.
+Similarly, spatial autocorrelation will be accounted for via a random effect of biological realm, from the Global Ecosystem Typology \citep{Keith2022}, which will be sufficient for an analysis at the biome scale.
 Finally a random effect of species will be included in the models to account for pseudoreplication and confounding species-level factors such as genetics where species span multiple seasons and biomes.
 This is especially necessary for resident assemblages, which will be consistent across all seasons due to their year-round presence.
 

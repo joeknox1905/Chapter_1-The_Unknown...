@@ -20,9 +20,8 @@ figure, SEND THOMAS DRAFT
 
 over christmas:
 Disprity workshop
-finish thesis plan
 run global PCA on range-based definition
-run disprity metrics on range-based definition
+run disprity metrics on range-based definition- niche ellipsoid consists of plotting effectively species 'innovation scores'- the distance away from the major axis of variation, in this case a centroid point of the ellipse rather than a line along it (or could do as a line instead?)- i..e measure their rejection away from the centroid point (the projection of the species traits along the major axis of variation within the niche)
 start taxonomic mismatching if poss for running again on dufour definitions
 
 

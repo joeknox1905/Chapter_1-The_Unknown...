@@ -1,5 +1,5 @@
 # This script creates between group metrics (dimension level 2) in dispRity to calculate degree of the functional turnover (or divergence between trait spaces; distance between centroids?) and nestedness 
-#(i.e. subset within a subset) to charcterise uniqueness of migrant vs residents in terms of the annual trait space. A seasonal analysis is then also run
+# (i.e. subset within a subset) to charcterise uniqueness of migrant vs residents in terms of the annual trait space. A seasonal analysis is then also run
 # starting with a binary defintion of migratory status present year-round vs present <12 months
 # and then testing migratory status as graded scale (from present 1 month to present 12 months) (bootstrapping/rarefying- how much does a metric of functional overlap/nestedness change when we remove each species in each group from the trait space?)
 
@@ -7,33 +7,38 @@
 #pre-requisites-----
 ##############################################################################################################################################
 
+```{r}
 library(dispRity)
 library(MCMCglmm)
 library(testthat)
 library(dplyr)
 
-#wide and long (ecoregion and season as a column (long), PCs as individual columns (wide))
-traitspace_df<- read.csv("./Data/Processed/eco_region_season_traitspace_PCA_BI_no_res.csv") # full Britain and Ireland trait space or beak-only AVONET PCA/PCOA scores, status and species (columns) by ecoregion (rows)- can either use PCOA or PCA
+# wide and long (ecoregion and season as a column (long), PCs as individual columns (wide))
+traitspace_df <- read.csv("./Data/Processed/status_yearly_traitspace_PCA_BI_4_dims.csv") # full Britain and Ireland trait space or beak-only AVONET PCA/PCOA scores, status and species (columns) by ecoregion (rows)- can either use PCOA or PCA
 
-pc_cols <- names(traitspace_df)[9:13] #get names of PC columns excluding metadata
-
-
-traitspace_df<- traitspace_df %>%
-distinct(species, across(all_of(pc_cols)), .keep_all = TRUE) # just select pc cols and species
+pc_cols <- names(traitspace_df)[5:8] # get names of PC columns excluding metadata
 
 
-#convert to matrix for disprity
-traitspace_mat <- as.matrix(traitspace_df[, pc_cols]) 
-rownames(traitspace_mat) <- traitspace_df$species 
+traitspace_df <- traitspace_df %>%
+  select(species, all_of(pc_cols)) # just select pc cols and species
 
+
+# convert to matrix for disprity
+traitspace_mat <- as.matrix(traitspace_df[, pc_cols])
+rownames(traitspace_mat) <- traitspace_df$species
+```
 
 ##############################################################################################################################################
 #-------------------------------------------------------------dispRity metrics----------------------------------------------------------------
 ##############################################################################################################################################
 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# ----------------------------------------------------------group level metrics (dimenison level 1)---------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ##------------Create metric for calcualting distance between resident and migrant centroids, two arguments (matrix 1 = res, matrix 2 = mig)------------
-
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #Do migrants differ on average to residents n local (ecoregional) trait space (i.e. do they occupy different niches?)
 #N.b. tells us nothing about the spread of species within their group or the nestedness of migrants and residents, could just be skewed by a few outliers
 
@@ -102,8 +107,9 @@ plot(example_test)
 
 
 
-
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #-------------metric for calculating proportional overlap of groups-----------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 #how much do groups represent eachother in functional space?
 
@@ -185,9 +191,9 @@ non_random_test <- custom.subsets(space_2D, group = non_random_groups)
 expect_equal(summary(dispRity(non_random_test, metric = quantile.overlap, between.groups = TRUE))$obs, 0)
 }) #good
 
-
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #-----------------------------------metric for descibing turnover - what proportion of trait space is unique to each group?-------------------------------
-
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
 quantile.uniqueness<- function (matrix, matrix2, probs = c(0.025, 0.975)) {
@@ -265,11 +271,10 @@ expect_all_equal(get.disparity(dispRity(no_overlap, metric = quantile.uniqueness
 }) #good 
 
 
-
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #-----------------------------metric for describing nestedness- what proportion of a group's traits are a subset of the other group's?--------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-
-#or this would return 1 value per pairwise comaprison (1 for each group), dimension level 2?
 
 quantile.nestedness<- function (matrix, matrix2, probs = c(0.025, 0.975)) {
   q1 <- apply(matrix, 2, quantile, probs = probs) 
@@ -346,11 +351,12 @@ expect_all_equal(get.disparity(dispRity(nested_overlap, metric = quantile.nested
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
-#-------------------------------------------------------------------------species level metrics--------------------------------------------------------------#
+#-------------------------------------------------------------------------species level metrics (dimension level 2)--------------------------------------------------------------#
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ##----------------metric for calculating distribution of species within each group from other group centroid---------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 #the migrants furthest from the resident centroid (right tails) will represent the migrants with the most unique trait contributions, if these species are rare seed dispersers for example, then seed dispersal in the ecosystem could be at risk as these species may be functionally unique and irreplaceable so if lost undercliamte change, could be in trouble
 # most useful for assessing which migrants will contribute the most unique functions to ecosystems (not present in the resident community)
@@ -446,41 +452,25 @@ test_that("nested group distance to centroid of non-nested group is < non-nested
   expect_gt(disp_sum$obs.median[1], disp_sum$obs.median[2]) # good
 })
 
+#test which type of functional shifts this metric captures
 
-metric for calculating distance of species from ecoregional centroid (specialiszation, relative to ecoregion so characterises a species specialism to the niches in their habitat)----------------------------------------------
+space <- space.maker(300, 2, runif) #generate random space with 2 dims and 300 species
+test_5_nn <- test.metric(
+  space,
+  metric = species.five.nearest.neighbour.distance,
+  shifts = c("random", "size", "position"), # test that the metrics captures position and density, also maybe s=test all just in case (evenness and density also)
+  replicates = 3,
+  save.steps = TRUE
+)
 
-#same metric as before but need make.migrant.subsets to be per ecoregion, not ecoregion and status and between groups = FALSE
-distribution.of.species.from.centroid <- function(matrix) {
-    ## calculate the centroid of the matrices of n-dimensional traitspace
-  point.dist(matrix) #euclidean distance from each species in group1 to the centroid of group2
-  
-} #returns 1 distance value for each element (species)
-
-groups<- custom.subsets()
-
-##return distrubtion of group1 species from centroid of group2 and distrubtion of group2 species from centroid of group1
-distribution<- dispRity(partial_overlap, metric = distribution.of.species.from.centroid, between.groups = FALSE)
-
-#unit testing----------------------------
+summary(test_5_nn)
+plot(test_5_nn) #plot results
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-make.metric(distribution.of.species.from.other.group.centroid) # Dimension level 2- returns with observations as species
-
-
-
-# metric for calculating sum of distances of species to its 5 nearest neighbours (uniqueness of species)--------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#----------------------------------------metric for calculating sum of distances of species to its 5 nearest neighbours (uniqueness of species)--------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 species.five.nearest.neighbour.distance<- function(matrix) {
   dist_mat <- as.matrix(dist(matrix)) # generate a distance matrix
@@ -538,151 +528,37 @@ summary(disp_clump)$obs.median,
 summary(disp_spread)$obs.median)
 }) # yay!
 
+#test which type of functional shifts this metric captures with test.metric()
 
+space <- space.maker(300, 2, runif) #generate random space with 2 dims and 300 species
+test_5_nn <- test.metric(
+  space,
+  metric = species.five.nearest.neighbour.distance,
+  shifts = c("random", "density", "position"), # test that the metrics captures position and density
+  replicates = 3,
+  save.steps = TRUE
+)
 
-#metric for calculating innovation of species?
+summary(test_5_nn)
+plot(test_5_nn) #plot results
 
-#mean distance from centroid of all other PCs/distance from centroid of PC1 (elaborative traits)- larger = more innovative traits, so not just elaborating on existing traits but coming up with new traits/niches? More indicative of trait uniqueness rather than niche uniqueness
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#-------------------------------------------metric for calculating distance of species from  centroid (specialization) of ellipsoid niche (i.e. 'rejection')---------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
 
 
 
+# ------------------metric for calculating functional irreplaceability?----------------
 
-
-#----------------metric for calculating distribution of species within each group around centroid----------------
-
-#which migrants are most unique among migrants?
-#which residents are most unique among residents?
-#most useful for assessing whether the migrants that are most unique from the residents are also unique among migrants- i.e. they are not redundant within influxing group either so are especially unique
-
-
-#i.e. "functional" arrangement within each group- is it normally distributed and which species represent particularly unique species, are these the same as the species that are unique from the residents?
-#if normal, means species tend to be more clustered  within their group around average trait combinations (whatever trait combinations represent the centroid), niche packing within group- maybe more fine-scale specialisation
-#if uneven, suggests dispersion from centroid- niche expansion within group
-
-disp_result<- dispRity(boot_groups, metric = centroids, between.groups = FALSE)
-
-## Graphical parameters
-op <- par(bty = "n", mfrow = c(1, 2))
-
-## Plotting both disparity measurements
-plot(disparity_centroids,
-     ylab = "Distribution of of all species' distances from centroid of their ecoregional migratory status group")
-
-
-# plot histogram of distribution function and test difference using t test (not permutation as already have done bootstrapping to account for null tests)
-pdf("distribution_around_centroid_per_"group".pdf", width = 14, height = 10)
-ggplot(disp_result, aes(x= $obs)), 
-geom_histogram(binwidth = 10) +
-facet_grid($subsets~.) #plot by subset
-dev.off()
-
- #for species level nestedness would need to calculate where each species lies (i.e. within intersect (nested, 1) or outside or intersect (not nested, 0) in terms of span of resident + migrant (same as quantile overlap) or span of own group (quantile uniqueness/turnover)
- #would return output of binary 0/1 for each species in each group of each subset, between groups = true but would be A:B vs B:A etc
- #then plot distribution 
-
-##----------------metric for calculating uniqueness- within migrant + resident group ----------------------------##
-
-#how unique are migrants within their ecoregion (migrant + resident communities) i.e. ecoregional specialization (assumes generalists at the centroid)
-
-#distance to ecoregional centroid (don't make groups by status, just ecoregion)
-
-##----------------metric for calculating uniqueness- within migrant + resident group ----------------------------##
-
-#how unique are migrants within their ecoregion (migrant + resident communities) i.e. ecoregional uniqueness
-
-#nearest neighbour distances in ecoregional traitspace
-
-#sum of euclidean distances between species and its 5 nearest neighbours
-
-#distance to ecoregional centroid (don't make groups by status, just ecoregion)
-
-
-# ------------------metric for calculating functional irreplaceability as a ecoregional (per ecoregion) funcitonal uniqueness = speciaization x uniqueness----------------------
-
-eco_groups %<%
+disp_result %<%
 select(func.unique, func.specialisation)
 mutate(
 func.irreplaceability= func.unique * func.specialisation)
 
 
-#------------------------metric for calculating species-level contribution to trait space using ellipsoid volume, based on leave one out approach of Cardoso et al. (2026) but using ellipsoid volumes as less sensitive to outliers (Guillerme et al., 2026)-----------------------------
-  
-#Are migrants locally (ecoregionally) functionally unique or redundant?
-#tells us more about the species-level contribution (redundancy vs complementarity) to trait space and its removal shifts functional richness, less volume loss = less unique
 
-
-  ellipse.contribution <- function (matrix) { #requires matrix1 (ecoregional annual trait space), matrix2 (ecoregional annual trait space-1)
-  
-
-
-    for (i in 1:nrow(matrix)) { #for each species row in ecoregional annual trait space
-      species_row <- matrix[i, ]
-      matrix2 <- matrix[-species_row] #remove species from trait space 
-      # Calculate ellipsoid volume for each species
-    }
-    return(ellipsoid.volume(matrix)-(ellipsoid.volume(matrix2)) = #ellipsoid volume contribution of each species return ellipsoid volume of species trait space occupation i.e. their functional diversity- larger = more unique/ less redundant contribution as species will become more clustered, suggesting the species is further from other species in trait space
-
-  } 
-  
-#Ellpisoid volume = π^(d/2) / Γ(d/2 + 1) × ∏ᵢ₌₁ᵈ √λᵢ
-
-# Where:
- #π^(d/2) / Γ(d/2 + 1) is the volume of unit ball in d dimensions, Γ is the gamma function
-
-#And: 
-# ∏ᵢ₌₁ᵈ √λᵢ is the product of the ellipsoids semi-axis lengths, with √λᵢ  as the standard deviation along each pc axis
-
- 
-#test that metric works as expected
-  make.metric(ellipse.contribution) #will be level 1 (one output) and not between groups as species-level. output should be a 
-
-#call function
-result_binary  <- calculate.disprity.by.ecoregion(BI_traitspace, group = "status", metric = distance.between.centroids , trait_cols = trait_cols, between = FALSE) 
-#change for ellipsoid contribution (between = FALSE as species level)
-
-# then would do stats e.g. function to get mean ellipse contribution per group from disprity summary and calculate difference between migrants and residents
-
-calculate.mean.ellipse.contrib.sig <- function(disparity_result) {
-disparity_result<- disparity_result %>% #need disparity summary from calculate.disprity.by.ecoregion with metric = ellipse.contribtion) 
-group_by(group =group) %>%
-summarise(mean_ellips_cont = mean(disparity_result$obs))  #get mean ellipse contribution (bootstrapped and rarefied) of each group
-
-t.test((mean_ellips_cont ~ group, data = disparity_result )) # welches t test accounts for unequal variance of groups, 
-#data points are independent so satisfies assumption as different species in each migrant group per ecoseason (partial migrants are residents)
-
-}
-
-#call function
-calculate.mean.ellipse.contrib.sig(disparity_result = result_binary) #or result_monthly
-
-
-
-#other forms of species-level functional contribution calculations based on (Marino et al., 2024):
-
-#functional specialization
-
-#euclidean distance from centroid of multi-dimesnisonal  traitspace of each species (then model migrant vs resident)
-
-
-#functional uniqueness
-#sum of euclidean distances between species and its 5 nearest neighbours in multi-dimensional traitspace
 
 #fucntional irreplaceability = functional specialisation x functional uniqueness?
 

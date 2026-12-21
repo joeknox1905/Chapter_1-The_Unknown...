@@ -239,7 +239,6 @@ pheno_bi <- pheno_df %>%
   select(species = species_rast, month, code)
 
 
-
 # check which migrants (with non-seasonal range maps in birdlife) have no phenology Bellve et al. (2026) so will be dropped from analysis
 no_pheno <- assemblage %>%
   st_drop_geometry() %>%

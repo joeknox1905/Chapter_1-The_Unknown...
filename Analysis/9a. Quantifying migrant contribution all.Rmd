@@ -1,7 +1,7 @@
 # This script calculates the functional contribution of migrants and residents by:
 
 # 1. Calculating the dispersion of Britain and Ireland migrants and residents
-## distribution of migrants and residents from the centroid of the other group
+## distribution of migrants and residents (and partial migrants) from the centroid of the other group- need to create list from seasonal pool with distinct row per species, i.e. inner join migratory to status to species in pc scores (1 row per species)
 
 
 # 2. calculating the nestedness vs turnover of migrants and residents
@@ -11,7 +11,19 @@
 ## sum of distances to five nearest neighbours
 
 # 4. calculating the distribution of migrants and residents from a few niches of interest (using Gavin Thomas's new dataset)
+## niche is quanitifed as the regression line of all species in the niche category on PC1/2? with adaptive peak as the centre of the distribution?
 ## distribution from adaptive peak of niche (middle of distrubution along line), species diverging from line/middle of line are less adapted to niche
+
+#5.
+## other definitions of migration - i.e. + them as predictors in models or split by group- more granualr spatial definition
+a) dufour dist, would expect longer distance migrant to maybe be more generalist as stop-over in a wider breadth of places and must maximise resources 
+b) eyres- disruptive, directional, nomadic- i.e. this is important for global change as no matter whether seasonal ranges are distinct or together, may expect migrant species to be more at risk under global change as likely more susceptible to seasonal change (in the case of disruptive and directional migrants) or competition (in the case of nomadic and disruptive migrants)- disruptive migrants could be more susceptible to both- so either way would expect migrants maybe to be more specialist?- at what spatial defintion of migrant can we see change?
+c) temperate/tropical migrants- temperate migrants may be more specialist as track seasonal resources/ climatic niche (also more at risk under global change) but also tropical species may be more susceptible to competition so may need to diverisfy into divergent niches from resident species (Eyres et al 2020)
+
+
+# 6. the effect of migration distance on functional unqiueness is then also included as a more granular temporal definition of migratory status- passage analysis
+ # i.e. migrants split by distance in groups-level metrics (mig_long, mig_short, mig_variable, partial_variable, partial_long, resident, variable) or distance
+# added as a predictor in models for species level metrics- will need to add another column for this
 
 ```{r}
 ## load packages
@@ -22,7 +34,7 @@ library(dispRity)
 
 ```{r}
 # making groups function
-make.ecoregional.migrant.groups <- function(traitspace_df, by) {
+make.migrant.groups <- function(traitspace_df, by) {
     lapply(split(traitspace_df$species, traitspace_df[by], drop = TRUE), unique) # get list of species per migratory status group by splitting dataframe
 }
 
@@ -77,6 +89,9 @@ species.five.nearest.neighbour.distance <- function(matrix) {
 }
 
 # returns one value per species
+
+#ellipsoid niche
+
 ```
 
 
@@ -87,7 +102,7 @@ species.five.nearest.neighbour.distance <- function(matrix) {
 
 ```{r}
 
-groups<- make.ecoregional.migrant.groups(traitspace_df, by = "status")
+groups<- make.migrant.groups(traitspace_df, by = "mig_status")
 
 disp_result<- dispRity(groups, metric = distribution.of.species.from.other.group.centroid, between.groups = c("migrant", "resident"), c("resident", "migrant")) 
 
@@ -119,7 +134,9 @@ plot<- ggplot(gd1, aes(x= obs)) +
 facet(~ subsets)
 geom_hist() +
 
+#repeat for mig_dist
 
+groups<- make.migrant.groups(traitspace_df, by = "mig_status", "mig_dist")
 
 
 ```

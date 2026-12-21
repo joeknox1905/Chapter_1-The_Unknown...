@@ -18,12 +18,68 @@ library(tibble)
 library(ggfortify)
 ```
 
-# load and log raw traits--------------
+# load raw traits--------------
 ```{r}
-assemb <- readRDS("Data/Processed/seasonal_ecoregion_pools_aoh.rds") # species from britain and ireland for full annual trait space (219 species)
+assemb_year <- readRDS("Data/Processed/01_BI_yearly_presence_aoh.rds") # species from britain and ireland for full annual trait space (219 species)
 
-traits <- read.csv("Data/Processed/raw_avonet_traits.csv")
+assemb_seas <- readRDS("Data/Processed/01_BI_seasonal_presence_aoh.rds")
 
+# load avonet trait data
+avonet <- read.csv("Data/Raw/AVONET1_BirdLife.csv") # trait means in Birdlife V7
+avonet_crosswalk <- read.csv("Data/Raw/AVONET_Raw_Data.csv") # raw traits for taxonomic crosswalk
+```
+
+#get average 
+
+
+```{r}
+# standardise species name format
+avonet <- avonet %>% mutate(species = str_replace_all(Species1, " ", "_"))
+
+# get all species from Britain and Ireland aoh maps
+spp_name <- sort(unique(assemb_year$species))
+
+# species in monthly presence data with no trait data from AVONET
+no_avonet <- setdiff(spp_name, avonet$species) %>%
+    print()
+
+# view these species in avonet crosswalk to manually correct names
+no_avonet <- str_replace_all(no_avonet, "_", " ")
+avonet_crosswalk %>%
+    filter(if_any(everything(), ~ .x %in% no_avonet)) %>%
+    View()
+
+# Old Birdlife names to use to get traits from AVONET database, retaining Birdlife V10 names
+avonet_lookup <- c(
+    Curruca_communis = "Sylvia_communis",
+    Curruca_curruca = "Sylvia_curruca",
+    Curruca_undata = "Sylvia_undata",
+    Luscinia_svecica = "Cyanecula_svecica"
+)
+
+# join all nine traits to all species in British Isles,
+avonet_traits <- tibble(species = spp_name, ) %>%
+    mutate(lookup_name = coalesce(avonet_lookup[species], species)) %>%
+    left_join(avonet %>% select(
+        species, Beak.Length_Culmen, Beak.Length_Nares, Beak.Width, Beak.Depth,
+        Tarsus.Length, Wing.Length, Secondary1, Tail.Length, Mass # removing Kipp's distance (wing length-secondary1) and HWI (kipps distance/wing length x100) as these are derived from variables already present in the traitspace
+    ), by = c("lookup_name" = "species")) %>%
+    dplyr::select(-lookup_name)
+
+# get species with no trait data in avonet (should be 0)
+avonet_na_any <- avonet_traits %>%
+    filter(if_any(-species, is.na)) %>%
+    print()
+avonet_na_all <- avonet_traits %>%
+    filter(if_all(-species, is.na)) %>%
+    print()
+# save raw avonet traits for britain ireland
+write.csv(avonet_traits, "raw_avonet_traits.csv")
+```
+
+#log traits to ensure body mass and wing length weighted similarlu on each axes as span several orders of magnitude
+
+```{r}
 traits <- traits %>%
     select(-X) %>%
     column_to_rownames("species")
@@ -41,7 +97,7 @@ traits_log <- log(traits[, trait_cols])
 
 # Performing PCA on full Britain and Ireland traitspace
 ```{r}
-pca <- prcomp(traits, scale. = TRUE) # scale to unit variance and mean center data, useful for where traits vary across several orders of magnitude, especially when get outside of UK e.g. ostriches vs hummingbirds
+pca <- prcomp(traits, scale. = TRUE) # scale to unit variance, useful for where traits vary across several orders of magnitude, especially when get outside of UK e.g. ostriches vs hummingbirds. also centers to ensure centroid is 0,0 for getting covariance matrix.
 
 
 full_space_axes <- select.axes(pca, threshold = 0.95, inc.threshold = TRUE) # select axes using disprity
@@ -49,9 +105,9 @@ full_space_axes <- select.axes(pca, threshold = 0.95, inc.threshold = TRUE) # se
 
 summary(full_space_axes) # PCs1:4 explain 95.7% of variance
 
-pdf("PCA_axes_variance_explained_full_BI_space_no_res", width = 14, height = 10)
+pdf("PCA_axes_variance_explained_full_BI_space", width = 14, height = 10)
 plot(full_space_axes)
-dev.off() # PC1 explains a hell of a lot more variance without residuals
+dev.off() # PC1 explains 71.3% of variance
 
 # variance as a table
 pca_variance <- summary(pca)$importance %>%
@@ -66,9 +122,9 @@ pca_variance <- summary(pca)$importance %>%
 kable(pca_variance, align = rep("c", ncol(pca_variance))) # PC1 explains 71.3% of variance
 
 # correlation matrix of traits
-cor_plot <- ggcorrplot(cor(traits_log), hc.order = TRUE) # all traits pretty correlated
+cor_plot <- ggcorrplot(cor(traits_log), hc.order = TRUE) # all traits correlated apart from beak and tail length but to be expected
 
-pdf(file = "corrplots_no_res_full.pdf", width = 14, height = 10)
+pdf(file = "corrplots_no_9trait_full.pdf", width = 14, height = 10)
 grid.arrange(cor_plot, nrow = 1)
 dev.off()
 ```
@@ -82,144 +138,138 @@ avospace <- as_tibble(pca$x, rownames = "species") %>%
 
 # check that dimensions are ok for groups in yearly migrant contribution analysis---
 
-# join metadata (migratory status, monthly presence)
-eco_pca <- assemb %>%
-    distinct(ecoregion, species, status, n_month_year) %>%
+# join metadata (migratory status)
+mig_pca <- assemb_year %>%
+    distinct(species, migratory_status) %>%
     inner_join(avospace, by = "species")
 
 
-eco_mig_group <- eco_pca %>%
-    distinct(ecoregion, species, status) %>%
+mig_group <- mig_pca %>%
+    distinct(species, migratory_status) %>%
     {
-        split(.$species, paste(.$ecoregion, .$status, sep = "_"))
+        split(.$species, paste(.$migratory_status, sep = "_"))
     }
 
+# in strict migrants and partial migrants PC2 explains a lot of variance, in residents pc4 and pc2 explain roughly equal variance
 
-lengths(eco_mig_group) # 53 to 131 species per group
+lengths(mig_group) # 43 partials, 71 strict migs, 48 strict res
 
 # select.axes on subsetted ecoregional migrant group matrices
-year_eco_mig_axes <- select.axes(pca, group = eco_mig_group, threshold = 0.95, inc.threshold = TRUE)
-# get dimensions necessary for each group
+mig_axes <- select.axes(pca, group = mig_group, threshold = 0.95, inc.threshold = TRUE)
+# 4 dimensions necessary for each group
 
 # 5 dimensions needed (because European atlantic mixed forest residents require more PCs to ecplain 95% variation)
 
-plot(year_eco_mig_axes) # not much variation in variance explained between the 2 groups
+plot(mig_axes) # not much variation in variance explained between the 2 groups
 
 
-summary(year_eco_mig_axes) # PC1:5 explains 96.4 to 97.9% of variance across ecoregions and migrant groups
+summary(mig_axes) # PC1:4 explains 95.7 to 96.8% of variance across migrant groups and whole space
 
 
-pdf("PCA_axes_variance_explained_by_ecoregion_status_year_group_no_res.pdf", width = 14, height = 10)
-plot(year_eco_mig_axes)
+pdf("PCA_axes_variance_explained_by_mig_status_yearly.pdf", width = 14, height = 10)
+plot(mig_axes)
 dev.off()
 ```
 
 #select axes on seasonal migrant vs resident groups------------
 ```{r}
-eco_season_pca <- assemb %>%
+season_pca <- assemb_seas %>%
     filter(n_month_season > 0) %>%
-    distinct(ecoregion, species, season, status, n_month_year, n_month_season) %>%
-    inner_join(avospace, by = "species")
+    distinct(species, season, migratory_status) %>%
+    inner_join(avospace, by = "species") # note here only strict migrant phenology will change across seasons so essentially the seasonal analysis is dependent on the changing composition of the strict migrants
 
-eco_season_mig_group <- eco_season_pca %>%
-    distinct(ecoregion, season, species, status) %>%
+season_mig_group <- season_pca %>%
+    distinct(season, species, migratory_status) %>%
     {
-        split(.$species, paste(.$ecoregion, .$status, .$season, sep = "_"))
+        split(.$species, paste(.$migratory_status, .$season, sep = "_"))
     } # list of species in each migrant group by ecoregion and season
 
-lengths(eco_season_mig_group) # 34 to 131 species per group
+lengths(season_mig_group) # 43 to 57 species per group
 
 # select.axes on subsetted ecoregional migrant group matrices
 
-season_eco_mig_axes <- select.axes(pca, group = eco_season_mig_group, threshold = 0.95, inc.threshold = TRUE)
+season_mig_axes <- select.axes(pca, group = season_mig_group, threshold = 0.95, inc.threshold = TRUE)
 # get dimensions necessary for each group
 
-# 6 dimensions needed
+# 4 dimensions needed again
 
-plot(season_eco_mig_axes) # not much variation other than small changes in amount of variance explained by PC2 across ecoregions and between migrants and residents
+plot(season_mig_axes) # not much variation other than small changes in amount of variance explained by PC2 across ecoregions and between migrants and residents
 
-summary(season_eco_mig_axes) # PC1:6 explains 98.1 to 99% of variance
+summary(season_mig_axes) # PC1:4 explains 95.7 to 97% of variance
 
-pdf("PCA_axes_variance_explained_by_ecoregion_status_season_group_no_res.pdf", width = 14, height = 10)
-plot(season_eco_mig_axes)
+pdf("PCA_axes_variance_explained_by_status_season_group_yearly.pdf", width = 14, height = 10)
+plot(season_mig_axes)
 dev.off()
 ```
 
 
-# select.axes on monthly migrant groups ------------------
+
+
+# save dimensions----------------
 
 ```{r}
-eco_month_mig_group <- eco_pca %>%
-    distinct(ecoregion, n_month_year, species) %>%
-    {
-        split(.$species, paste(.$ecoregion, .$n_month_year, sep = "_"))
-    } # list of species in each group by ecoregion and number of months present (more granular migratory status definition)
-
-lengths(eco_month_mig_group)
-# 0 to 131 species per group- no ecoregions have migrants present in only one month of the year. species-level metrics will work better than group-level metrics for this monthly migrant analysis but still will not be able to include groups with <3 species in modelm so may need to restrict to month 3
+# save all dimensions for yearly analysis
+avospace_9 <- as_tibble(pca$x, rownames = "species") %>%
+    select(species, any_of(paste0("PC", 1:9))) # save all 9 dimensions
 
 
-eco_month_axes <- select.axes(pca, group = eco_month_mig_group, threshold = 0.95, inc.threshold = TRUE)
-# 7 dimensions necessary for each group
+pca_yearly <- assemb_year %>%
+    distinct(sisid, species, migratory_status) %>%
+    inner_join(avospace_9, by = "species")
 
-summary(eco_month_axes) # PC1:8 explain 95.2-99.9% of variance for each group
+# save four dimensions
 
-pdf("PCA_axes_variance_explained_by_ecoregion_mon_present_group.pdf", width = 14, height = 10)
-plot(eco_month_axes)
-dev.off() # too many groups to plot clearly
+avospace_4 <- as_tibble(pca$x, rownames = "species") %>%
+    select(species, any_of(paste0("PC", 1:4))) # save all 9 dimensions
 
-
-# seasonal monthly migrant groups
-
-eco_month_season_mig_group <- eco_season_pca %>%
-    distinct(ecoregion, season, n_month_season, species) %>%
-    {
-        split(.$species, paste(.$ecoregion, .$season, .$n_month_season, sep = "_"))
-    } # list of species in each group by ecoregion and number of months present (more granular migratory status definition)
-
-lengths(eco_month_season_mig_group) # 0 to 170 species, lower species richness with less months present in each season (species present in all months of the season includes residents), would have to rarefy, also number of months for each season, would have to run seperate models for each season. not ideal- maybe better not to model and look at raw output of funcitonal uniquenesss per group/1 species
-
-
-eco_month_season_axes <- select.axes(pca, group = eco_month_season_mig_group, threshold = 0.95, inc.threshold = TRUE)
-# get dimensions necessary for each group
-
-eco_month_season_axes # 8 dimensions needed
-
-summary(eco_month_season_axes) # PC1:8 explain 98 to 100% of variance in all groups
-
-pdf("PCA_axes_variance_explained_by_ecoregion_season_mon_present_group_no_res.pdf", width = 14, height = 10)
-plot(eco_month_season_axes)
-dev.off() # can't plot again as NAs
-
-# save----------------
-
-avospace_8 <- as_tibble(pca$x, rownames = "species") %>%
-    select(species, any_of(paste0("PC", 1:5))) # save 5 dimensions_
-
-
-eco_season_pca_8 <- assemb %>%
-    distinct(ecoregion, sisid, species, season, status, n_month_year, n_month_season) %>%
-    inner_join(avospace_8, by = "species")
+pca_yearly_4 <- assemb_year %>%
+    distinct(sisid, species, migratory_status) %>%
+    inner_join(avospace_4, by = "species")
 
 # save full traitspace with metadata (ecoregion, season, mig status, annual months present, seasonal month present)
-write.csv(eco_season_pca_8, "eco_region_season_traitspace_PCA_BI_no_res.csv")
+write.csv(pca_yearly, "status_yearly_traitspace_PCA_BI_all_dims.csv")
+
+write.csv(pca_yearly_4, "status_yearly_traitspace_PCA_BI_4_dims.csv")
+
+
+# save all dimensions for seasonal analysis
+
+avospace_9_seas <- as_tibble(pca$x, rownames = "species") %>%
+    select(species, any_of(paste0("PC", 1:9))) # save all 9 dimensions
+
+
+pca_seas <- assemb_seas %>%
+    distinct(sisid, species, season, migratory_status) %>%
+    inner_join(avospace_9_seas, by = "species")
+
+# save four dimensions
+
+avospace_4_seas <- as_tibble(pca$x, rownames = "species") %>%
+    select(species, any_of(paste0("PC", 1:4))) # save all 9 dimensions
+
+pca_seas_4 <- assemb_seas %>%
+    distinct(sisid, species, season, migratory_status) %>%
+    inner_join(avospace_4_seas, by = "species")
+
+# save full traitspace with metadata (ecoregion, season, mig status, annual months present, seasonal month present)
+write.csv(pca_seas, "status_seasonally_traitspace_PCA_BI_all_dims.csv")
+
+write.csv(pca_seas_4, "status_seasonally_traitspace_PCA_BI_4_dims.csv")
 ```
 
 
+#plotting loadings (tenuously) for full yearly trait space--------------------
+
 ```{r}
-# PC1 correlates negatively with wing length, tail length and beak shape
-# PC2 correlates positively with beak length and tarsus length (once other variation is removed)
-# PC3 correlates positively with beak width and depth and negatively with wing length  (once other variation is removed)
-# PC4 correlates completely with body mass  (once other variation is removed) i.e. body mass explans 11% of variance- comapre size (PC4) to shape space (PC1-3)?
-# PC5 correlates negatively with tarsus length and positively with wing length  (once other variation is removed)
-# PC6 correlates positively with beak width and negatively with beak depth  (once other variation is removed)
-# PC7 correlates pnegtaively with wing length and positively with tail length  (once other variation is removed)
-# PC8 correlates with negatively with secondary1 length (essentially wing width)
+# PC1 correlates posiitvely with all traits fairly evenly, so likely explained by size
+# PC2 correlates positively with tail length and negatively with beak length (once variation in PC1 is removed)
+# PC3 correlates positively with body mass and negatively with tail length (once all variation in PC1-2 has been removed)
+# PC4 correlates positively with beak width and depth (beak shape) and negatively tarsus length and mass
 
 # plot loadings for full traitspace---------------------
 
 p1_full <- autoplot(pca,
-    x = 1, y = 2, data = avospace_8, colour = "species",
+    x = 1, y = 2, data = avospace_9, colour = "species",
     loadings = TRUE, loadings.colour = "red",
     loadings.label = TRUE, loadings.label.size = 3, loadings.label.colour = "black"
 ) +
@@ -227,22 +277,7 @@ p1_full <- autoplot(pca,
 
 
 p2_full <- autoplot(pca,
-    x = 3, y = 4, data = avospace_8, colour = "species",
-    loadings = TRUE, loadings.colour = "red",
-    loadings.label = TRUE, loadings.label.size = 3, loadings.label.colour = "black"
-) +
-    theme(legend.position = "none")
-
-
-p3_full <- autoplot(pca,
-    x = 5, y = 6, data = avospace_8, colour = "species",
-    loadings = TRUE, loadings.colour = "red",
-    loadings.label = TRUE, loadings.label.size = 3, loadings.label.colour = "black"
-) +
-    theme(legend.position = "none")
-
-p4_full <- autoplot(pca,
-    x = 7, y = 8, data = avospace_8, colour = "species",
+    x = 3, y = 4, data = avospace_9, colour = "species",
     loadings = TRUE, loadings.colour = "red",
     loadings.label = TRUE, loadings.label.size = 3, loadings.label.colour = "black"
 ) +
@@ -250,13 +285,9 @@ p4_full <- autoplot(pca,
 
 
 # combine plots
-pall_full <- gridExtra::arrangeGrob(p1_full, p2_full, p3_full, p4_full, nrow = 2) # body mass only loads onto PC5, which is entirely explained by body mass- this does not have a large loading for any ecoregional migrant group, so size not a big factor in differentiating species/groups in traitspace
+pall_full <- gridExtra::arrangeGrob(p1_full, p2_full, nrow = 2) # body mass only loads onto PC5, which is entirely explained by body mass- this does not have a large loading for any ecoregional migrant group, so size not a big factor in differentiating species/groups in traitspace
 
-pdf("PCA_Loadings_plot_PC1:8_no_res.pdf", width = 14, height = 10)
+pdf("PCA_Loadings_plot_PC1:4_yearly.pdf", width = 8, height = 10)
 plot(pall_full)
 dev.off()
-
-# Here SIZE SEEMS TO HAVE A MUCH STRONGER LOADING ON PC1- with all traits positively correlated with PC1
-# PC2 is negatrively correlated with beak length traits and positvely with  tail lengths
-# PC3 is tail length vs body mass
 ```

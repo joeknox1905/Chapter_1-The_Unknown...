@@ -178,7 +178,7 @@ From the the above, four key knowledge gaps emerge, each of which will form a ke
 \end{itemize}
 
 
-\subsection{Research Objectives}\label{subsec3}
+\subsection{Research objectives}\label{subsec3}
 
 
 Following \citet{Guillerme2025}, the research objectives of my project can be summarised using \citet{anand1994pattern}'s pattern, process and mechanism framework (Table \ref{tab:1}).
@@ -303,7 +303,7 @@ Migrants with uncertain seasonality will be exluded from this latter analysis, w
 
 
 
-\subsection{Defining the Functional Space}\label{subsec6}
+\subsection{Defining the functional space}\label{subsec6}
 
 
 Next, the ecological niche space of species will be approximated via an ordination of 9 morphological traits from AVONET (which has been cross-compared with a beak-only ordination) in a Principal Component Analysis (PCA), (Figure \ref{fig:1}) \cite{Tobias2022}. 
@@ -313,7 +313,7 @@ To avoid the curse of dimensionality, the dimensions to retain will be selected 
 Dimensionality will be assessed across all subsets (global assemblage, biome assemblages, seasonal assemblages, biome x season assemblages) to ensure hidden dimensions in any subset are not obscured by considering the global trait space only.
 
 
-\subsection{Calculating Functional Contribution}\label{subsec7}
+\subsection{Calculating functional contribution}\label{subsec7}
 
 The three metrics of functional contribution will be calculated as disparity metrics using dimension level 2 custom functions (Table \ref{tab:1}, Figure \ref{fig:1}) from the dispRity package \citep{Guillerme2018}.
 For seasonal and biome analyses, all metrics will be rarified to the least speciose group to ensure that functional contribution is independent of species richness.
@@ -347,7 +347,7 @@ Thus, in winter, migrants may be contributing towards other ecosystem processes 
 
 
 
-\subsection{Determining the granularity of migrant effects on Functional Diversity }\label{subsec8}
+\subsection{Determining the granularity of migrant effects on functional diversity }\label{subsec8}
 
 To understand whether there are differences across seasons in the contribution of migrants and residents to functional diversity, I will re-run my analyses on seasonal assemblages.
 In Britain and Ireland, seasons are defined to match the BTO Breeding Bird Survey and Winter Bird survey seasons, whilst allowing for passage migrations. 
@@ -357,7 +357,7 @@ Moreover, to elucidate how the duration of stay may effect functional contributi
 
 
 
-\subsection{Statisitical Tests}\label{subsec9}
+\subsection{Statisitical tests}\label{subsec9}
 
 To formally test the impact of avian migration on functional diversity and niche occupancy, aside from analysing the raw distribution of functional diversity metrics, I will use Generalised Linear Mixed Models (GLMMS) from the brms package().
 A seperate model will be run with each of the three functional diversity metrics as reponse variables, and migratory status, range size, hemisphere and number of months present as predictors. %JK:JK<- need to workout how will model distance to the centroid across multiple groups i.e. distance to migrant centroid and distance of residents to the migrant centroid, and distance partial migrants to both, seperate model for each group? Multiple responses or distance to other group centroid as a single predictor

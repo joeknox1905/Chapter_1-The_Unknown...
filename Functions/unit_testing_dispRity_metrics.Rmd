@@ -452,21 +452,6 @@ test_that("nested group distance to centroid of non-nested group is < non-nested
   expect_gt(disp_sum$obs.median[1], disp_sum$obs.median[2]) # good
 })
 
-#test which type of functional shifts this metric captures
-
-space <- space.maker(300, 2, runif) #generate random space with 2 dims and 300 species
-test_5_nn <- test.metric(
-  space,
-  metric = species.five.nearest.neighbour.distance,
-  shifts = c("random", "size", "position"), # test that the metrics captures position and density, also maybe s=test all just in case (evenness and density also)
-  replicates = 3,
-  save.steps = TRUE
-)
-
-summary(test_5_nn)
-plot(test_5_nn) #plot results
-
-
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #----------------------------------------metric for calculating sum of distances of species to its 5 nearest neighbours (uniqueness of species)--------------------------------------
@@ -530,14 +515,13 @@ summary(disp_spread)$obs.median)
 
 #test which type of functional shifts this metric captures with test.metric()
 
-space <- space.maker(300, 2, runif) #generate random space with 2 dims and 300 species
+space <- space.maker(200, 4, runif) #generate random space with 4 dims and 200 species
 test_5_nn <- test.metric(
   space,
   metric = species.five.nearest.neighbour.distance,
-  shifts = c("random", "density", "position"), # test that the metrics captures position and density
-  replicates = 3,
-  save.steps = TRUE
-)
+  shifts = c("random", "density", "position", "evenness", "size"), # test that the metrics captures position and density
+  replicates = 3
+) #actually captures density, evenness and size, which makes sense because as more species are more isolated, species will be more unevenly dispersed in trait space and less clustered (dense), and more hollow
 
 summary(test_5_nn)
 plot(test_5_nn) #plot results

@@ -16,9 +16,9 @@ To do:
 
 
 over christmas:
-Disprity workshop
-ordi and ellipse plots for visualisation (note will be difference to niche plots where matrix of species in niche = ellipse), maybe also by season
-test.metric function- need to test that current metrics captures spread (distance to centroid and functional specialisation) and position (fiver nearest neightbour and specialisation) and regularity (nearest neighbour distance) at the least.
+- Disprity workshop
+- test.metric function- done for nearest neighbour distance but ask if can apply for between.- group metrics.
+- niche ellipsoid metric, watch linear algebra stuff
 
 when get back:
 - niche ellipsoid metric, watch linear algebra stuff

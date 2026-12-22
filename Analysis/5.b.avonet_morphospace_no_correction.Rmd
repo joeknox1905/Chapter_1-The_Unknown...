@@ -239,7 +239,7 @@ avospace_9_seas <- as_tibble(pca$x, rownames = "species") %>%
 
 
 pca_seas <- assemb_seas %>%
-    distinct(sisid, species, season, migratory_status) %>%
+    distinct(sisid, species, season, migratory_status, n_month_season) %>% # keep number of months present for filtering out species not present in some seasons
     inner_join(avospace_9_seas, by = "species")
 
 # save four dimensions
@@ -248,7 +248,7 @@ avospace_4_seas <- as_tibble(pca$x, rownames = "species") %>%
     select(species, any_of(paste0("PC", 1:4))) # save all 9 dimensions
 
 pca_seas_4 <- assemb_seas %>%
-    distinct(sisid, species, season, migratory_status) %>%
+    distinct(sisid, species, season, migratory_status, n_month_season) %>%
     inner_join(avospace_4_seas, by = "species")
 
 # save full traitspace with metadata (ecoregion, season, mig status, annual months present, seasonal month present)

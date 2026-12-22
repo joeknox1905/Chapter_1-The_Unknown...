@@ -1,0 +1,171 @@
+# This script creates plots of migrants vs residents in trait space and the distribution of species within each migraotry status group using ellipse volumes and spider plots
+# the pca used is the non-corrected one (traitsd are not independent of allometry (size))
+
+```{r}
+library(vegan)
+library(ggplot2)
+library(patchwork)
+```
+
+#loading traitspaces
+
+
+```{r}
+# non-regressed traits
+avospace <- read.csv("Data/Processed/status_yearly_traitspace_PCA_BI_all_dims.csv")
+
+
+#######################################################################
+# visualising overlap of groups in traitspace with ggplot------------------
+#######################################################################
+
+# ellipse calculated from transfroming a unit circle
+
+# ellipses of migrant vs resident group in traitspace by ecoregion
+ellipse_plot_1 <- ggplot(avospace, aes(PC1, PC2, colour = migratory_status)) +
+    stat_ellipse(aes(fill = migratory_status), geom = "polygon", alpha = 0.2) +
+    geom_point() +
+    theme_light()
+
+# in PC1 v 2 (major axis of variation), partial migrants have largest spread with migrants almost a complete subset in the centre of partial migrants, and residents also a near complete subset, but slightly more spread along PC1
+
+ellipse_plot_2 <- ggplot(avospace, aes(PC3, PC4, colour = migratory_status)) +
+    stat_ellipse(aes(fill = migratory_status), geom = "polygon", alpha = 0.2) +
+    geom_point() +
+    theme_light()
+
+ellipse_plots <- ellipse_plot_1 / ellipse_plot_2
+
+# Along PC3 v 4, both partial and full migrants are near complete and complete subsets of residents respectively
+
+# i.e. in general very high nestedness of all groups although partial migrants occupy potentially more unique parts of traitspace (more variation in tail and beak length?)
+
+# save plots
+
+ggsave("yearly_status_ellipses_plots.pdf", plot = ellipse_plots, width = 8, height = 10)
+
+
+# ellipses of migrant vs resident group in traitspace by ecoregion and season
+ellipse_plot_seas_1 <- ggplot(avospace, aes(PC1, PC2, colour = status)) +
+    stat_ellipse(aes(fill = status), geom = "polygon", alpha = 0.2) +
+    geom_point() +
+    facet_wrap(~ season + ecoregion) +
+    theme_light()
+
+# very little variation across seasons.
+# seems to almost replicate residualled pca but returns more nestedness of groups and species are less evenly dispersed across trait space, residualled pca seems to capture variance better
+
+ellipse_plot_seas_2 <- ggplot(avospace, aes(PC3, PC4, colour = status)) +
+    stat_ellipse(aes(fill = status), geom = "polygon", alpha = 0.2) +
+    geom_point() +
+    facet_wrap(~ season + ecoregion) +
+    theme_light()
+
+# again simialr results but hogher nestedness and does not seem to capture spread of groups as well as residualled data (could also be a consequence of stat.ellipse function not dealing with these outliers well)
+
+
+ggsave("ecoregion_seasonal_status_pca_ellipses_plot1_no_res.pdf", plot = ellipse_plot_seas_1, width = 12, height = 6)
+
+
+ggsave("ecoregion_seasonal_status_pca_ellipses_plot2.png_no_res.pdf", plot = ellipse_plot_seas_2, width = 12, height = 6)
+
+
+# in general migrants seem to occupy more unique areas of trait space along the shape axes than size axes especially along PC2. so suggests migrants not exclusively seperating from residents in terms of body mass
+# PC2 mainly correlates with beak length- e.g. functions such as probing (see chinese waterbird paper, nectarivory (pollination), pariticuarly for european atlantic mixed forests whihc preliminaryily maybe be more reliant on migrants for a wider breadth of functions?- but take correlation with a pinch of salt
+```
+
+
+
+
+
+
+
+
+####################################################################
+#visualise distribution of species around their groups centroid with vegan---------------------
+######################################################################
+
+```{r}
+avospace <- avospace %>% mutate(status = factor(status))
+pal <- setNames(hcl.colors(nlevels(avospace$status), "Dark 3"), levels(avospace$status)) # set resident vs migrant as a level in the factor status
+
+panels <- expand.grid(
+    ecoregion = sort(unique(avospace$ecoregion)),
+    season = sort(unique(avospace$season)),
+    stringsAsFactors = FALSE
+)
+
+pdf("ordi_1_no_res.pdf", width = 12, height = 6)
+
+par(
+    mfrow = c(n_distinct(avospace$season), n_distinct(avospace$ecoregion)),
+    mar = c(3, 3, 2, 1)
+)
+
+for (i in seq_len(nrow(panels))) {
+    d <- avospace %>% filter(ecoregion == panels$ecoregion[i], season == panels$season[i]) # for each species in each ecoregion and season, plot the range of PC scores
+    plot(range(avospace$PC1), range(avospace$PC2),
+        type = "n", las = 1,
+        main = paste(panels$ecoregion[i], panels$season[i], sep = " | "), cex.main = 0.8
+    )
+    if (nrow(d) == 0) next
+
+    xy <- as.matrix(d[, c("PC1", "PC2")])
+    g <- droplevels(d$status)
+
+    points(xy, pch = 16, col = adjustcolor(pal[as.character(g)], 0.6))
+    ordiellipse(xy, g, # plot status groups as ellipses
+        display = "sites", kind = "sd", conf = 0.95,
+        draw = "polygon", col = pal[levels(g)], alpha = 50, label = FALSE # draw polygon around the coords of each stauts group
+    )
+    ordispider(xy, g, display = "sites", col = pal[levels(g)], lwd = 1) # plot distance from centroid of each group to points
+
+    if (i == 1) legend("topright", legend = names(pal), fill = pal, bty = "n", cex = 0.7)
+}
+
+dev.off()
+
+# again centroids very overlapping, less so for european atlantic forests
+# non-residualled data does not capture spread as well
+
+
+# PC 3V4:
+
+
+pdf("ordi_2_no_res.pdf", width = 12, height = 6)
+
+par(
+    mfrow = c(n_distinct(avospace$season), n_distinct(avospace$ecoregion)),
+    mar = c(3, 3, 2, 1)
+)
+
+for (i in seq_len(nrow(panels))) {
+    d <- avospace %>% filter(ecoregion == panels$ecoregion[i], season == panels$season[i])
+    plot(range(avospace$PC3), range(avospace$PC4),
+        type = "n", las = 1,
+        main = paste(panels$ecoregion[i], panels$season[i], sep = " | "), cex.main = 0.8
+    )
+    if (nrow(d) == 0) next
+
+    xy <- as.matrix(d[, c("PC3", "PC4")])
+    g <- droplevels(d$status)
+
+    points(xy, pch = 16, col = adjustcolor(pal[as.character(g)], 0.6))
+    ordiellipse(xy, g,
+        display = "sites", kind = "sd", conf = 0.95,
+        draw = "polygon", col = pal[levels(g)], alpha = 50, label = FALSE
+    )
+    ordispider(xy, g, display = "sites", col = pal[levels(g)], lwd = 1)
+
+    if (i == 1) legend("topright", legend = names(pal), fill = pal, bty = "n", cex = 0.7)
+}
+
+dev.off() # need to workout why this second ordi plot is plotting each plot on a seperate page
+
+# again centroids very overlapping, much more extreme outliers in PC3/4 plots compared to residualled data- suggest outliers might be due to size
+# more nestedness again, and results differ in the spread/turnover of migrants/residents- residents more nested within migrants for non-residualled plots
+# seems that the residualled plots is the way to go
+```
+
+# work out how to plot distance of migrant to resident centroid and resident to migrant centroid
+

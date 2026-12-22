@@ -11,7 +11,7 @@ library(ggplot2)
 
 ```{r}
 # non-regressed traits
-avospace <- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI_no_res.csv")
+avospace <- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI.csv")
 
 avospace <- avospace %>%
     filter(n_month_season > 0)

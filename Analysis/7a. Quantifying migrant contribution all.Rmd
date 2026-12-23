@@ -88,9 +88,25 @@ species.five.nearest.neighbour.distance <- function(matrix) {
     apply(dist_mat, 1, function(d) sum(sort(d)[2:6])) # get smallest 5 distances for each row (species) and sum the distances across all dimensions. exclude self distance ([1])
 }
 
-# returns one value per species
+# returns one value per species i.e. a distribution
 
-#ellipsoid niche
+#distance to niche centroid (this will be in 4d space)
+#get distance of each species in trait space from centroid of niche_mat
+dist.to.niche<- function(matrix, niche_mat) {
+niche_centroid<- colMeans(matrix)
+dists<- apply(matrix, 1, function(x) sqrt(sum((x-niche_centroid)^2))) #euclidean distance from each row (species) in matrix2 to the centroid of the niche 
+return(dists)
+}
+
+# returns one value per species i.e. a distribution
+
+#may need to change if from projection line i.e. 'projections' function, also ask thomas is need to specify ellipse in disprity metric aside from plotting i.e.
+#dist.to.niche<- function(matrix, niche_mat) {
+#niche_centroid<- colMeans(cov(matrix))
+#ell <- ellipse::ellipse(cov(matrix), centre = niche_centroid, level = 0.95)
+#dists<- apply(cov(matrix), 1, function(x) sqrt(sum((x-niche_centroid)^2))) 
+#return(dists)
+#}
 
 ```
 
@@ -139,4 +155,82 @@ geom_hist() +
 groups<- make.migrant.groups(traitspace_df, by = "mig_status", "mig_dist")
 
 
+```
+
+
+```{r}
+
+niche<- read.csv("Data/Processed/avoniches.pcs.csv") #niches from avoniche for all species
+
+pcs<- read.csv("Data/Processed/status_yearly_traitspace_PCA_BI_4_dims.csv") #pc scores for BI
+
+pc_cols <- names(pcs)[5:8]  #PCs 1:4
+
+
+#get original traitspace matrix
+traitspace <- pcs %>%
+  select(species, all_of(pc_cols)) # just select pc cols and species
+
+# convert to matrix for disprity
+traitspace_mat <- as.matrix(traitspace[, pc_cols])
+rownames(traitspace_mat) <- traitspace_df$species
+
+#convert niche space of interest to matrix
+niche_sp  <- niche$species[niche$niche == "AEF"] #or change to whatever niche of interest
+niche_mat <- traitspace_mat[rownames(traitspace_mat) %in% niche_sp, ] 
+
+
+#calculate disprity i.e. distance of each species to niche centroid
+dispRity(matrix = traitspace_mat, niche_mat=niche_mat, metric = dist.to.niche, between.group=FALSE)
+
+
+#plotting rejection from niche centroid (in 2d), (note that the analysis is in multidimensional space, but can do colMeans[,1:2] if need only PC1-2)
+
+#dataframe of centroid and species coords for line drawings
+get.centroid.dist.line <- function(point, niche_centroid) {
+    rbind(niche_centroid, point)
+}
+
+
+#get only 2d traitspaces for visualisation
+traitspace_mat <- traitspace_mat[1:2]
+niche_mat<- niche_mat[1:2]
+
+#get ellipse as the covariance matrix of niche space
+ell <- ellipse::ellipse(cov(niche_mat[,1:2]), centre = niche_centroid, level = 0.95)
+
+#define niche centroid in 2d space
+niche_centroid<- colMeans(niche_mat[,1:2])
+
+#define limits of plot space (PC1 vs 2 for visualisation) ensuring ellipses aren't cut off (as will include species not in britain and ireland)
+xlim <- range(traitspace_mat[,1], ell[, 1])
+ylim <- range(traitspace_mat[,2], ell[, 2])
+
+
+#plot original trait space (PC1 vs 2) with all species
+plot(traitspace_mat, pch = 19, xlab = "PC1", ylab = "PC2", xlim = xlim, ylim = ylim, asp = 1, main = "Britain and Ireland Traitspace") #asp =1 ensures axes are not distorted
+abline(v=0, h=0, col = "grey", lwd = 0.5)
+
+#plot the projections so that each species has a line from the centroid of their niche of interest to their coordinates in the orginal traitspace
+#note do not need to centre as rejection score i.e. distance from niche is not dependent on whether species falls within niche or not but simply how far they are positioned from the niche
+#although may want to colour species within the ellipsoid (niche of interest) a different colour
+for(i in 1:nrow(traitspace_mat) {
+  lines(get.proj.line(matrix_cent[i,], niche_centroid), col = "blue") #plot purple lines from species to centroid
+  lines(ell, col = "yellow") #plot yellow niche ellipse boundary
+  points(rbind(niche_centroid), pch=21, lwd =2, col = "red") #plot centroid as a point
+
+}
+)
+
+#note may want to change this to a vector line across ellipse and projection from this line later rather than just the centroid e.g.
+## Get projection lines (from a centred matrix)
+get.proj.line <- function(point, base) {
+  point <- t(point) #each species (point)
+  base <- t(base) #base is the vector of the major axis of variation along niche
+  proj_x <- ( (point[1]*base[1] + point[2]*base[2]) / (base[1]*base[1] + base[2]*base[2]) ) * base[1]; #get x coordinate of where the species point hits the niche vector
+  proj_y <- ( (point[1]*base[1] + point[2]*base[2]) / (base[1]*base[1] + base[2]*base[2]) ) * base[2]; #get y coordinate of where the species point hits the niche vector
+  return(rbind(cbind(proj_x, proj_y), point)) # return matrix of coordinates from species point to niche line i.e. the projections
+}
+
+#note need to reproject as vector will likely not start from origin- need to ask Thomas how to get this
 ```

@@ -10,6 +10,7 @@
 ```{r}
 library(dispRity)
 library(MCMCglmm)
+library(ellipse)
 library(testthat)
 library(dplyr)
 
@@ -530,11 +531,30 @@ plot(test_5_nn) #plot results
 #-------------------------------------------metric for calculating distance of species from  centroid (specialization) of ellipsoid niche (i.e. 'rejection')---------------------------------------------------------
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+dist.to.niche<- function(matrix, matrix2) {
+niche_centroid<- colMeans(matrix)
+apply(matrix2, 1, sqrt(sum((niche_centroid - [, ]))^2)) #distance from each row (species) in matrix2 to the centroid of the niche 
+
+}
+
+dispRity(matrix = niche_space, matrix2 = traitspace, metric = dist.to.niche, between.group=FALSE)
+
+#or
+
+#i.e. measures rejection from centroid
+
+dispRity(traitspace, metric = projections,
+point1 = traitspace[,], #vector through ellipsoid
+point2 = niche_centroid,
+ measure = "distance"))
 
 
 
+----------------------------------------------------------------------------------------------------------
 
 # ------------------metric for calculating functional irreplaceability?----------------
+------------------------------------------------------------------------------------------------------------
+
 
 disp_result %<%
 select(func.unique, func.specialisation)

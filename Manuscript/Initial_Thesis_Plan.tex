@@ -75,9 +75,7 @@ This will enable conservation programmes to be fine-tuned towards particular eco
 \subsection{Background}\label{subsec1}
 
 
-\noindent
-
-Biodiversity is a multi-dimensional and contextually-specific concept \citep{MCGILL2015104, Domisch2025}. 
+\noindent Biodiversity is a multi-dimensional and contextually-specific concept \citep{MCGILL2015104, Domisch2025}. 
 It's multiple facets can show similar or divergent patterns across spatio-temporal gradients, in response to environmental change and to protection measures (e.g., \citep{Oliveira2016, Hhn2024, JARZYNA20231153, Parker2026, VIGUESJORBA2025113855}).
 Despite this, biodiversity studies have historically been limited to taxonomic diversity (species richness) \citep{purvis2019global}.
 This is often decoupled from other dimensions of biodiversity, such as functional diveristy (the range and distribution of ecological roles represented by organisms within an ecosystem \citep{doi:10.1126/science.1060391, Petchey2006}) and phylogenetic diversity (the sum of the branches of the terminal nodes of a phylogenetic tree as a measure of the depth of evolutionary history within an assemblage \citep{FAITH19921}) \citep{article, VIGUESJORBA2025113855, Hhn2024, Yaxley2023, https://doi.org/10.1111/2041-210X.12735}. 
@@ -165,8 +163,7 @@ Thus, the loss or redsitribution of cyclical species under global change is like
 
 \subsection{Aims}\label{subsec2}
 
-
-From the the above, four key knowledge gaps emerge, each of which will form a key aim of my project (Fig1, cite):
+\noindent From the the above, four key knowledge gaps emerge, each of which will form a key aim of my project (Fig1, cite):
 
 \begin{itemize}
 
@@ -180,8 +177,7 @@ From the the above, four key knowledge gaps emerge, each of which will form a ke
 
 \subsection{Research objectives}\label{subsec3}
 
-
-Following \citet{Guillerme2025}, the research objectives of my project can be summarised using \citet{anand1994pattern}'s pattern, process and mechanism framework (Table \ref{tab:1}).
+\noindent Following \citet{Guillerme2025}, the research objectives of my project can be summarised using \citet{anand1994pattern}'s pattern, process and mechanism framework (Table \ref{tab:1}).
 The aims above can be considered the mechanism component of the research (i.e. the 'why'). 
 Second, functional turnover due to cyclical change is the process component (the 'how'), which will be studied across migratory status groups, activity periods, taxa and global change scenarios, respectively.
 This provides the first two 'ingredients' necessary to select the best patterns (the 'what') to address the aims above \citep{Guillerme2025,Mammola2021,Guillerme2020}.
@@ -239,7 +235,7 @@ Functional specialisation & \multicolumn{3}{p{8.6cm}}{\raggedright distance to t
 
 \section{Initial research plan}\label{sec3}
 
-The first chapter of my Phd will focus on aim 1, the impact of avian migration on functional turnover, niche structuring and ecosystem functioning. 
+\noindent The first chapter of my Phd will focus on aim 1, the impact of avian migration on functional turnover, niche structuring and ecosystem functioning. 
 The primary goal of this chapter is to create an extendable and defensible methodological pipeline for analysing the functional contribution of cyclical species to ecosystems.
 Thus, to begin, all analyses will be run on Britain and Ireland (plus crown dependencies), before extending them to a global scale.
 Species functional contributions will be assessed across two scales: regional (eventually global) and biome-level, divided into three levels of temporal granularity: yearly, seasonally and monthly presence.
@@ -249,7 +245,7 @@ Accounting for multiple levels of temporal granularity enables me to understand 
 
 \subsection{Pre-processing}\label{subsec4}
 
-Pre-processing will involve characterising yearly (all species, or those in Britain and Ireland) monthly and seasonal species assemblages.
+\noindent Pre-processing will involve characterising yearly (all species, or those in Britain and Ireland) monthly and seasonal species assemblages.
 This will be achieved first by clipping and verifying seasonal range maps (resident, breeding, non-breeding and passage) from BirdLife International using terra() and sf() packages, following \citet{Bellv2026}, (Figure \ref{fig:1}).
 To incorporate, migratory species that have differing phenologies in the northern and southern hemisphere (n=23), assemblages will be split by hemisphere (e.g. see \citep{Bellv2026}).
 Next, monthly and seasonal presence will be derived by matching each species' range type to its monthly range in the monthly phenology produced by \citet{Bellv2026}, which characterises the yearly phenology of all migratory birds globally.
@@ -265,7 +261,7 @@ For Britain and Ireland these checks have resulted in a yearly assemblage of 182
 
 \subsection{Defining migratory status}\label{subsec5}
 
-Migratory status will be first defined based on seasonal range as one of strict migrant, partial migrant or strict resident (Table \ref{tab:2}, Figure \ref{fig:1}).
+\noindent Migratory status will be first defined based on seasonal range as one of strict migrant, partial migrant or strict resident (Table \ref{tab:2}, Figure \ref{fig:1}).
 Secondarily, to understand how the contribution of migrants differs with migration distance and direction, migrants and partial migrants will be classified based on distance of migration \citep{https://doi.org/10.1111/jbi.13700} and directionality of movement (directional or dispersive) \citep{Eyres2017}, although see \citet{Eyres2017} for resolution issues relating to dispersive migrants \ref{tab:2}.
 Thus, for migratory species, the final definition of migratory status will be in the format: $\text{range-based status\_distance\_directionality}$, where range based definition is either strict migrant or partial migrant, migration distance is one of short, variable or long, and directionality is either directional or dispersive (including altitudinal species) \citep{Eyres2017}.
 Migrants with uncertain seasonality will be exluded from this latter analysis, whilst nomadic migrants, although they be captured by any other status (see \citep{Eyres2017}), will not be idenitified independently since their movements are not cyclical (Table \ref{tab:2}).
@@ -306,7 +302,7 @@ Migrants with uncertain seasonality will be exluded from this latter analysis, w
 \subsection{Defining the functional space}\label{subsec6}
 
 
-Next, the ecological niche space of species will be approximated via an ordination of 9 morphological traits from AVONET (which has been cross-compared with a beak-only ordination) in a Principal Component Analysis (PCA), (Figure \ref{fig:1}) \citep{Tobias2022}. 
+\noindent Next, the ecological niche space of species will be approximated via an ordination of 9 morphological traits from AVONET (which has been cross-compared with a beak-only ordination) in a Principal Component Analysis (PCA), (Figure \ref{fig:1}) \citep{Tobias2022}. 
 These traits include body mass and wing length that may be important for the avian migrant 'ecomorph' \citep{Sheard2020,Rebollo2026}, but exclude hand wing index and kipp's distance which are derived from traits already in the morphospace, avoiding collinearity, in opposition to studies such as \citet{https://doi.org/10.1002/ecog.07717} and \citet{Stewart2025}.
 Traits will be scaled to ensure a centroid of 0, and logged so that body mass and wing length, which range across several orders of magnitude are weighted equally to other traits.
 To avoid the curse of dimensionality, the dimensions to retain will be selected based on a 95\% threshold, using the select.axes() function from the dispRity package.
@@ -315,7 +311,7 @@ Dimensionality will be assessed across all subsets (global assemblage, biome ass
 
 \subsection{Calculating functional contribution}\label{subsec7}
 
-The three metrics of functional contribution will be calculated as disparity metrics using dimension level 2 custom functions (Table \ref{tab:1}, Figure \ref{fig:1}) from the dispRity package \citep{Guillerme2018}.
+\noindent The three metrics of functional contribution will be calculated as disparity metrics using dimension level 2 custom functions (Table \ref{tab:1}, Figure \ref{fig:1}) from the dispRity package \citep{Guillerme2018}.
 For seasonal and biome analyses, all metrics will be rarified to the least speciose group to ensure that functional contribution is independent of species richness.
 TO assess functional uniqueness, the distance of each migratory status group to the centroid of each other group will first be calculated (Table \ref{tab:1}).
 This is a measure of the deviance of migrants and residents from eachother's average trait combinations, returning mutliple distributions of disparity (one for each migratory status group).
@@ -349,7 +345,7 @@ Thus, in winter, migrants may be contributing towards other ecosystem processes 
 
 \subsection{Determining the granularity of migrant effects on functional diversity }\label{subsec8}
 
-To understand whether there are differences across seasons in the contribution of migrants and residents to functional diversity, I will re-run my analyses on seasonal assemblages.
+\noindent To understand whether there are differences across seasons in the contribution of migrants and residents to functional diversity, I will re-run my analyses on seasonal assemblages.
 In Britain and Ireland, seasons are defined to match the BTO Breeding Bird Survey and Winter Bird survey seasons, whilst allowing for passage migrations. 
 Thus, the final seasons are as follows: Summer (May to July) and Winter (November to February), with passage seasons incorporated as: Spring migration (March and April) and Autumn migration (August to October).
 For the global analysis, seasons will be defined based on the four meteorological seasons (Spring, Summer, Winter and Autumn), with northern hemisphere assemblages assigned boreal seasonality and southern hemisphere assemblages assigned austral seasonality.
@@ -359,7 +355,7 @@ Moreover, to elucidate how the duration of stay may effect functional contributi
 
 \subsection{Statisitical tests}\label{subsec9}
 
-To formally test the impact of avian migration on functional diversity and niche occupancy, aside from analysing the raw distribution of functional diversity metrics, I will use Generalised Linear Mixed Models (GLMMS) from the brms package().
+\noindent To formally test the impact of avian migration on functional diversity and niche occupancy, aside from analysing the raw distribution of functional diversity metrics, I will use Generalised Linear Mixed Models (GLMMS) from the brms package().
 A seperate model will be run with each of the three functional diversity metrics as reponse variables, and migratory status, range size, hemisphere and number of months present as predictors. %JK:JK<- need to workout how will model distance to the centroid across multiple groups i.e. distance to migrant centroid and distance of residents to the migrant centroid, and distance partial migrants to both, seperate model for each group? Multiple responses or distance to other group centroid as a single predictor
 Range size will be calculated as the combined global area of a species' seasonal ranges and will be included as predictor to account for potential effects on niche specialism (e.g. \citep{Zurell2018, Eyres2020}) and to further infer the functional irreplaceability of migratory species given their global range extent.
 For the biome and seasonal analyses, biome and season will be included as interactive effects with migratory status.

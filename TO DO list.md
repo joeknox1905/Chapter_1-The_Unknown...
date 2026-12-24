@@ -18,7 +18,7 @@ To do:
 over christmas:
 - Disprity workshop
 - test.metric function- done for nearest neighbour distance but ask if can apply for between.- group metrics.
-- niche ellipsoid metric, watch linear algebra stuff
+- niche ellipsoid metric with projections from vector line along major axis (PC1; justified as represents 81% of variation; although could just be size?) rather than niche centroid , watch linear algebra stuff
 
 when get back:
 - niche ellipsoid metric, watch linear algebra stuff

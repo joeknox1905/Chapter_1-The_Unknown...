@@ -19,10 +19,8 @@ library(stringr)
 tav_tax <- read.csv("Data/Raw/OTT_crosswalk_2025.csv")
 
 
-
-
 # birdlife version 10 names for all species in Britain and Ireland traitspace
-birdlife_10 <- read.csv("Data/Processed/eco_region_season_traitspace_PCA_BI.csv")
+birdlife_10 <- read.csv("Data/Processed/status_yearly_traitspace_PCA_BI_all_dims.csv")
 
 # remove snake names and get distinct species from traitspace
 birdlife_10 <- birdlife_10 %>%
@@ -34,9 +32,9 @@ birdlife_10 <- birdlife_10 %>%
 tax_df <- birdlife_10 %>%
     left_join(tav_tax,
         by = c("Birdlife_name_v10" = "Birdlife_name"),
-        keep = TRUE
-    ) %>%
-    rename(Birdlife_name_v8 = Birdlife_name)
+        keep = TRUE) %>%
+    rename(Birdlife_name_v8 = Birdlife_name) %>%
+    select(sisid, Birdlife_name_v10, Birdlife_name_v8)
 
 sum(is.na(tax_df$Birdlife_name_v10))
 

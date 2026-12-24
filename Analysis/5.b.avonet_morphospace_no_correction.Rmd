@@ -73,6 +73,7 @@ avonet_na_any <- avonet_traits %>%
 avonet_na_all <- avonet_traits %>%
     filter(if_all(-species, is.na)) %>%
     print()
+
 # save raw avonet traits for britain ireland
 write.csv(avonet_traits, "raw_avonet_traits.csv")
 ```
@@ -80,6 +81,8 @@ write.csv(avonet_traits, "raw_avonet_traits.csv")
 #log traits to ensure body mass and wing length weighted similarlu on each axes as span several orders of magnitude
 
 ```{r}
+traits <- read.csv("Data/Processed/raw_avonet_traits.csv")
+
 traits <- traits %>%
     select(-X) %>%
     column_to_rownames("species")
@@ -97,13 +100,13 @@ traits_log <- log(traits[, trait_cols])
 
 # Performing PCA on full Britain and Ireland traitspace
 ```{r}
-pca <- prcomp(traits, scale. = TRUE) # scale to unit variance, useful for where traits vary across several orders of magnitude, especially when get outside of UK e.g. ostriches vs hummingbirds. also centers to ensure centroid is 0,0 for getting covariance matrix.
+pca <- prcomp(traits_log, scale. = TRUE) # scale to unit variance, useful for where traits vary across several orders of magnitude, especially when get outside of UK e.g. ostriches vs hummingbirds. also centers to ensure centroid is 0,0 for getting covariance matrix.
 
 
 full_space_axes <- select.axes(pca, threshold = 0.95, inc.threshold = TRUE) # select axes using disprity
 # 4 dimensions needed
 
-summary(full_space_axes) # PCs1:4 explain 95.7% of variance
+summary(full_space_axes) # PCs1:4 explain 96.9% of variance
 
 pdf("PCA_axes_variance_explained_full_BI_space", width = 14, height = 10)
 plot(full_space_axes)
@@ -119,12 +122,12 @@ pca_variance <- summary(pca)$importance %>%
     )
 
 
-kable(pca_variance, align = rep("c", ncol(pca_variance))) # PC1 explains 71.3% of variance
+kable(pca_variance, align = rep("c", ncol(pca_variance))) # PC1 explains 81.6% of variance
 
 # correlation matrix of traits
-cor_plot <- ggcorrplot(cor(traits_log), hc.order = TRUE) # all traits correlated apart from beak and tail length but to be expected
+cor_plot <- ggcorrplot(cor(traits_log), hc.order = TRUE) # wing length, tail length and mass correlated, beak depth and width correlated, beak length correlated- to be expected
 
-pdf(file = "corrplots_no_9trait_full.pdf", width = 14, height = 10)
+pdf(file = "corrplots_log_traits_full.pdf", width = 14, height = 10)
 grid.arrange(cor_plot, nrow = 1)
 dev.off()
 ```
@@ -152,7 +155,7 @@ mig_group <- mig_pca %>%
 
 # in strict migrants and partial migrants PC2 explains a lot of variance, in residents pc4 and pc2 explain roughly equal variance
 
-lengths(mig_group) # 43 partials, 71 strict migs, 48 strict res
+lengths(mig_group) # 53 partials, 81 strict migrants, 48 strict residents
 
 # select.axes on subsetted ecoregional migrant group matrices
 mig_axes <- select.axes(pca, group = mig_group, threshold = 0.95, inc.threshold = TRUE)
@@ -160,10 +163,10 @@ mig_axes <- select.axes(pca, group = mig_group, threshold = 0.95, inc.threshold 
 
 # 5 dimensions needed (because European atlantic mixed forest residents require more PCs to ecplain 95% variation)
 
-plot(mig_axes) # not much variation in variance explained between the 2 groups
+plot(mig_axes) # PC2 explains less variation in residents than migrants, partials and full space
 
 
-summary(mig_axes) # PC1:4 explains 95.7 to 96.8% of variance across migrant groups and whole space
+summary(mig_axes) # PC1:4 explains 96.4 to 98.1% of variance across migrant groups and whole space
 
 
 pdf("PCA_axes_variance_explained_by_mig_status_yearly.pdf", width = 14, height = 10)
@@ -184,7 +187,7 @@ season_mig_group <- season_pca %>%
         split(.$species, paste(.$migratory_status, .$season, sep = "_"))
     } # list of species in each migrant group by ecoregion and season
 
-lengths(season_mig_group) # 43 to 57 species per group
+lengths(season_mig_group) # 43 to 67 species per mig_status/season group
 
 # select.axes on subsetted ecoregional migrant group matrices
 
@@ -193,9 +196,9 @@ season_mig_axes <- select.axes(pca, group = season_mig_group, threshold = 0.95, 
 
 # 4 dimensions needed again
 
-plot(season_mig_axes) # not much variation other than small changes in amount of variance explained by PC2 across ecoregions and between migrants and residents
+plot(season_mig_axes) # very little variation across seasons in migrants, only notable difference is the smaller amount of variation explained by PC2 in residents
 
-summary(season_mig_axes) # PC1:4 explains 95.7 to 97% of variance
+summary(season_mig_axes) # PC1:4 explains 95.8 to 98.1% of variance (including whole space)
 
 pdf("PCA_axes_variance_explained_by_status_season_group_yearly.pdf", width = 14, height = 10)
 plot(season_mig_axes)
@@ -226,7 +229,7 @@ pca_yearly_4 <- assemb_year %>%
     distinct(sisid, species, migratory_status) %>%
     inner_join(avospace_4, by = "species")
 
-# save full traitspace with metadata (ecoregion, season, mig status, annual months present, seasonal month present)
+# save full traitspace with metadata (mig status)
 write.csv(pca_yearly, "status_yearly_traitspace_PCA_BI_all_dims.csv")
 
 write.csv(pca_yearly_4, "status_yearly_traitspace_PCA_BI_4_dims.csv")
@@ -251,7 +254,7 @@ pca_seas_4 <- assemb_seas %>%
     distinct(sisid, species, season, migratory_status, n_month_season) %>%
     inner_join(avospace_4_seas, by = "species")
 
-# save full traitspace with metadata (ecoregion, season, mig status, annual months present, seasonal month present)
+# save full traitspace with metadata (season, mig status, seasonal month present (for filtering))
 write.csv(pca_seas, "status_seasonally_traitspace_PCA_BI_all_dims.csv")
 
 write.csv(pca_seas_4, "status_seasonally_traitspace_PCA_BI_4_dims.csv")
@@ -261,10 +264,10 @@ write.csv(pca_seas_4, "status_seasonally_traitspace_PCA_BI_4_dims.csv")
 #plotting loadings (tenuously) for full yearly trait space--------------------
 
 ```{r}
-# PC1 correlates posiitvely with all traits fairly evenly, so likely explained by size
-# PC2 correlates positively with tail length and negatively with beak length (once variation in PC1 is removed)
-# PC3 correlates positively with body mass and negatively with tail length (once all variation in PC1-2 has been removed)
-# PC4 correlates positively with beak width and depth (beak shape) and negatively tarsus length and mass
+# PC1 correlates negatively with all traits fairly evenly, so likely explained by size (i.e. larger traited species at low values of PC1; also in general trait space skewed towards smaller species (likely higher values of PC1)). But explains over 80% of variation which may not be an issue?
+# PC2 correlates positively with beak length and negatively with tail length (once variation in PC1 is removed)
+# PC3 correlates slightly positively with wing length and negatively with beak depth and width (beak shape; once all variation in PC1-2 has been removed)
+# PC4 correlates positively with tail and beak length and negatively with tarsus length and mass
 
 # plot loadings for full traitspace---------------------
 

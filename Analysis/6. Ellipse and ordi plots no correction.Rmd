@@ -26,24 +26,29 @@ avospace_seas <- avospace_seas %>%
 
 # ellipse calculated from transfroming a unit circle
 
+# define colours for migratory status ellipses
+status_cols <- c(strict_migrant = "red", strict_resident = "blue", partial_migrant = "gold")
+
 # ellipses of migrant vs resident group in traitspace by ecoregion
 ellipse_plot_1 <- ggplot(avospace, aes(PC1, PC2, colour = migratory_status)) +
     stat_ellipse(aes(fill = migratory_status), geom = "polygon", alpha = 0.2) +
+    scale_colour_manual(values = status_cols, aesthetics = c("colour", "fill")) +
     geom_point() +
     theme_light()
 
-# in PC1 v 2 (major axis of variation), partial migrants have largest spread with migrants almost a complete subset in the centre of partial migrants, and residents also a near complete subset, but slightly more spread along PC1
+# in PC1 v 2 (major axis of variation), partial migrants have largest spread with migrants almost a complete subset of partial migrants, and residents also a near complete subset, but slightly more spread along PC1 (low values) and less spread along PC2 (at high values)
 
 ellipse_plot_2 <- ggplot(avospace, aes(PC3, PC4, colour = migratory_status)) +
     stat_ellipse(aes(fill = migratory_status), geom = "polygon", alpha = 0.2) +
+    scale_colour_manual(values = status_cols, aesthetics = c("colour", "fill")) +
     geom_point() +
     theme_light()
 
 ellipse_plots <- ellipse_plot_1 / ellipse_plot_2
 
-# Along PC3 v 4, both partial and full migrants are near complete and complete subsets of residents respectively
+# Along PC3 v 4, partial migrants less spread along PC4, but otherwise, groups very nested, and strict migrants potentially slightly more spread than partials and residents along PC4
 
-# i.e. in general very high nestedness of all groups although partial migrants occupy potentially more unique parts of traitspace (more variation in tail and beak length?)
+# i.e. in general very high nestedness of all groups although partial and strict migrants may occupy potentially more unique parts of PC2 (more variation in beak length?).
 
 # save plots
 
@@ -54,32 +59,31 @@ ggsave("yearly_status_ellipses_plots.pdf", plot = ellipse_plots, width = 8, heig
 ellipse_plot_seas_1 <- ggplot(avospace_seas, aes(PC1, PC2, colour = migratory_status)) +
     stat_ellipse(aes(fill = migratory_status), geom = "polygon", alpha = 0.2) +
     geom_point() +
+    scale_colour_manual(values = status_cols, aesthetics = c("colour", "fill")) +
     facet_wrap(~season) +
     theme_light()
 
-# overall, strict migrants are more widely spread in trait space (but still quite a lot of overlap.) than residents but not partial migrants
-# migrants less spread and completely nested in partial migrants in summer.- in summer resources more abundant, so less competition and strict migrants can afford to occupy more similar niches to residents?
-# looks, especially if partial and strict migrants are considered together, then niche expansion will result from migration i.e. species will be contributing unique functions?, but not so stark if considering strict migrants as a seperate group to partials
-# interesting that partial migrants are so broadly spread- as would expect them to be adaptable so potentially exhibit more generalist traits?- n.b. only see this on PC2 suggesting again that tail and beak traits interesting?
+# overall, strict and partial migrants are more widely spread in trait space (but still quite a lot of overlap.) than residents, but strict migrants almost entirely nested in partial migrants (emulates yearly overlap above)
+# very little seasonal changewith lots of overlap and nestedness between groups, with strict migrants more nested in summer, whereby unique part of traitspace (low levels of PC1/2) overlapping with residents but not partial migrants is no longer occupied (shorter tail/wing lengths?)
 
 ellipse_plot_seas_2 <- ggplot(avospace_seas, aes(PC3, PC4, colour = migratory_status)) +
     stat_ellipse(aes(fill = migratory_status), geom = "polygon", alpha = 0.2) +
     geom_point() +
+    scale_colour_manual(values = status_cols, aesthetics = c("colour", "fill")) +
     facet_wrap(~season) +
     theme_light()
+
+# similarly in summer, strict migrants occupy a smaller volume along PC3- (migrants have slightly lower body mass/beak width and depth on average in summer?)
 
 
 # a lot of overlap and nestedness, particuarly in summer. This time residents most widely spread in trait space
 
 ellipse_plots_seas <- ellipse_plot_seas_1 / ellipse_plot_seas_2
 
-# again simialr results but hogher nestedness and does not seem to capture spread of groups as well as residualled data (could also be a consequence of stat.ellipse function not dealing with these outliers well)
-
-
 ggsave("seasonal_status_ellipses_plots.pdf", plot = ellipse_plots_seas, width = 8, height = 10)
 
-
-# in general a lot of clustering of partials, strict migrants and residents at centre of trait space towards what would be assumed to be the generalist niche
+# in general a lot of clustering of partials, strict migrants and residents at centre of trait space towards what would be assumed the generalist area of niche space.
+# migrants and partial migrants occupy larger volumes of trait space than residents particuarly along PC2 which is what can be seen from the variance plots
 ```
 
 
@@ -100,7 +104,7 @@ ggsave("seasonal_status_ellipses_plots.pdf", plot = ellipse_plots_seas, width = 
 ordi.plot <- function(axes, avospace) {
     xy <- as.matrix(avospace[, axes])
     status <- factor(avospace$migratory_status, levels = c("strict_migrant", "partial_migrant", "strict_resident"))
-    cols <- c("yellow", "red", "blue")
+    cols <- c("gold", "red", "blue")
     pchs <- c(19, 15, 17)
 
     plot(xy, type = "n", xlab = axes[1], ylab = axes[2], asp = 1)
@@ -125,16 +129,21 @@ ordi_1 <- ordi.plot(avospace, axes = c("PC1", "PC2"))
 ordi_2 <- ordi.plot(avospace, axes = c("PC3", "PC4"))
 dev.off()
 
+# pc1 vs 3 to show little overlap along these axes and the interest of potentially exploring PC2 and 4 for seperatinf migrants from residents in functional space- these areas of trait space will be potentially interesting to investigate
+pdf("ordi_plot_PC1vPC3_yearly.pdf", width = 12, height = 6)
+ordi_3 <- ordi.plot(avospace, axes = c("PC1", "PC3"))
+dev.off()
 
-
-# groups are very overlappping/nested but centroids even more so, suggesting groups occupy very similar average trait combinations (and most species in all groups may be generalists), but some outliers for all groups suggest there will be some unique contributers also (across all groups irrespective of status) which will skew uniqueness of groups- so also justifies looking at species distributions to check inidivual contributions rather than solely at the group level
-# i.e not that much positional shift in average trait combinations between groups
+# groups are very overlappping/nested but centroids even more so, suggesting groups occupy very similar average trait combinations (and most species in all groups may be generalists), but some outliers for all groups suggest there will be some unique contributers also (across all groups irrespective of status) which will skew uniqueness of groups- so also justifies looking at species distributions to check inidivual contributions rather than solely at the group level (as averages would jsut show overlap without nuance)
+# i.e it seems not that much positional shift in average trait combinations between groups, but in general partial and migrants and strict migrants seem to occupy more unique parts of trait space than residents (especially strict migrants along PC4), not so much the case for PC1/2, although migrants and partials occupy areas in PC2 not occupied by residents as mentioned above
 # resident has a strong outlier on PC4, would be interesting to see which species this is (possible large tarsus length/body mass)
-# strict migrant has a strong outlier on PC2 (possibly large beak length)
-# seems like the distances of each group to the other group centroids will be skewed by some outliers (which is fine, but good to acknowledge that most species are probably clustered at centre (which may be generalist traits; i.e. talk about functional arrangement also))
-# in fact most species, across all groups,  cluster at low levels of PC1 (traitspace probably skewed towards small species (i.e. species with small trait values whether that be body mass, wing length etc))
+# strict migrant has strong outlier (outside 95% of groups points; i.e. probably a very functionally isolated species) on PC2 (possibly large beak length), and a few on PC4 (possibly large tail length) and one on PC3 (wide/deep beak)
+# partial  migrants have a few ouliers on PC3 with wide/deep beaks or possibly short wings, and one outlier on PC4, possibly with short beak or high body mass
+# strict resident has an outlier along PC4/3, liekly with long tarsus length
+# seems like the distances of each group to the other group centroids will be skewed by some outliers (which is fine, but good to acknowledge that most species are probably clustered at centre (which may be generalist traits; i.e. talk about functional arrangement also)); partial and strict migrants have more outliers than residents (outside 95% ellipses, but depends how they are drawn methods-wise)- therefore pinpointing migrant species contributions from distribution plot will be good!
+# in fact most species, across all groups,  cluster at low levels of PC1 (traitspace probably skewed towards small species (i.e. species with small trait values whether that be body mass, wing length etc)) (and PC3- long wings?)
+##### can see pC3 vs 1 if run ordi_3 <- ordi.plot(avospace, axes = c("PC1", "PC3")), which shows a lot of overlap- therefore looks like PC2 and 4 are of interest for seperating migrants from residents #####
 # essentially looks like migrants in britain will not contribute massively unique traits to ecosystems- but a difference that is hard to resolve visually wouldn't neccessarily be hard to resolve metrically (?)/statistically
 ```
 
-# will be good to plot seasonal plots if want
 

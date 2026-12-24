@@ -531,13 +531,12 @@ plot(test_5_nn) #plot results
 #-------------------------------------------metric for calculating distance of species from  centroid (specialization) of ellipsoid niche (i.e. 'rejection')---------------------------------------------------------
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-dist.to.niche<- function(matrix, matrix2) {
-niche_centroid<- colMeans(matrix)
-apply(matrix2, 1, sqrt(sum((niche_centroid - [, ]))^2)) #distance from each row (species) in matrix2 to the centroid of the niche 
-
+dist.to.niche<- function(matrix, niche) {
+centroid<- colMeans(niche)
+dists<- apply(matrix, 1, function(x) sqrt(sum((x - centroid)^2))) #distance from each row (species) in matrix2 to the centroid of the niche 
+return(dists)
 }
 
-dispRity(matrix = niche_space, matrix2 = traitspace, metric = dist.to.niche, between.group=FALSE)
 
 #or
 
@@ -548,6 +547,45 @@ point1 = traitspace[,], #vector through ellipsoid
 point2 = niche_centroid,
  measure = "distance"))
 
+ #unit testing-------------------
+
+
+# case when all species are in the niche vs some species in niche vs all species are outside of niche
+set.seed(1)
+niche_space <- matrix(rnorm(32), 8, 4) #random niche
+plot(niche_space)
+equal_traitspace <- niche_space #trait space with all species in niche
+
+# some species in niche
+inside <- niche_space[sample(8, 4), ] #samples 4 rows from niche space
+outside <- matrix(runif(16, 4, 6), 4, 4) #draws 16 random numbers between 4 and 6 in 4 rows some species outside 
+partial_traitspace <- rbind(inside, outside) #binds species points outside and inside niche space to get partially overlapping space
+plot(partial_traitspace)
+
+# no species in niche
+none_traitspace <- matrix(runif(32, 4, 6), 8, 4)
+plot(none_traitspace)
+
+
+equal_res<- dispRity(equal_traitspace, metric = dist.to.niche, niche = niche_space)
+
+partial_res<- dispRity(partial_traitspace, metric = dist.to.niche, niche = niche_space)
+
+none_res<- dispRity(none_traitspace, metric = dist.to.niche, niche = niche_space)
+
+
+test_that ("group with all species in niche are closer to niche centroid on average then group with only some species in niche", {
+expect_lt(
+summary(equal_res)$obs.median,
+summary(partial_res)$obs.median)
+}) # yay!
+
+test_that ("group with some species in niche are closer to niche centroid on average then group with no species in niche", {
+expect_lt(
+summary(partial_res)$obs.median,
+summary(none_res)$obs.median)
+}) # yay!
+
 
 
 ----------------------------------------------------------------------------------------------------------
@@ -556,7 +594,7 @@ point2 = niche_centroid,
 ------------------------------------------------------------------------------------------------------------
 
 
-disp_result %<%
+disp_result %<
 select(func.unique, func.specialisation)
 mutate(
 func.irreplaceability= func.unique * func.specialisation)

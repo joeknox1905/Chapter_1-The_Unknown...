@@ -92,8 +92,8 @@ species.five.nearest.neighbour.distance <- function(matrix) {
 
 #distance to niche centroid (this will be in 4d space)
 #get distance of each species in trait space from centroid of niche_mat
-dist.to.niche<- function(matrix, niche_mat) {
-niche_centroid<- colMeans(matrix)
+dist.to.niche<- function(matrix, niche) {
+niche_centroid<- colMeans(niche)
 dists<- apply(matrix, 1, function(x) sqrt(sum((x-niche_centroid)^2))) #euclidean distance from each row (species) in matrix2 to the centroid of the niche 
 return(dists)
 }
@@ -101,7 +101,7 @@ return(dists)
 # returns one value per species i.e. a distribution
 
 #may need to change if from projection line i.e. 'projections' function, also ask thomas is need to specify ellipse in disprity metric aside from plotting i.e.
-#dist.to.niche<- function(matrix, niche_mat) {
+#dist.to.niche<- function(matrix, matrix2) { #matrix2 = niche matrix
 #niche_centroid<- colMeans(cov(matrix))
 #ell <- ellipse::ellipse(cov(matrix), centre = niche_centroid, level = 0.95)
 #dists<- apply(cov(matrix), 1, function(x) sqrt(sum((x-niche_centroid)^2))) 

@@ -17,7 +17,7 @@ To do:
 
 over christmas:
 - Disprity workshop
-- test.metric function- done for nearest neighbour distance but ask if can apply for between.- group metrics.
+- test.metric function- done for nearest neighbour distance but ask if can apply for between.- group metrics- no
 - niche ellipsoid metric with projections from vector line along major axis (PC1; justified as represents 81% of variation; although could just be size?) rather than niche centroid , watch linear algebra stuff
 
 when get back:
@@ -54,7 +54,8 @@ next week and over christmas in general:
 [] activity period collation
 
 
-#n.b. use this command to bash each time to update bib file and report at the same time and clean and rebuild:  latexmk -cd -CA && latexmk -cd -pdf Initial_Thesis_Plan.tex
+#n.b. use this command to bash each time to update bib file and report at the same time and clean and rebuild:  latexmk -C
+latexmk -pdf Initial_Thesis_Plan.tex
 
 # later down the line will need to control for pseudoreplication- i.e. spatial autocorrelation if using modelling e.g. species from ecoregions that are more close together (1|ecoregion) for this, may be more similar in their functional uniqueness due to more similar cliamtic, habitat, soil conditions etc...
 

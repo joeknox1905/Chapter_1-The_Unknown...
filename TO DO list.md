@@ -16,8 +16,9 @@ To do:
 
 
 over christmas:
-- Disprity workshop
-- test.metric function- done for nearest neighbour distance but ask if can apply for between.- group metrics- no
+- taxonomic mismatching for PGLS later (do now as boring and not too bad with 182 species)
+- Quantile nestedness and turnover with booted and rarefied matrix- remeber to look at individual dimensions
+- Disprity workshop?
 - niche ellipsoid metric with projections from vector line along major axis (PC1; justified as represents 81% of variation; although could just be size?) rather than niche centroid , watch linear algebra stuff
 
 when get back:
@@ -25,13 +26,6 @@ when get back:
 run disprity metrics on range-based definition- niche ellipsoid consists of plotting effectively species 'innovation scores'- the distance away from the major axis of variation, in this case a centroid point of the ellipse rather than a line along it (or could do as a line instead?)- i..e measure their rejection away from the centroid point (the projection of the species traits along the major axis of variation within the niche)
 start taxonomic mismatching if poss for running again on dufour definitions
 
-
-
-next week and over christmas in general:
-[] thesis plan- priority
-[] r stats course (only self-reflection)
-[] aoh map verification- priority
-[] disprity workshop- priority
 
 [] taxonomy names with mctavish and join migratory status- start this next week, 
 [] run pca if have time - would be good if got this done over christmas with some preliminary dispraity metrics!

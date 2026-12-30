@@ -1,11 +1,10 @@
 # This script calculates the functional contribution of migrants and residents by:
 
-# 1. Calculating the dispersion of Britain and Ireland migrants and residents
-## distribution of migrants and residents (and partial migrants) from the centroid of the other group- need to create list from seasonal pool with distinct row per species, i.e. inner join migratory to status to species in pc scores (1 row per species)
-
-
-# 2. calculating the nestedness vs turnover of migrants and residents
+# 2. calculating the nestedness vs turnover of migrants and resident groups
 ## quantile nestedness/turnover
+
+# 2. Calculating the dispersion of Britain and Ireland migrants and residents
+## distribution of migrants and residents (and partial migrants) from the centroid of the other group
 
 # 3. calculating the uniqueness of migrants and residents in functional trait space
 ## sum of distances to five nearest neighbours
@@ -28,6 +27,8 @@ c) temperate/tropical migrants- temperate migrants may be more specialist as tra
 ```{r}
 ## load packages
 library(dispRity)
+library(tidyr)
+library(dplyr)
 ```
 
 ## load functions---------
@@ -36,12 +37,6 @@ library(dispRity)
 # making groups function
 make.migrant.groups <- function(traitspace_df, by) {
     lapply(split(traitspace_df$species, traitspace_df[by], drop = TRUE), unique) # get list of species per migratory status group by splitting dataframe
-}
-
-# calcualting distance between centroids function
-pairwise.distance.between.centroids <- function(matrix, matrix2) {
-    ## calculate the centroid of the matrices of n-dimensional traitspace
-    sqrt(sum((colMeans(matrix) - colMeans(matrix2))^2))
 }
 
 # calculating quantile overlap function (proportional overlap, does not identify nestedness only how much of traitspace is common to BOTH groups) so a good start- i.e. can answer, are groups occupying different or common areas of trait space?
@@ -73,6 +68,7 @@ quantile.nestedness <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
 
     return(intersect / span)
 }
+
 
 # calculating distribution of species' distances from the other groups centroid
 distribution.of.species.from.other.group.centroid <- function(matrix, matrix2) {
@@ -112,21 +108,81 @@ return(dists)
 ```
 
 
-# Analysis 1
+#read in yearly traitspace for Britain and Ireland and convert to matrix of species x pc scores
+```{r}
+traitspace_df<- read.csv("Data/Processed/status_yearly_traitspace_PCA_BI_4_dims.csv")
 
-# How unique are migrants and residents from each other
-# i.e. do they occupy unique parts of trait space away from the average trait combinations of the other group?
+pc_cols <- names(traitspace_df)[5:8]  #PCs 1:4
+
+#get original traitspace matrix
+traitspace <- traitspace_df %>%
+  select(species, all_of(pc_cols)) # just select pc cols and species
+
+# convert to matrix for disprity
+traitspace_mat <- as.matrix(traitspace[, pc_cols])
+rownames(traitspace_mat) <- traitspace_df$species
+
+```
+
+
+
+
+# Analysis 1:
+
+# what is the overlap of migrants and residents in traitspace?
+# what proportion of trait space is unique to each group?
+# what proportion of the group's trait space is nested within the other group?
+
 
 ```{r}
+#get migrant groups
+groups<- make.migrant.groups(traitspace_df, by = "migratory_status")
 
-groups<- make.migrant.groups(traitspace_df, by = "mig_status")
+mig_groups<- custom.subsets(traitspace_mat, group = groups)
 
-disp_result<- dispRity(groups, metric = distribution.of.species.from.other.group.centroid, between.groups = c("migrant", "resident"), c("resident", "migrant")) 
+ 
+disp_result<- dispRity(mig_groups, metric = (quantile.overlap, between.groups = TRUE)
 
-
-summary(disp_result)
+summary(disp_result) # high overlap across all pairs (0.76% to 85.3% median overlap across 4 dimensions for all pairs)
+#partial migrants and residents show highest overlap, partial migrants and strict migrants show least overlap, suggesting their contributions differ so seperating these migratory strategies is important.
 
 get.disparity(disp_result)
+
+#but this overlap differs across dimensions. Interestingly, partial migrants and strict residents overlap highly on PC1 and PC4 (92.9% and 91.7%)but only 53% on PC2
+#this smaller overlap on PC2 can also be seen for strict migrants vs strict residents (66.6%) but not for partial migrants vs strict migrants (81.5%), which differ more on PC3 and PC4.
+#this suggests that the ability to migrate (at least using the range-based definition) is associated with unique traits correlated with PC2- find out what these are.
+#strict migrants overlap with strict residents on PC3 more than the other two pairs suggesting this is not a dimension on which seasonal migrants are contributing unique functions
+# PC1 shows the highest overlap across all groups, suggesting migratory species are not diverging in terms of trait size so much
+
+# but need to rarefy to lowest species richness and boot.matrix, then will need to store results or plot boxplots
+
+mig_boots <- boot.matrix(mig_groups, bootstraps = 100, rarefaction = "min") #rarefy to smallest group (in this case 48 species)
+disp_result_boot<- dispRity(mig_boots, metric = quantile.overlap, between.groups = TRUE)
+
+summary(disp_result_boot)
+
+# get a similar result, except that strict residents overlap with partial and strict migrants to a lesser extent, making the overlap between all pairs very similar (73-77.4%) 
+# therefore, in general looks like there is no clear difference between the overlap of migratory status groups (confidence intervals strongly overlap), and that the differences are mostly driven by outliers (high variability)
+#however, the metric appears quite insensitive to species richness (rarefied boostrapped values similar to non-rarefied boostrapped values) which is good.
+# in general we can say that migratory status does not seem to capture huge amounts of variation in trait space (and thus functioning) BUT 12.6-17% is still quite a lot of unique trait space.
+
+get.disparity(disp_result_boot) #returns observed values for each dimension so don't need
+
+
+pdf("yearly_quantile_overlap_range_definitions.pdf", width = 8, height = 10)
+plot(disp_result_boot)
+dev.off()
+
+
+```
+
+
+#but what percentage of each group is unique relative to the other group?
+#i.e. let's look at quantile nestedness and turnover (uniqueness)
+
+
+
+```{r}
 
 # boxplot
 
@@ -157,6 +213,40 @@ groups<- make.migrant.groups(traitspace_df, by = "mig_status", "mig_dist")
 
 
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ```{r}

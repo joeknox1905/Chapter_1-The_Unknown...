@@ -7,9 +7,10 @@ Functions so far
 
 ```{r}
 # making groups function
-make.ecoregional.migrant.groups <- function(traitspace_df, by) {
-  lapply(split(traitspace_df$species, traitspace_df[by], drop = TRUE), unique) # get list of species per ecoregion, status (and season for seasonal analysis) by splitting dataframe
+make.migrant.groups <- function(traitspace_df, by) {
+  lapply(split(traitspace_df$species, traitspace_df[by], drop = TRUE), unique) # get list of species per migratory status group by splitting dataframe
 }
+
 
 # note will need to add hemisphere for global analysis
 ```

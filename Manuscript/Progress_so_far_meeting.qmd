@@ -1,0 +1,208 @@
+---
+title: "Findings so far"
+date: today
+format:
+  html: default
+  pdf:
+    include-in-header:
+      text: '\usepackage{pdfpages}'
+---
+
+For my project the idea is to test the pipeline on Britain and Ireland before scaling up to the global analysis
+
+# Chapter 1: seasonal cyclical change (Bird Migration)
+
+# Defining seasonal presence
+
+To establish the seasonal presence of species across the year I:
+
+1. used Birdlife seasonal range maps (resident, breeding, non-breeding, passage) to define species ranges
+2. Refined species ranges using Area of Habitat suitability maps, with seabirds retained if they have any non-pelagic (terrestrial/offshore island) range
+3. Defined monthly presence of each species using a global phenology for migratory species from Bellve et al (2026) to match species' range types to each month of the year
+4. Defined seasonal presence by aggregating monthly presence to meteorological seasons
+
+# Defining migratory status
+
+To define migratory status I have used several definitions, starting with a range-based definition (Dufour et al., 2020; Keyser et al., 2024):
+
+strict migrant = seasonal range only
+strict resident = resident range only
+partial migrant = resident and seasonal range
+
+Later, for the global analysis, I will refine this to classify migrants based on migratory distance (Dufour et al., 2020):
+
+long
+short
+variable
+
+and directionality of movement to be more inclusive of non-latitudinal migrants (Eyres et al., 2017)
+
+directional
+dispersive (includes altitudinal migrants, seabirds)
+
+
+# Defining the functional space
+
+I have used 9 morphological traits from AVONET and ordinated them using PCA to define the ecological trait space
+
+```{r, echo=FALSE, out.width="100%"}
+
+knitr::include_graphics("Figures/yearly_status_ellipses_plots.pdf")
+```
+
+
+# Defining the contribution of migrants to ecosystems
+
+To assess the functional contribution of migrants to ecosystems I have chosen to look at two facets of functional diversity: using three metrics, which I have created in dispRity package.
+
+# 1. Functional uniqueness- do migrants occupy unique parts of trait space compared to residents?
+
+*a) distribution of migrants from the resident centroid*
+
+```{r}
+
+distribution.of.species.from.other.group.centroid <- function(matrix, matrix2) {
+    ## calculate the centroid of the matrices of n-dimensional traitspace
+    dist <- point.dist(matrix, matrix2) # euclidean distance from each species in group1 to the centroid of group2
+} # returns 1 distance value for each element (species) averaged across multidimensional traitspace
+```
+
+
+*b) five nearest neighbour distance*
+
+isolation of species in functional space 
+
+```{r}
+
+species.five.nearest.neighbour.distance <- function(matrix) {
+    dist_mat <- as.matrix(dist(matrix)) # generate a distance matrix
+    apply(dist_mat, 1, function(d) sum(sort(d)[2:6])) # get smallest 5 distances for each row (species) and sum the distances across all dimensions. exclude self distance ([1])
+}
+```
+
+
+# 2. Functional specialisation- what functions are migrants contributing to and how speciaised are they for these?
+
+- We defined niche as the realised niche (represented as an ellipsoid), not the Hutchinsonian essential niche
+- essentially functional specialisation = niche optimality, similar to the idea used in a paleobiological study of saber tooth tiger teeth optimality (Pollock et al., 2025)
+
+```{r}
+dist.to.niche <- function(matrix, niche) {
+    niche_centroid <- colMeans(niche)
+    dists <- apply(matrix, 1, function(x) sqrt(sum((x - niche_centroid)^2))) # euclidean distance from each row (species) in matrix2 to the centroid of the niche
+    return(dists)
+}
+
+# returns one value per species i.e. a distribution
+
+# may change to rejection from a projection line across the ellipsoid niche
+```
+
+
+# The process summarised:
+
+```{r, echo=FALSE, out.width="100%"}
+
+knitr::include_graphics("Figures/Process_Fig.2.pdf")
+```
+
+
+# Creating group-level metrics
+
+To preliminarily assess the overlap of migrants, residents and partial migrants in trait space I also created some group-level metrics in dispRity based on to what extent the 95% of quantiles of each group in trait space overlap the others (or are nested inside the other). Essentially it is like PERMANOVA but more fun.
+
+```{r}
+
+# overlap of groups:
+
+quantile.overlap <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+    q1 <- apply(matrix, 2, quantile, probs = probs)
+    q2 <- apply(matrix2, 2, quantile, probs = probs)
+    intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ]))
+    span <- pmax(q1[2, ], q2[2, ]) - pmin(q1[1, ], q2[1, ])
+    intersect / span
+} # returns overlap for each dimension or can get median using summary()
+
+
+# calculating turnover of a group relative to the other group: i.e. what proportion of traits are unique to the group? comparisons are pairwise:
+
+quantile.uniqueness <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+    q1 <- apply(matrix, 2, quantile, probs = probs)
+    q2 <- apply(matrix2, 2, quantile, probs = probs)
+    intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ])) # if no intersect, defualts to 0
+    span <- q1[2, ] - q1[1, ]
+    turnover <- span - intersect
+
+    return(turnover / span)
+}
+
+
+# calculating nestedness of a group relative to the other group: i.e. what proportion of traits are simply a subset of the other group? comparisons are pairwise
+
+quantile.nestedness <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+    q1 <- apply(matrix, 2, quantile, probs = probs)
+    q2 <- apply(matrix2, 2, quantile, probs = probs)
+    intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ]))
+    span <- q1[2, ] - q1[1, ]
+
+    return(intersect / span)
+}
+```
+
+
+# Findings so far:
+
+So far I have performed a crude analysis, testing the group-level metrics on the overlap of all migrants, partial migrants and residents in Britain and Ireland 
+
+
+I have found that each migratory status group occupies about 25-30% of unique trait space
+
+and that migrants and partial migrants occupy overlap less in trait space with residents than eachother
+
+```{r, echo=FALSE, out.width="100%"}
+
+knitr::include_graphics("Figures/yearly_quantile_overlap_range_definitions.pdf")
+```
+
+
+migrants and partial migrants occupy some unique parts of traitspace compared to residents, although there is still lots of overlap
+
+```{r, echo=FALSE, out.width="100%"}
+
+knitr::include_graphics("Figures/yearly_quantile_uniqueness_range_definitions.pdf")
+```
+
+
+migrants and partial migrants are less nested in strict residents than residents are to either migrant group
+and migrants and partial migrants are quite nested within eachother
+
+```{r, echo=FALSE, out.width="100%"}
+
+knitr::include_graphics("Figures/yearly_quantile_nestedness_range_definitions.pdf")
+```
+
+
+## what does this suggest so far?
+
+- the migratory lifestyle, not the resident lifestyle may result in a wider range of trait combinations, including some unique traits not seen in birds with exclusively resident lifestyles
+- BUT partial migrants are not more similar to residents than strict migrants, suggesting that potentially factors other than migratory status are at play in explaining the redundancy of trait space occupancy across groups
+- exclusively resident species are gamebirds, pigeons and corvids
+- exclusively migrant species are seabirds, ducks, swans and geese and waders- suggesting the aquatic lifestyle and or/diet may underpin the uniqueness of migrants in traitspace (actually aligning with some previous studies e.g. Oliveira (2024))
+- the species that distinguish partial migrants from strict migrants tend to be warblers, flycatchers, nightjars and cuckoos (small birds with small beaks and mainly woodland/farmland insectivores), suggesting that the traits that these birds possess may confer flexibility in migratory status, but also allow these species to contribute to or exploit a wider breadth of functions/niches
+
+# Next steps
+
+- run species-level metrics on the yearly britain and ireland traitspace and determine which niches migrants are contributing to (functional specialisation)- aquatic niche and insectivore niche will be of interest
+- re-run metrics on seasonal groups to look at whether migrant contribution changes across seasons
+- re-run metrics with migrant groups split by distance and directionality
+- test relationship between migratory status and functional contribution stastically using GLMMs + PGLS (in the instance that migrants are all ducks, for example and residents are all pigeons)
+- Extend analysis to the global scale, grouping assemblages by functional biome (global ecosystem typology), hemisphere (to account for species with differing phenology across hemispheres and differing seasons) and season
+
+
+# Other chapters:
+
+## Chapter 2: testing how daily cyclical change impacts functional contribution- nocturnal vs diurnal vs cathermeral birds
+
+## Chapter 3: extending the seasonal and daily cyclical change analyses to mammals for a cross-taxa comparison
+
+## Chapter 4: understanding the impact of climate change (and potentially other forms of anthropogenic disturbance such as artificial lighting (if plausible)) on the functional contributions of cyclical species to ecosystems

@@ -20,9 +20,7 @@ b) eyres- disruptive, directional, nomadic- i.e. this is important for global ch
 c) temperate/tropical migrants- temperate migrants may be more specialist as track seasonal resources/ climatic niche (also more at risk under global change) but also tropical species may be more susceptible to competition so may need to diverisfy into divergent niches from resident species (Eyres et al 2020)
 
 
-# 6. the effect of migration distance on functional unqiueness is then also included as a more granular temporal definition of migratory status- passage analysis
- # i.e. migrants split by distance in groups-level metrics (mig_long, mig_short, mig_variable, partial_variable, partial_long, resident, variable) or distance
-# added as a predictor in models for species level metrics- will need to add another column for this
+
 
 ```{r}
 ## load packages
@@ -46,7 +44,7 @@ quantile.overlap <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
     intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ]))
     span <- pmax(q1[2, ], q2[2, ]) - pmin(q1[1, ], q2[1, ])
     intersect / span
-}
+} # returns overlap for each dimension or can get median using summary()
 
 # calculating turnover of a group relative to the other group: i.e. what proportion of traits are unique to the group? comparisons are pairwise
 quantile.uniqueness <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
@@ -140,45 +138,86 @@ groups<- make.migrant.groups(traitspace_df, by = "migratory_status")
 
 mig_groups<- custom.subsets(traitspace_mat, group = groups)
 
- 
-disp_result<- dispRity(mig_groups, metric = (quantile.overlap, between.groups = TRUE)
+ #mean takes averaged for each of the 4 dimensions
+disp_result<- dispRity(boot.matrix(mig_groups, bootstraps = 100, rarefaction = "min"), metric = c(mean, quantile.overlap), between.groups = TRUE)
 
-summary(disp_result) # high overlap across all pairs (0.76% to 85.3% median overlap across 4 dimensions for all pairs)
-#partial migrants and residents show highest overlap, partial migrants and strict migrants show least overlap, suggesting their contributions differ so seperating these migratory strategies is important.
+summary(disp_result) 
 
-get.disparity(disp_result)
-
-#but this overlap differs across dimensions. Interestingly, partial migrants and strict residents overlap highly on PC1 and PC4 (92.9% and 91.7%)but only 53% on PC2
-#this smaller overlap on PC2 can also be seen for strict migrants vs strict residents (66.6%) but not for partial migrants vs strict migrants (81.5%), which differ more on PC3 and PC4.
-#this suggests that the ability to migrate (at least using the range-based definition) is associated with unique traits correlated with PC2- find out what these are.
-#strict migrants overlap with strict residents on PC3 more than the other two pairs suggesting this is not a dimension on which seasonal migrants are contributing unique functions
-# PC1 shows the highest overlap across all groups, suggesting migratory species are not diverging in terms of trait size so much
-
-# but need to rarefy to lowest species richness and boot.matrix, then will need to store results or plot boxplots
-
-mig_boots <- boot.matrix(mig_groups, bootstraps = 100, rarefaction = "min") #rarefy to smallest group (in this case 48 species)
-disp_result_boot<- dispRity(mig_boots, metric = quantile.overlap, between.groups = TRUE)
-
-summary(disp_result_boot)
-
-# get a similar result, except that strict residents overlap with partial and strict migrants to a lesser extent, making the overlap between all pairs very similar (73-77.4%) 
-# therefore, in general looks like there is no clear difference between the overlap of migratory status groups (confidence intervals strongly overlap), and that the differences are mostly driven by outliers (high variability)
-#however, the metric appears quite insensitive to species richness (rarefied boostrapped values similar to non-rarefied boostrapped values) which is good.
-# in general we can say that migratory status does not seem to capture huge amounts of variation in trait space (and thus functioning) BUT 12.6-17% is still quite a lot of unique trait space.
-
-get.disparity(disp_result_boot) #returns observed values for each dimension so don't need
+# high overlap across all pairs (71.8 to 75.4%), fairly insensitive to sampling bias and species richness (boostrapped and rarefied vlaues similar to observed)
+#partial migrants and strict migrants (75.4%) show slightly higher overlap with eachother than with strict residents (71.8% and 71.9%, respectively), suggesting the ability to migrate may dictate the occupation of a unique and similar part of trait space to residents but this only contributes a very small proportion (and would need to confirm with global analysis)
+#all have quite wide spread, especially partial migrants compared to residents, potentially suggesting more species with extreme trait combinations in these two groups i.e. in multiple parts of trait space not just in one unique part of trait space (which may be more so the case for strict migrants)
 
 
 pdf("yearly_quantile_overlap_range_definitions.pdf", width = 8, height = 10)
-plot(disp_result_boot)
+plot(disp_result, cex.axis = 0.8, col = "purple")
 dev.off()
-
 
 ```
 
 
-#but what percentage of each group is unique relative to the other group?
-#i.e. let's look at quantile nestedness and turnover (uniqueness)
+# but what percentage of each group is unique relative to the other group?
+# i.e. let's look at quantile turnover (uniqueness):
+
+
+```{r}
+
+#define pairwise comparisons
+
+mig_groups2<- custom.subsets(traitspace_mat, group = groups)
+
+#define pairwise comparison (each group to the other both ways)
+pairs<- list(c(1,2), c(2,1), c(3,2), c(2,3), c(3,1), c(1,3))
+
+#quantile turnover- proportion of each group that is unique compared to the other group
+disp_result2<- dispRity(boot.matrix(mig_groups2, bootstraps =100, rarefaction = "min"), metric = c(mean, quantile.uniqueness), between.groups = pairs)
+
+summary(disp_result2)
+
+#strict migrants and partial migrants show the highest uniqueness compared to strict residents overall (18.7 and 20.3%%) respectively which supports my hypothesis! i.e. that migrants are more functionally unique than residents and occupy different parts of trait space to residents 
+# but partial migrants also show relatively high uniquness when compared to strict migrants (14%), so suggests that migrants with some resident capacity occupy different parts of trait space to those with no resident populations, but that this is not necessarily the same parts of trait space as residents (see above)
+# residents occupy less unique parts of traitspace compared to both partial migrants and strict migrants (9% and 9.3% respectively).
+#strict migrants occupy less unique parts of traitspace (11.9%) when compared to partial migrants (14%), suggesting partial migrants may be the most unique in trait space of all migratory groups, which is interesting as would expect them to be more generalist as can switch between migratory and resident strategies
+#the point above and the fact that partial and strict migrants are less similar than residents are to either partial or strict migrants suggests that actually migratory strategy is not a big determinant of functional uniqueness
+
+
+pdf("yearly_quantile_uniqueness_range_definitions.pdf", width = 15, height = 10)
+plot(disp_result2, cex.axis = 0.8, col = "green")
+dev.off()
+
+```
+
+
+# are there any groups that are complete subsets of the other group, and on which dimensions?
+# i.e. let's look at quantile nestedness (essentially the exact opposite of turnover)
+
+
+```{r}
+
+disp_result3 <- dispRity(boot.matrix(mig_groups2, bootstraps =100, rarefaction = "min"), metric = c(mean, quantile.nestedness), between.groups = pairs)
+
+summary(disp_result3) 
+
+
+#all groups are highly nested in all other groups (median across 4 dims), ranging from 81.4% to 89.3%.
+#strict residents are the most nested within strict migrants (89%) and partial migrants (89.3%), whilst partial migrants and strict migrants are the least nested in strict residents (81.4% and 82.1%, respectively)
+#strict migrants are also highly nested in partial migrants (88.2%), as are partial migrants in strict migrants (85.4%)
+#suggests that migrants and partial migrants tend to occupy a wider part of trait space than residents, whereas residents tend to occupy more of the same parts of trait space as migrants (and are less spread)
+#partial and strict migrants occupy similar amounts of trait space when compared to residents, which is interesting again as would expect partial migrants to share more trait space with residents than strict migrants so suggests the ability to migrate may necessitate traits (i.e. evolutionary convergence) not present in residents.
+#supports hypothesis that migrants are more unique (and possibly showing more extreme trait combinations) than strict residents, but still high redundancy across all groups- may change for seasons 
+
+
+pdf("yearly_quantile_nestedness_range_definitions.pdf", width = 15, height = 10)
+plot(disp_result3, cex.axis = 0.8, col = "orange")
+dev.off()
+
+```
+
+
+#what about species level metrics?
+
+#but cannot say that partial migrants and strict migrants are converging on similar traits without controlling for phylogenetic non-independence
+#i.e. what if all partial and strict migrants are pigeons, whilst all residents are coal tits?
+
 
 
 

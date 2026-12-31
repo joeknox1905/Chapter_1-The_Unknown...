@@ -1,0 +1,375 @@
+# This script calculates the functional contribution of migrants and residents by:
+
+# 2. calculating the nestedness vs turnover of migrants and resident groups
+## quantile nestedness/turnover
+
+# 2. Calculating the dispersion of Britain and Ireland migrants and residents
+## distribution of migrants and residents (and partial migrants) from the centroid of the other group
+
+# 3. calculating the uniqueness of migrants and residents in functional trait space
+## sum of distances to five nearest neighbours
+
+# 4. calculating the distribution of migrants and residents from a few niches of interest (using Gavin Thomas's new dataset)
+## niche is quanitifed as the regression line of all species in the niche category on PC1/2? with adaptive peak as the centre of the distribution?
+## distribution from adaptive peak of niche (middle of distrubution along line), species diverging from line/middle of line are less adapted to niche
+
+#5.
+## other definitions of migration - i.e. + them as predictors in models or split by group- more granualr spatial definition
+a) dufour dist, would expect longer distance migrant to maybe be more generalist as stop-over in a wider breadth of places and must maximise resources 
+b) eyres- disruptive, directional, nomadic- i.e. this is important for global change as no matter whether seasonal ranges are distinct or together, may expect migrant species to be more at risk under global change as likely more susceptible to seasonal change (in the case of disruptive and directional migrants) or competition (in the case of nomadic and disruptive migrants)- disruptive migrants could be more susceptible to both- so either way would expect migrants maybe to be more specialist?- at what spatial defintion of migrant can we see change?
+c) temperate/tropical migrants- temperate migrants may be more specialist as track seasonal resources/ climatic niche (also more at risk under global change) but also tropical species may be more susceptible to competition so may need to diverisfy into divergent niches from resident species (Eyres et al 2020)
+
+
+
+
+```{r}
+## load packages
+library(dispRity)
+library(tidyr)
+library(dplyr)
+```
+
+## load functions---------
+
+```{r}
+# making groups function
+make.migrant.groups <- function(traitspace_df, by) {
+    lapply(split(traitspace_df$species, traitspace_df[by], drop = TRUE), unique) # get list of species per migratory status group by splitting dataframe
+}
+
+# calculating quantile overlap function (proportional overlap, does not identify nestedness only how much of traitspace is common to BOTH groups) so a good start- i.e. can answer, are groups occupying different or common areas of trait space?
+quantile.overlap <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+    q1 <- apply(matrix, 2, quantile, probs = probs)
+    q2 <- apply(matrix2, 2, quantile, probs = probs)
+    intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ]))
+    span <- pmax(q1[2, ], q2[2, ]) - pmin(q1[1, ], q2[1, ])
+    intersect / span
+} # returns overlap for each dimension or can get median using summary()
+
+# calculating turnover of a group relative to the other group: i.e. what proportion of traits are unique to the group? comparisons are pairwise
+quantile.uniqueness <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+    q1 <- apply(matrix, 2, quantile, probs = probs)
+    q2 <- apply(matrix2, 2, quantile, probs = probs)
+    intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ])) # if no intersect, defualts to 0
+    span <- q1[2, ] - q1[1, ]
+    turnover <- span - intersect
+
+    return(turnover / span)
+}
+
+# calculating nestedness of a group relative to the other group: i.e. what proportion of traits are simply a subset of the other group? comparisons are pairwise
+quantile.nestedness <- function(matrix, matrix2, probs = c(0.025, 0.975)) {
+    q1 <- apply(matrix, 2, quantile, probs = probs)
+    q2 <- apply(matrix2, 2, quantile, probs = probs)
+    intersect <- pmax(0, pmin(q1[2, ], q2[2, ]) - pmax(q1[1, ], q2[1, ]))
+    span <- q1[2, ] - q1[1, ]
+
+    return(intersect / span)
+}
+
+
+# calculating distribution of species' distances from the other groups centroid
+distribution.of.species.from.other.group.centroid <- function(matrix, matrix2) {
+    ## calculate the centroid of the matrices of n-dimensional traitspace
+    dist <- point.dist(matrix, matrix2) # euclidean distance from each species in group1 to the centroid of group2
+} # returns 1 distance value for each element (species)
+
+
+# calculating uniqueness- as distance from five nearest neighbours
+
+species.five.nearest.neighbour.distance <- function(matrix) {
+    dist_mat <- as.matrix(dist(matrix)) # generate a distance matrix
+    apply(dist_mat, 1, function(d) sum(sort(d)[2:6])) # get smallest 5 distances for each row (species) and sum the distances across all dimensions. exclude self distance ([1])
+}
+
+# returns one value per species i.e. a distribution
+
+#distance to niche centroid (this will be in 4d space)
+#get distance of each species in trait space from centroid of niche_mat
+dist.to.niche<- function(matrix, niche) {
+niche_centroid<- colMeans(niche)
+dists<- apply(matrix, 1, function(x) sqrt(sum((x-niche_centroid)^2))) #euclidean distance from each row (species) in matrix2 to the centroid of the niche 
+return(dists)
+}
+
+# returns one value per species i.e. a distribution
+
+#may need to change if from projection line i.e. 'projections' function, also ask thomas is need to specify ellipse in disprity metric aside from plotting i.e.
+#dist.to.niche<- function(matrix, matrix2) { #matrix2 = niche matrix
+#niche_centroid<- colMeans(cov(matrix))
+#ell <- ellipse::ellipse(cov(matrix), centre = niche_centroid, level = 0.95)
+#dists<- apply(cov(matrix), 1, function(x) sqrt(sum((x-niche_centroid)^2))) 
+#return(dists)
+#}
+
+
+```
+
+
+#read in yearly traitspace for Britain and Ireland and convert to matrix of species x pc scores
+```{r}
+traitspace_df<- read.csv("Data/Processed/status_yearly_traitspace_PCA_BI_4_dims.csv")
+
+pc_cols <- names(traitspace_df)[5:8]  #PCs 1:4
+
+#get original traitspace matrix
+traitspace <- traitspace_df %>%
+  select(species, all_of(pc_cols)) # just select pc cols and species
+
+# convert to matrix for disprity
+traitspace_mat <- as.matrix(traitspace[, pc_cols])
+rownames(traitspace_mat) <- traitspace_df$species
+
+```
+
+
+
+
+# Analysis 1:
+
+# what is the overlap of migrants and residents in traitspace?
+# what proportion of trait space is unique to each group?
+# what proportion of the group's trait space is nested within the other group?
+
+
+```{r}
+#get migrant groups
+groups<- make.migrant.groups(traitspace_df, by = "migratory_status")
+
+mig_groups<- custom.subsets(traitspace_mat, group = groups)
+
+ #mean takes averaged for each of the 4 dimensions
+disp_result<- dispRity(boot.matrix(mig_groups, bootstraps = 100, rarefaction = "min"), metric = c(mean, quantile.overlap), between.groups = TRUE)
+
+summary(disp_result) 
+
+# high overlap across all pairs (71.8 to 75.4%), fairly insensitive to sampling bias and species richness (boostrapped and rarefied vlaues similar to observed)
+#partial migrants and strict migrants (75.4%) show slightly higher overlap with eachother than with strict residents (71.8% and 71.9%, respectively), suggesting the ability to migrate may dictate the occupation of a unique and similar part of trait space to residents but this only contributes a very small proportion (and would need to confirm with global analysis)
+#all have quite wide spread, especially partial migrants compared to residents, potentially suggesting more species with extreme trait combinations in these two groups i.e. in multiple parts of trait space not just in one unique part of trait space (which may be more so the case for strict migrants)
+
+
+pdf("yearly_quantile_overlap_range_definitions.pdf", width = 8, height = 10)
+plot(disp_result, cex.axis = 0.8, col = "purple")
+dev.off()
+
+```
+
+
+# but what percentage of each group is unique relative to the other group?
+# i.e. let's look at quantile turnover (uniqueness):
+
+
+```{r}
+
+#define pairwise comparisons
+
+mig_groups2<- custom.subsets(traitspace_mat, group = groups)
+
+#define pairwise comparison (each group to the other both ways)
+pairs<- list(c(1,2), c(2,1), c(3,2), c(2,3), c(3,1), c(1,3))
+
+#quantile turnover- proportion of each group that is unique compared to the other group
+disp_result2<- dispRity(boot.matrix(mig_groups2, bootstraps =100, rarefaction = "min"), metric = c(mean, quantile.uniqueness), between.groups = pairs)
+
+summary(disp_result2)
+
+#strict migrants and partial migrants show the highest uniqueness compared to strict residents overall (18.7 and 20.3%%) respectively which supports my hypothesis! i.e. that migrants are more functionally unique than residents and occupy different parts of trait space to residents 
+# but partial migrants also show relatively high uniquness when compared to strict migrants (14%), so suggests that migrants with some resident capacity occupy different parts of trait space to those with no resident populations, but that this is not necessarily the same parts of trait space as residents (see above)
+# residents occupy less unique parts of traitspace compared to both partial migrants and strict migrants (9% and 9.3% respectively).
+#strict migrants occupy less unique parts of traitspace (11.9%) when compared to partial migrants (14%), suggesting partial migrants may be the most unique in trait space of all migratory groups, which is interesting as would expect them to be more generalist as can switch between migratory and resident strategies
+#the point above and the fact that partial and strict migrants are less similar than residents are to either partial or strict migrants suggests that actually migratory strategy is not a big determinant of functional uniqueness
+
+
+pdf("yearly_quantile_uniqueness_range_definitions.pdf", width = 15, height = 10)
+plot(disp_result2, cex.axis = 0.8, col = "green")
+dev.off()
+
+```
+
+
+# are there any groups that are complete subsets of the other group, and on which dimensions?
+# i.e. let's look at quantile nestedness (essentially the exact opposite of turnover)
+
+
+```{r}
+
+disp_result3 <- dispRity(boot.matrix(mig_groups2, bootstraps =100, rarefaction = "min"), metric = c(mean, quantile.nestedness), between.groups = pairs)
+
+summary(disp_result3) 
+
+
+#all groups are highly nested in all other groups (median across 4 dims), ranging from 81.4% to 89.3%.
+#strict residents are the most nested within strict migrants (89%) and partial migrants (89.3%), whilst partial migrants and strict migrants are the least nested in strict residents (81.4% and 82.1%, respectively)
+#strict migrants are also highly nested in partial migrants (88.2%), as are partial migrants in strict migrants (85.4%)
+#suggests that migrants and partial migrants tend to occupy a wider part of trait space than residents, whereas residents tend to occupy more of the same parts of trait space as migrants (and are less spread)
+#partial and strict migrants occupy similar amounts of trait space when compared to residents, which is interesting again as would expect partial migrants to share more trait space with residents than strict migrants so suggests the ability to migrate may necessitate traits (i.e. evolutionary convergence) not present in residents.
+#supports hypothesis that migrants are more unique (and possibly showing more extreme trait combinations) than strict residents, but still high redundancy across all groups- may change for seasons 
+
+
+pdf("yearly_quantile_nestedness_range_definitions.pdf", width = 15, height = 10)
+plot(disp_result3, cex.axis = 0.8, col = "orange")
+dev.off()
+
+#worth noting that ducks, geese and swans, waders and seabirds are unique to partial migrants and migrants, none are resident
+#corvids, gamebirds and pigeons are resident only 
+#strict migrants include more long-distance insectivores than partial migrants e.g. warblers, flycatchers and nightjars and cuckoos (small birds with small beaks)
+#so suggests that the traits that differ between these genera are important (maybe leg length, wing length and beak length?) AND aquatic lifestyle/diet?
+#important to look at biome and niche
+
+
+```
+
+
+
+
+#what about species level metrics?
+
+#but cannot say that partial migrants and strict migrants are converging on similar traits without controlling for phylogenetic non-independence
+#i.e. what if all partial and strict migrants are pigeons, whilst all residents are coal tits?
+
+
+
+
+```{r}
+
+# boxplot
+
+plot(disp_result)
+
+# create function for ggplot histogram 
+
+make.ggplot<- function(disp_result)
+gd1<- unlist(get.disparity(disp_result[1,]))
+gd2<- unlist(get.disparity(disp_result[2,]))
+plot1<- ggplot(gd1, aes(x= obs) +
+geom_hist()
+plot2<- ggplot(gd2, aes(x= obs)) +
+geom_hist()
+plot1 + plot2 # would need patchwork
+
+#or use facet wrap
+e.g. 
+make.ggplot<- function(disp_result)
+gd1<- unlist(get.disparity(disp_result))
+plot<- ggplot(gd1, aes(x= obs)) +
+facet(~ subsets)
+geom_hist() +
+
+#repeat for mig_dist
+
+groups<- make.migrant.groups(traitspace_df, by = "mig_status", "mig_dist")
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+```{r}
+
+niche<- read.csv("Data/Processed/avoniches.pcs.csv") #niches from avoniche for all species
+
+pcs<- read.csv("Data/Processed/status_yearly_traitspace_PCA_BI_4_dims.csv") #pc scores for BI
+
+pc_cols <- names(pcs)[5:8]  #PCs 1:4
+
+
+#get original traitspace matrix
+traitspace <- pcs %>%
+  select(species, all_of(pc_cols)) # just select pc cols and species
+
+# convert to matrix for disprity
+traitspace_mat <- as.matrix(traitspace[, pc_cols])
+rownames(traitspace_mat) <- traitspace_df$species
+
+#convert niche space of interest to matrix
+niche_sp  <- niche$species[niche$niche == "AEF"] #or change to whatever niche of interest
+niche_mat <- traitspace_mat[rownames(traitspace_mat) %in% niche_sp, ] 
+
+
+#calculate disprity i.e. distance of each species to niche centroid
+dispRity(matrix = traitspace_mat, niche_mat=niche_mat, metric = dist.to.niche, between.group=FALSE)
+
+
+#plotting rejection from niche centroid (in 2d), (note that the analysis is in multidimensional space, but can do colMeans[,1:2] if need only PC1-2)
+
+#dataframe of centroid and species coords for line drawings
+get.centroid.dist.line <- function(point, niche_centroid) {
+    rbind(niche_centroid, point)
+}
+
+
+#get only 2d traitspaces for visualisation
+traitspace_mat <- traitspace_mat[1:2]
+niche_mat<- niche_mat[1:2]
+
+#get ellipse as the covariance matrix of niche space
+ell <- ellipse::ellipse(cov(niche_mat[,1:2]), centre = niche_centroid, level = 0.95)
+
+#define niche centroid in 2d space
+niche_centroid<- colMeans(niche_mat[,1:2])
+
+#define limits of plot space (PC1 vs 2 for visualisation) ensuring ellipses aren't cut off (as will include species not in britain and ireland)
+xlim <- range(traitspace_mat[,1], ell[, 1])
+ylim <- range(traitspace_mat[,2], ell[, 2])
+
+
+#plot original trait space (PC1 vs 2) with all species
+plot(traitspace_mat, pch = 19, xlab = "PC1", ylab = "PC2", xlim = xlim, ylim = ylim, asp = 1, main = "Britain and Ireland Traitspace") #asp =1 ensures axes are not distorted
+abline(v=0, h=0, col = "grey", lwd = 0.5)
+
+#plot the projections so that each species has a line from the centroid of their niche of interest to their coordinates in the orginal traitspace
+#note do not need to centre as rejection score i.e. distance from niche is not dependent on whether species falls within niche or not but simply how far they are positioned from the niche
+#although may want to colour species within the ellipsoid (niche of interest) a different colour
+for(i in 1:nrow(traitspace_mat) {
+  lines(get.proj.line(matrix_cent[i,], niche_centroid), col = "blue") #plot purple lines from species to centroid
+  lines(ell, col = "yellow") #plot yellow niche ellipse boundary
+  points(rbind(niche_centroid), pch=21, lwd =2, col = "red") #plot centroid as a point
+
+}
+)
+
+#note may want to change this to a vector line across ellipse and projection from this line later rather than just the centroid e.g.
+## Get projection lines (from a centred matrix)
+get.proj.line <- function(point, base) {
+  point <- t(point) #each species (point)
+  base <- t(base) #base is the vector of the major axis of variation along niche
+  proj_x <- ( (point[1]*base[1] + point[2]*base[2]) / (base[1]*base[1] + base[2]*base[2]) ) * base[1]; #get x coordinate of where the species point hits the niche vector
+  proj_y <- ( (point[1]*base[1] + point[2]*base[2]) / (base[1]*base[1] + base[2]*base[2]) ) * base[2]; #get y coordinate of where the species point hits the niche vector
+  return(rbind(cbind(proj_x, proj_y), point)) # return matrix of coordinates from species point to niche line i.e. the projections
+}
+
+#note need to reproject as vector will likely not start from origin- need to ask Thomas how to get this
+```
